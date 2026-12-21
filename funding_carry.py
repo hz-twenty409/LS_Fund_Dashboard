@@ -13,7 +13,7 @@ import urllib.request
 WS = pathlib.Path("/home/hanzhong/.openclaw/workspace")
 OUT = WS / "memory" / "crypto" / "funding_carry.json"
 API = "https://api.hyperliquid.xyz/info"
-CANDIDATES = ["HYPE", "BTC", "ETH", "SOL", "XRP", "DOGE", "SUI"]
+CANDIDATES = ["HYPE", "BTC", "ETH", "SOL", "XRP", "DOGE", "SUI", "JUP", "MET"]
 FLOOR_APR = 8.0
 UA = {"Content-Type": "application/json", "User-Agent": "Mozilla/5.0"}
 
