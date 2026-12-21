@@ -514,7 +514,33 @@ def _legret(prices, sym, a, b):
     return (pts[-1][1] / pts[0][1] - 1) * 100
 
 
-def outlook_2027_card():
+def outlook_stats_table(klass):
+    bt = load(WS / "memory" / "outlook_2027" / "backtest.json") or {}
+    pb = load(WS / "memory" / "outlook_2027" / "paper.json") or {}
+    sl = bt.get("sleeves") or {}
+    rows = ""
+    for name, v in sl.items():
+        if v.get("class") != klass:
+            continue
+        s = v.get("stats") or {}
+        p = (pb.get("sleeves") or {}).get(name) or {}
+        praw = p.get("rows") or []
+        peq = praw[-1][2] if praw else None
+        rows += ('<tr><td>' + html.escape(name) + '</td>'
+                 '<td class="num ' + cls(s.get("total_pct")) + '">' + format(s.get("total_pct") or 0, "+.1f") + '%</td>'
+                 '<td class="num">' + format(s.get("vol_pct") or 0, ".1f") + '%</td>'
+                 '<td class="num neg">' + format(s.get("max_dd_pct") or 0, ".1f") + '%</td>'
+                 '<td class="num">' + format(s.get("sharpe") or 0, "+.2f") + '</td>'
+                 '<td class="num">' + (("$" + format(peq, ",.0f")) if peq is not None else "&mdash;") + '</td></tr>')
+    if not rows:
+        return ""
+    return ('<h3>Backtest &amp; paper book</h3><div class="tablewrap"><table><thead><tr><th>Sleeve</th>'
+            '<th class="num">Backtest</th><th class="num">Vol</th><th class="num">Max DD</th>'
+            '<th class="num">Sharpe</th><th class="num">Paper equity</th></tr></thead><tbody>'
+            + rows + '</tbody></table></div>')
+
+
+def outlook_2027_equity_card():
     """2027 strategy outlook + long/short equity factor spread, computed from desk prices."""
     pr = load(WS / "memory" / "desk_anchors" / "prices.json") or {}
     end = "2026-12-18"
@@ -533,19 +559,43 @@ def outlook_2027_card():
                      '<td class="num ' + cls(lr) + '">' + format(lr, "+.1f") + '%</td>'
                      '<td class="num ' + cls(sr) + '">' + format(sr, "+.1f") + '%</td>'
                      '<td class="num ' + cls(sp) + '"><b>' + format(sp, "+.1f") + '%</b></td></tr>')
-    b = brief("2027 strategy identity: vol re-priced, dispersion monetised, carry with a hedge. Higher-for-longer cost of capital plus an AI capex make-or-break year; the edge moves from owning beta to the quality-of-funding spread, paid-for convexity and carry.",
-              ["Equity: (1) AI make-or-break 130/30 (self-funded AI capex long vs debt-funded neoclouds short); (2) dispersion with a vol cap — long single-stock straddles on 8 AI names, short SPX/NDX straddle, cap 1% premium; (3) rates & credit carry — 5-7y Treasuries plus short-dated quality IG/HY.",
-               "Crypto: (1) real-cash-flow / tokenization long vs BTC or SOL beta short; (2) funding-spike harvest — spot long / perp short only at >= 15% APR with 21d >= 10%, OI >= $50M, vol >= $20M; (3) regime-scaled crypto beta 1.0x / 0.5x / 0.2x.",
+    b = brief("2027 equity identity: vol re-priced, dispersion monetised, carry with a hedge. Higher-for-longer cost of capital plus an AI capex make-or-break year; the edge moves from owning beta to the quality-of-funding spread, paid-for convexity and carry.",
+              ["EQ1 AI make-or-break 130/30 — long self-funded AI capex (NVDA/TSM/AVGO/ASML), short debt-funded neoclouds (CRWV/BRUN/NBIS/APLD); 130% long / 30% short, monthly rebalance.",
+               "EQ2 Dispersion with a vol cap — long single-stock straddles on 8 AI names, short SPX/NDX straddle; premium cap 1% of NAV; no options data on this host, so the sleeve is proxy-marked (see note).",
+               "EQ3 Rates & credit carry — 5-7y Treasuries plus short-dated quality IG/HY; carry harvested, duration capped at 5y.",
                "Falsifier: Fed cuts hard or real yields fall and AI capex keeps beating -> the 2026 low-correlation, cheap-vol regime persists and only the dispersion leg pays."],
               "2027 calendar year; rebalance monthly")
-    return ('<div class="card" style="border-left:6px solid #4169e1"><h2>2027 outlook — strategies &amp; long/short factor spread</h2>'
-            + b +
+    return ('<div class="card" style="border-left:6px solid #4169e1"><h2>2027 outlook — equity strategies &amp; long/short factor spread</h2>'
+            + b + outlook_stats_table("equity") +
             '<h3>Long/short equity factor spread (price-only, legs equal-weighted, closes to ' + end + ')</h3>'
             '<div class="tablewrap"><table><thead><tr><th>Factor pair</th><th>Window</th><th class="num">Long leg</th>'
             '<th class="num">Short leg</th><th class="num">Spread</th></tr></thead><tbody>' + rows + '</tbody></table></div>'
             '<div class="note">Spread flipped in 2026: in 2025 the junk/neocloud short leg rose with everything (A1 +5.9%, A2 -46.8%); through 2026 the shorts broke while the longs held, widening the spreads. That flip is the crowded-unwind regime. '
             'Monitor the spread, not the legs: a positive spread with both legs up is beta; a positive spread with the short leg falling is the factor edge. '
             'Rules: enter when the trailing 6-month spread is within 1 sigma of its 2-year mean; exit at 1 sigma convergence or when short names turn free-cash-flow positive; kill: 2% sleeve drawdown in 30 days. Gross of costs and borrow. Not investment advice.</div></div>')
+
+
+def outlook_2027_crypto_card():
+    """2027 crypto outlook: real-cash-flow pairs, funding harvest, regime-scaled beta."""
+    b = brief("2027 crypto identity: from BTC beta to cash flows and carry. Press estimates BTC ~-58% from highs in 2026; Citi sees zero net ETF inflows in 2027 and JPM left BTC out of its outlook, while Grayscale sees a tokenization breakout led by real cash flows.",
+              ["CR1 Real-cash-flow / tokenization long vs BTC beta short — long tokens with fee revenue and real usage (LINK, ONDO, plus the funding-carry candidates screened daily), short BTC or SOL to neutralise beta; rebalance monthly.",
+               "CR2 Funding-spike harvest — spot long / perp short only when funding >= 15% APR, 21-day average >= 10%, OI >= $50M and 24h volume >= $20M; hold 2-8 weeks; exit funding < 5% or basis > 1%.",
+               "CR3 Regime-scaled crypto beta — BTC/ETH only; 1.0x above the 200-day MA with vol below the 85th percentile, 0.5x below, 0.2x in crisis, cash otherwise; whipsaw is the cost.",
+               "Falsifier: hard Fed cuts / falling real yields and persistent AI capex strength keep the 2026 low-correlation regime alive -> carry compresses and the tokenization pair lags BTC beta."],
+              "2027 calendar year; rebalance monthly, funding sleeve weekly")
+    fc = load(FUNDING_CARRY) or {}
+    rows = fc.get("rows") or []
+    if rows:
+        best = sorted(rows, key=lambda r: -(r.get("apr_21d") or 0))[:4]
+        t = '<div class="tablewrap"><table><thead><tr><th>Funding screen (now)</th><th class="num">APR now</th><th class="num">21d APR</th><th class="num">Basis</th></tr></thead><tbody>'
+        for r in best:
+            t += '<tr><td>' + html.escape(str(r.get("symbol") or r.get("sym") or "")) + '</td><td class="num">' + format(r.get("apr") or 0, "+.1f") + '%</td><td class="num">' + format(r.get("apr_21d") or 0, "+.1f") + '%</td><td class="num">' + format((r.get("premium") or 0)*100, "+.2f") + '%</td></tr>'
+        t += '</tbody></table></div>'
+    else:
+        t = ''
+    return ('<div class="card" style="border-left:6px solid #f7931a"><h2>2027 outlook — crypto strategies</h2>'
+            + b + outlook_stats_table("crypto") + t +
+            '<div class="note">Crypto sleeve is marked in USD, unhedged funding accrual, gross of fees and slippage except where stated. Paper only. Not investment advice.</div></div>')
 
 
 def main():
@@ -1027,7 +1077,8 @@ def main():
 
     funding_card = funding_carry_card()
 
-    outlook_card = outlook_2027_card()
+    outlook_card = outlook_2027_equity_card()
+    outlook_card_cr = outlook_2027_crypto_card()
 
     # ---- markets tab ----
     md_sectors = DMK.sectors_html(md)
@@ -1304,6 +1355,7 @@ __MBARS__
 
 __NEUTRAL_CR__
 __FUNDING_CARRY__
+__OUTLOOK_2027_CR__
 </section>
 
 <section class="pane" id="pane-mk">
@@ -1393,7 +1445,7 @@ __MD_TRADES__
         "__REGCARD_EQ__": regcard_eq, "__REGCARD_CR__": regcard_cr,
         "__FG_EQ__": fg_eq_card, "__FG_CR__": fg_cr_card,
         "__NEWS_EQ__": news_eq, "__NEWS_CR__": news_cr,
-        "__NEUTRAL_EQ__": neu_eq_html, "__NEUTRAL_CR__": neu_cr_html, "__FUNDING_CARRY__": funding_card, "__OUTLOOK_2027__": outlook_card,
+        "__NEUTRAL_EQ__": neu_eq_html, "__NEUTRAL_CR__": neu_cr_html, "__FUNDING_CARRY__": funding_card, "__OUTLOOK_2027__": outlook_card, "__OUTLOOK_2027_CR__": outlook_card_cr,
         "__MD_BREADTH__": md_breadth, "__MD_SECTORS__": md_sectors, "__MD_THEMES__": md_themes,
         "__MD_SEASON__": md_season, "__MD_CREDIT__": md_credit, "__MD_BONDS__": md_bonds, "__MD_TRADES__": trades_html,
         "__MDFETCH__": html.escape(str((md or {}).get("fetched", "unavailable"))),
