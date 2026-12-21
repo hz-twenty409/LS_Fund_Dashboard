@@ -945,6 +945,7 @@ def main():
                 series.append(dict(name=nm, color=col, pts=[(d, (v / base - 1) * 100) for d, v in wk]))
                 rows_html += ('<tr><td>' + html.escape(nm) + '</td><td class="note">' + st.get("start", "") + ' → ' + st.get("end", "") + '</td>'
                               '<td class="num ' + cls(st.get("total")) + '">' + pct(st.get("total")) + '</td>'
+                              '<td class="num ' + cls(st.get("total")) + '">' + (("+" if (st.get("total") or 0) >= 0 else "-") + "$" + format(abs(10000 * (st.get("total") or 0) / 100), ",.0f")) + '</td>'
                               '<td class="num ' + cls(st.get("cagr")) + '">' + pct(st.get("cagr")) + '</td>'
                               '<td class="num neg">' + pct(st.get("mdd")) + '</td>'
                               '<td class="num">' + pct(st.get("vol"), 1) + '</td>'
@@ -957,7 +958,7 @@ def main():
                     + brief_html +
                     '<p class="desc">Paper-only candidates from the neutral playbook. Daily closes; pair sleeve gross of costs and borrow. All curves rebased at ' + str(common) + '.</p>'
                     + pair_charts(series, absx, 100)
-                    + '<div class="tablewrap"><table><thead><tr><th>Sleeve</th><th>Window</th><th class="num">Total</th><th class="num">CAGR</th><th class="num">Max DD</th><th class="num">Vol</th><th class="num">Sharpe</th><th>Note</th></tr></thead><tbody>'
+                    + '<div class="tablewrap"><table><thead><tr><th>Sleeve</th><th>Window</th><th class="num">Total</th><th class="num">P&amp;L on $10k</th><th class="num">CAGR</th><th class="num">Max DD</th><th class="num">Vol</th><th class="num">Sharpe</th><th>Note</th></tr></thead><tbody>'
                     + rows_html + '</tbody></table></div></div>')
 
         brief_eq_neu = brief('market-neutral equity sleeves — pairs and beta-hedged factor (each $10k in the paper book).',
