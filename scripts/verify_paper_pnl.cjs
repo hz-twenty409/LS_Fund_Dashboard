@@ -44,7 +44,8 @@ const puppeteer = require('puppeteer');
     noOldTitle: !/OrphanCrawl|Paper trading performance/i.test(body),
     hasNews: Object.keys(tabs).length === 3 && /nitem/.test(body),
     mkCards: tabs.mk.cards >= 6,
-    hasCarry: /Funding carry/.test(body) && /CARRY/.test(body)
+    hasCarry: /Funding carry/.test(body) && /CARRY/.test(body),
+    hasOutlook: /2027 outlook/.test(body) && /factor spread/i.test(body) && /\+42\.0%/.test(body)
   };
   const overflow = Object.values(tabs).reduce((a, t) => a + t.overflow, 0);
   const offsvgs = Object.values(tabs).reduce((a, t) => a + t.offsvgs, 0);

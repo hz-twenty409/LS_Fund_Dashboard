@@ -505,6 +505,49 @@ def funding_carry_card():
             + format(hype.get("apr", 0), ".1f") + '% APR at today\'s rate (before fees, borrow and slippage).</p></div>')
 
 
+def _legret(prices, sym, a, b):
+    d = prices.get(sym)
+    rows = d.get("rows") if isinstance(d, dict) else d
+    pts = [(x[0], x[1]) for x in (rows or []) if a <= x[0] <= b]
+    if len(pts) < 2:
+        return None
+    return (pts[-1][1] / pts[0][1] - 1) * 100
+
+
+def outlook_2027_card():
+    """2027 strategy outlook + long/short equity factor spread, computed from desk prices."""
+    pr = load(WS / "memory" / "desk_anchors" / "prices.json") or {}
+    end = "2026-12-18"
+    pairs = [
+        ("A1 self-funded AI vs neoclouds", {"NVDA": .25, "TSM": .25, "AVGO": .25, "ASML": .25}, {"CRWV": .15, "BRUN": .15, "NBIS": .10, "APLD": .10}, [("2026-01-02", "2026 YTD"), ("2025-03-28", "since 2025-03-28")]),
+        ("A2 quality vs junk", {"V": .25, "MA": .25, "COST": .25, "MSFT": .25}, {"M": .25, "KSS": .25, "BBWI": .25}, [("2026-01-02", "2026 YTD"), ("2025-03-28", "since 2025-03-28")]),
+        ("A3 130/30 core", {"NVDA": .20, "MSFT": .20, "COST": .20, "V": .15, "MA": .15}, {"F": .10, "CCL": .10, "KSS": .10}, [("2026-01-02", "2026 YTD")]),
+    ]
+    rows = ""
+    for name, longs, shorts, wins in pairs:
+        for start, lbl in wins:
+            lr = sum(w * (_legret(pr, s, start, end) or 0) for s, w in longs.items()) / sum(longs.values())
+            sr = sum(w * (_legret(pr, s, start, end) or 0) for s, w in shorts.items()) / sum(shorts.values())
+            sp = lr - sr
+            rows += ('<tr><td>' + html.escape(name) + '</td><td class="note">' + lbl + '</td>'
+                     '<td class="num ' + cls(lr) + '">' + format(lr, "+.1f") + '%</td>'
+                     '<td class="num ' + cls(sr) + '">' + format(sr, "+.1f") + '%</td>'
+                     '<td class="num ' + cls(sp) + '"><b>' + format(sp, "+.1f") + '%</b></td></tr>')
+    b = brief("2027 strategy identity: vol re-priced, dispersion monetised, carry with a hedge. Higher-for-longer cost of capital plus an AI capex make-or-break year; the edge moves from owning beta to the quality-of-funding spread, paid-for convexity and carry.",
+              ["Equity: (1) AI make-or-break 130/30 (self-funded AI capex long vs debt-funded neoclouds short); (2) dispersion with a vol cap — long single-stock straddles on 8 AI names, short SPX/NDX straddle, cap 1% premium; (3) rates & credit carry — 5-7y Treasuries plus short-dated quality IG/HY.",
+               "Crypto: (1) real-cash-flow / tokenization long vs BTC or SOL beta short; (2) funding-spike harvest — spot long / perp short only at >= 15% APR with 21d >= 10%, OI >= $50M, vol >= $20M; (3) regime-scaled crypto beta 1.0x / 0.5x / 0.2x.",
+               "Falsifier: Fed cuts hard or real yields fall and AI capex keeps beating -> the 2026 low-correlation, cheap-vol regime persists and only the dispersion leg pays."],
+              "2027 calendar year; rebalance monthly")
+    return ('<div class="card" style="border-left:6px solid #4169e1"><h2>2027 outlook — strategies &amp; long/short factor spread</h2>'
+            + b +
+            '<h3>Long/short equity factor spread (price-only, legs equal-weighted, closes to ' + end + ')</h3>'
+            '<div class="tablewrap"><table><thead><tr><th>Factor pair</th><th>Window</th><th class="num">Long leg</th>'
+            '<th class="num">Short leg</th><th class="num">Spread</th></tr></thead><tbody>' + rows + '</tbody></table></div>'
+            '<div class="note">Spread flipped in 2026: in 2025 the junk/neocloud short leg rose with everything (A1 +5.9%, A2 -46.8%); through 2026 the shorts broke while the longs held, widening the spreads. That flip is the crowded-unwind regime. '
+            'Monitor the spread, not the legs: a positive spread with both legs up is beta; a positive spread with the short leg falling is the factor edge. '
+            'Rules: enter when the trailing 6-month spread is within 1 sigma of its 2-year mean; exit at 1 sigma convergence or when short names turn free-cash-flow positive; kill: 2% sleeve drawdown in 30 days. Gross of costs and borrow. Not investment advice.</div></div>')
+
+
 def main():
     bm = get_benchmarks()
     cmeta, crows = rows_crypto()
@@ -984,6 +1027,8 @@ def main():
 
     funding_card = funding_carry_card()
 
+    outlook_card = outlook_2027_card()
+
     # ---- markets tab ----
     md_sectors = DMK.sectors_html(md)
     md_themes = DMK.themes_html(md)
@@ -1211,6 +1256,7 @@ __TBODY__
 
 __ANCHORS__
 __DESK__
+__OUTLOOK_2027__
 __NEUTRAL_EQ__
 </section>
 
@@ -1347,7 +1393,7 @@ __MD_TRADES__
         "__REGCARD_EQ__": regcard_eq, "__REGCARD_CR__": regcard_cr,
         "__FG_EQ__": fg_eq_card, "__FG_CR__": fg_cr_card,
         "__NEWS_EQ__": news_eq, "__NEWS_CR__": news_cr,
-        "__NEUTRAL_EQ__": neu_eq_html, "__NEUTRAL_CR__": neu_cr_html, "__FUNDING_CARRY__": funding_card,
+        "__NEUTRAL_EQ__": neu_eq_html, "__NEUTRAL_CR__": neu_cr_html, "__FUNDING_CARRY__": funding_card, "__OUTLOOK_2027__": outlook_card,
         "__MD_BREADTH__": md_breadth, "__MD_SECTORS__": md_sectors, "__MD_THEMES__": md_themes,
         "__MD_SEASON__": md_season, "__MD_CREDIT__": md_credit, "__MD_BONDS__": md_bonds, "__MD_TRADES__": trades_html,
         "__MDFETCH__": html.escape(str((md or {}).get("fetched", "unavailable"))),
