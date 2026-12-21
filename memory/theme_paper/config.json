@@ -1,0 +1,17 @@
+{
+  "start_date": "2026-12-18",
+  "capital": 100000,
+  "longs": {
+    "AVGO": 0.25,
+    "NVDA": 0.2,
+    "TSM": 0.2,
+    "META": 0.2,
+    "MSI": 0.15
+  },
+  "hedge": {
+    "ticker": "QQQ",
+    "short_notional": 0.4
+  },
+  "bench": "SMH",
+  "note": "Paper only. Long sleeve = thematic AI/semi-infra; hedge = 40% QQQ short notional. Review monthly."
+}

@@ -1,0 +1,29 @@
+{
+ "start": "2026-12-21",
+ "capital": 70000.0,
+ "rows": [
+  {
+   "date": "2026-12-21",
+   "pnl": 0.0,
+   "equity": 70000.0,
+   "sleeves": {
+    "S1 BTC carry": 0.0,
+    "S1 ETH carry": 0.0,
+    "S2 MSI/NVDA pair": 0.0,
+    "S3 quality neutral": 0.0,
+    "S4 SMH/QQQ beta": 0.0,
+    "Crypto ETH/BTC pair": 0.0,
+    "S5 lowvol+mom equity": 0.0
+   }
+  }
+ ],
+ "allocations": {
+  "S1 BTC carry": 10000.0,
+  "S1 ETH carry": 10000.0,
+  "S2 MSI/NVDA pair": 10000.0,
+  "S3 quality neutral": 10000.0,
+  "S4 SMH/QQQ beta": 10000.0,
+  "Crypto ETH/BTC pair": 10000.0,
+  "S5 lowvol+mom equity": 10000.0
+ }
+}

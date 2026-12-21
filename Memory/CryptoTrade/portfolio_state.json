@@ -1,0 +1,2571 @@
+{
+ "portfolio": "crypto_trade paper book",
+ "base_equity_usd": 10000.0,
+ "created": "2026-10-05",
+ "cash_usd": 8944.21,
+ "positions": [
+  {
+   "id": "BTC-20261005",
+   "symbol": "BTC",
+   "cg_id": "bitcoin",
+   "binance": "BTCUSDT",
+   "side": "long",
+   "style": "swing",
+   "entry": 84000,
+   "initial_stop": 78900,
+   "stop": 78900,
+   "tp1": 87400,
+   "tp2": 92000,
+   "tp3": 99000,
+   "size_pct": 30,
+   "notional_usd": 2402.69,
+   "qty": 0.03571429,
+   "remaining_qty": 0.0,
+   "realized_usd": 2240.88,
+   "tp1_done": false,
+   "tp2_done": false,
+   "tp3_done": false,
+   "opened": "2026-10-05",
+   "status": "CLOSED_STOP",
+   "assumed_fill": true,
+   "ref_price_at_issue": 85306.63,
+   "r_risk_usd": 182.14,
+   "events": [
+    {
+     "ts": "2026-10-30 22:00",
+     "act": "EXIT_STOP",
+     "px": 78900,
+     "qty": 0.02860351
+    }
+   ],
+   "closed_on": "2026-10-30",
+   "exit_px": 78900
+  },
+  {
+   "id": "SOL-20261005",
+   "symbol": "SOL",
+   "cg_id": "solana",
+   "binance": "SOLUSDT",
+   "side": "long",
+   "style": "swing",
+   "entry": 118,
+   "initial_stop": 107,
+   "stop": 107,
+   "tp1": 125,
+   "tp2": 140,
+   "tp3": 155,
+   "size_pct": 15,
+   "notional_usd": 1500.0,
+   "qty": 12.71186441,
+   "remaining_qty": 0.0,
+   "realized_usd": 1360.17,
+   "tp1_done": false,
+   "tp2_done": false,
+   "tp3_done": false,
+   "opened": "2026-10-05",
+   "status": "CLOSED_STOP",
+   "assumed_fill": true,
+   "ref_price_at_issue": 119.47,
+   "r_risk_usd": 139.83,
+   "events": [
+    {
+     "ts": "2026-10-13 22:01",
+     "act": "EXIT_STOP",
+     "px": 107,
+     "qty": 12.71186441
+    }
+   ],
+   "closed_on": "2026-10-13",
+   "exit_px": 107
+  },
+  {
+   "id": "HYPE-20261005",
+   "symbol": "HYPE",
+   "cg_id": "hyperliquid",
+   "binance": "HYPEUSDT",
+   "side": "long",
+   "style": "swing",
+   "entry": 90.5,
+   "initial_stop": 82,
+   "stop": 82,
+   "tp1": 98,
+   "tp2": 110,
+   "tp3": 125,
+   "size_pct": 10,
+   "notional_usd": 1000.0,
+   "qty": 11.04972376,
+   "remaining_qty": 0.0,
+   "realized_usd": 906.08,
+   "tp1_done": false,
+   "tp2_done": false,
+   "tp3_done": false,
+   "opened": "2026-10-05",
+   "status": "CLOSED_STOP",
+   "assumed_fill": true,
+   "ref_price_at_issue": 91.0,
+   "r_risk_usd": 93.92,
+   "events": [
+    {
+     "ts": "2026-10-13 22:01",
+     "act": "EXIT_STOP",
+     "px": 82,
+     "qty": 11.04972376
+    }
+   ],
+   "closed_on": "2026-10-13",
+   "exit_px": 82
+  },
+  {
+   "id": "TAO-20261005",
+   "symbol": "TAO",
+   "cg_id": "bittensor",
+   "binance": "TAOUSDT",
+   "side": "long",
+   "style": "swing",
+   "entry": 290,
+   "initial_stop": 262,
+   "stop": 262,
+   "tp1": 340,
+   "tp2": 380,
+   "tp3": 400,
+   "size_pct": 5,
+   "notional_usd": 500.0,
+   "qty": 1.72413793,
+   "remaining_qty": 0.0,
+   "realized_usd": 451.72,
+   "tp1_done": false,
+   "tp2_done": false,
+   "tp3_done": false,
+   "opened": "2026-10-05",
+   "status": "CLOSED_STOP",
+   "assumed_fill": true,
+   "ref_price_at_issue": 292.0,
+   "r_risk_usd": 48.28,
+   "events": [
+    {
+     "ts": "2026-10-15 22:00",
+     "act": "EXIT_STOP",
+     "px": 262,
+     "qty": 1.72413793
+    }
+   ],
+   "closed_on": "2026-10-15",
+   "exit_px": 262
+  },
+  {
+   "id": "NEAR-20261005",
+   "symbol": "NEAR",
+   "cg_id": "near",
+   "binance": "NEARUSDT",
+   "side": "long",
+   "style": "tactical",
+   "entry": 4.7,
+   "initial_stop": 4.35,
+   "stop": 4.7,
+   "tp1": 5.35,
+   "tp2": 5.8,
+   "tp3": 6.3,
+   "size_pct": 3,
+   "notional_usd": 300.0,
+   "qty": 63.82978723,
+   "remaining_qty": 0.0,
+   "realized_usd": 313.69,
+   "tp1_done": true,
+   "tp2_done": false,
+   "tp3_done": false,
+   "opened": "2026-10-05",
+   "status": "CLOSED_STOP",
+   "assumed_fill": true,
+   "ref_price_at_issue": 4.72,
+   "r_risk_usd": 22.34,
+   "events": [
+    {
+     "ts": "2026-10-10 22:01",
+     "act": "SCALE_TP1",
+     "px": 5.35,
+     "qty": 21.06382979
+    },
+    {
+     "ts": "2026-10-15 22:00",
+     "act": "EXIT_STOP",
+     "px": 4.7,
+     "qty": 42.76595744
+    }
+   ],
+   "closed_on": "2026-10-15",
+   "exit_px": 4.7
+  },
+  {
+   "id": "ADA-20261006",
+   "symbol": "ADA",
+   "cg_id": "cardano",
+   "binance": "ADAUSDT",
+   "side": "long",
+   "style": "tactical",
+   "entry": 0.266,
+   "initial_stop": 0.245,
+   "stop": 0.245,
+   "tp1": 0.2824,
+   "tp2": 0.305,
+   "tp3": 0.33,
+   "size_pct": 4.0,
+   "notional_usd": 400.0,
+   "qty": 1503.7593985,
+   "remaining_qty": 0.0,
+   "realized_usd": 368.42,
+   "tp1_done": false,
+   "tp2_done": false,
+   "tp3_done": false,
+   "opened": "2026-10-06",
+   "status": "CLOSED_STOP",
+   "assumed_fill": true,
+   "ref_price_at_issue": 0.2747,
+   "r_risk_usd": 31.58,
+   "note": "",
+   "events": [
+    {
+     "ts": "2026-10-08 23:40",
+     "act": "EXIT_STOP",
+     "px": 0.245,
+     "qty": 1503.7593985
+    }
+   ],
+   "closed_on": "2026-10-08",
+   "exit_px": 0.245
+  },
+  {
+   "id": "AAVE-20261006",
+   "symbol": "AAVE",
+   "cg_id": "aave",
+   "binance": "AAVEUSDT",
+   "side": "long",
+   "style": "swing",
+   "entry": 176.0,
+   "initial_stop": 160.0,
+   "stop": 160.0,
+   "tp1": 187.6,
+   "tp2": 205.0,
+   "tp3": 230.0,
+   "size_pct": 5.0,
+   "notional_usd": 500.0,
+   "qty": 2.84090909,
+   "remaining_qty": 0.0,
+   "realized_usd": 454.55,
+   "tp1_done": false,
+   "tp2_done": false,
+   "tp3_done": false,
+   "opened": "2026-10-06",
+   "status": "CLOSED_STOP",
+   "assumed_fill": true,
+   "ref_price_at_issue": 182.06,
+   "r_risk_usd": 45.45,
+   "note": "",
+   "events": [
+    {
+     "ts": "2026-10-13 22:01",
+     "act": "EXIT_STOP",
+     "px": 160.0,
+     "qty": 2.84090909
+    }
+   ],
+   "closed_on": "2026-10-13",
+   "exit_px": 160.0
+  },
+  {
+   "id": "AVAX-20261006",
+   "symbol": "AVAX",
+   "cg_id": "avalanche-2",
+   "binance": "AVAXUSDT",
+   "side": "long",
+   "style": "swing",
+   "entry": 11.0,
+   "initial_stop": 10.4,
+   "stop": 10.4,
+   "tp1": 12.008,
+   "tp2": 13.2,
+   "tp3": 14.5,
+   "size_pct": 5.0,
+   "notional_usd": 500.0,
+   "qty": 45.45454545,
+   "remaining_qty": 0.0,
+   "realized_usd": 472.73,
+   "tp1_done": false,
+   "tp2_done": false,
+   "tp3_done": false,
+   "opened": "2026-10-06",
+   "status": "CLOSED_STOP",
+   "assumed_fill": true,
+   "ref_price_at_issue": 11.417,
+   "r_risk_usd": 27.27,
+   "note": "",
+   "events": [
+    {
+     "ts": "2026-10-08 23:40",
+     "act": "EXIT_STOP",
+     "px": 10.4,
+     "qty": 45.45454545
+    }
+   ],
+   "closed_on": "2026-10-08",
+   "exit_px": 10.4
+  },
+  {
+   "id": "SUI-20261007",
+   "symbol": "SUI",
+   "cg_id": "sui",
+   "binance": "SUIUSDT",
+   "side": "long",
+   "style": "swing",
+   "entry": 1.085,
+   "initial_stop": 0.99,
+   "stop": 0.99,
+   "tp1": 1.2947,
+   "tp2": 1.42,
+   "tp3": 1.6,
+   "size_pct": 4.0,
+   "notional_usd": 400.0,
+   "qty": 368.66359447,
+   "remaining_qty": 0.0,
+   "realized_usd": 364.98,
+   "tp1_done": false,
+   "tp2_done": false,
+   "tp3_done": false,
+   "opened": "2026-10-07",
+   "status": "CLOSED_STOP",
+   "assumed_fill": true,
+   "ref_price_at_issue": 1.1159,
+   "r_risk_usd": 35.02,
+   "note": "",
+   "events": [
+    {
+     "ts": "2026-10-15 22:00",
+     "act": "EXIT_STOP",
+     "px": 0.99,
+     "qty": 368.66359447
+    }
+   ],
+   "closed_on": "2026-10-15",
+   "exit_px": 0.99
+  },
+  {
+   "id": "BNB-20261007",
+   "symbol": "BNB",
+   "cg_id": "binancecoin",
+   "binance": "BNBUSDT",
+   "side": "long",
+   "style": "swing",
+   "entry": 766.0,
+   "initial_stop": 735.0,
+   "stop": 735.0,
+   "tp1": 810.0,
+   "tp2": 850.0,
+   "tp3": 900.0,
+   "size_pct": 3.0,
+   "notional_usd": 300.0,
+   "qty": 0.39164491,
+   "remaining_qty": 0.0,
+   "realized_usd": 287.86,
+   "tp1_done": false,
+   "tp2_done": false,
+   "tp3_done": false,
+   "opened": "2026-10-07",
+   "status": "CLOSED_STOP",
+   "assumed_fill": true,
+   "ref_price_at_issue": 767.01,
+   "r_risk_usd": 12.14,
+   "note": "",
+   "events": [
+    {
+     "ts": "2026-10-15 22:00",
+     "act": "EXIT_STOP",
+     "px": 735.0,
+     "qty": 0.39164491
+    }
+   ],
+   "closed_on": "2026-10-15",
+   "exit_px": 735.0
+  },
+  {
+   "id": "LINK-20261007",
+   "symbol": "LINK",
+   "cg_id": "chainlink",
+   "binance": "LINKUSDT",
+   "side": "long",
+   "style": "tactical",
+   "entry": 13.28,
+   "initial_stop": 12.25,
+   "stop": 12.25,
+   "tp1": 15.777,
+   "tp2": 17.0,
+   "tp3": 19.0,
+   "size_pct": 3.0,
+   "notional_usd": 300.0,
+   "qty": 22.59036145,
+   "remaining_qty": 0.0,
+   "realized_usd": 276.73,
+   "tp1_done": false,
+   "tp2_done": false,
+   "tp3_done": false,
+   "opened": "2026-10-07",
+   "status": "CLOSED_STOP",
+   "assumed_fill": true,
+   "ref_price_at_issue": 13.408,
+   "r_risk_usd": 23.27,
+   "note": "",
+   "events": [
+    {
+     "ts": "2026-10-15 22:00",
+     "act": "EXIT_STOP",
+     "px": 12.25,
+     "qty": 22.59036145
+    }
+   ],
+   "closed_on": "2026-10-15",
+   "exit_px": 12.25
+  },
+  {
+   "id": "ONDO-20261008",
+   "symbol": "ONDO",
+   "cg_id": "ondo-finance",
+   "binance": "ONDOUSDT",
+   "side": "long",
+   "style": "tactical",
+   "entry": 0.481,
+   "initial_stop": 0.4545,
+   "stop": 0.4545,
+   "tp1": 0.513,
+   "tp2": 0.579,
+   "tp3": 0.65,
+   "size_pct": 3.0,
+   "notional_usd": 300.0,
+   "qty": 623.7006237,
+   "remaining_qty": 0.0,
+   "realized_usd": 283.47,
+   "tp1_done": false,
+   "tp2_done": false,
+   "tp3_done": false,
+   "opened": "2026-10-08",
+   "status": "CLOSED_STOP",
+   "assumed_fill": true,
+   "ref_price_at_issue": 0.4948,
+   "r_risk_usd": 16.53,
+   "note": "",
+   "events": [
+    {
+     "ts": "2026-10-14 22:02",
+     "act": "EXIT_STOP",
+     "px": 0.4545,
+     "qty": 623.7006237
+    }
+   ],
+   "closed_on": "2026-10-14",
+   "exit_px": 0.4545
+  },
+  {
+   "id": "XRP-20261008",
+   "symbol": "XRP",
+   "cg_id": "ripple",
+   "binance": "XRPUSDT",
+   "side": "long",
+   "style": "swing",
+   "entry": 1.395,
+   "initial_stop": 1.295,
+   "stop": 1.295,
+   "tp1": 1.55,
+   "tp2": 1.66,
+   "tp3": 1.85,
+   "size_pct": 3.0,
+   "notional_usd": 300.0,
+   "qty": 215.05376344,
+   "remaining_qty": 0.0,
+   "realized_usd": 278.49,
+   "tp1_done": false,
+   "tp2_done": false,
+   "tp3_done": false,
+   "opened": "2026-10-08",
+   "status": "CLOSED_STOP",
+   "assumed_fill": true,
+   "ref_price_at_issue": 1.4013,
+   "r_risk_usd": 21.51,
+   "note": "",
+   "events": [
+    {
+     "ts": "2026-10-15 22:00",
+     "act": "EXIT_STOP",
+     "px": 1.295,
+     "qty": 215.05376344
+    }
+   ],
+   "closed_on": "2026-10-15",
+   "exit_px": 1.295
+  },
+  {
+   "id": "DOT-20261009",
+   "symbol": "DOT",
+   "cg_id": "polkadot",
+   "binance": "DOTUSDT",
+   "side": "long",
+   "style": "tactical",
+   "entry": 1.15,
+   "initial_stop": 1.072,
+   "stop": 1.15,
+   "tp1": 1.23,
+   "tp2": 1.306,
+   "tp3": 1.42,
+   "size_pct": 3.0,
+   "notional_usd": 300.0,
+   "qty": 260.86956522,
+   "remaining_qty": 0.0,
+   "realized_usd": 306.89,
+   "tp1_done": true,
+   "tp2_done": false,
+   "tp3_done": false,
+   "opened": "2026-10-09",
+   "status": "CLOSED_STOP",
+   "assumed_fill": true,
+   "ref_price_at_issue": 1.169,
+   "r_risk_usd": 20.35,
+   "note": "",
+   "events": [
+    {
+     "ts": "2026-10-10 22:01",
+     "act": "SCALE_TP1",
+     "px": 1.23,
+     "qty": 86.08695652
+    },
+    {
+     "ts": "2026-10-14 22:02",
+     "act": "EXIT_STOP",
+     "px": 1.15,
+     "qty": 174.7826087
+    }
+   ],
+   "closed_on": "2026-10-14",
+   "exit_px": 1.15
+  },
+  {
+   "id": "FIL-20261009",
+   "symbol": "FIL",
+   "cg_id": "filecoin",
+   "binance": "FILUSDT",
+   "side": "long",
+   "style": "swing",
+   "entry": 1.05,
+   "initial_stop": 0.978,
+   "stop": 1.05,
+   "tp1": 1.15,
+   "tp2": 1.24,
+   "tp3": 1.36,
+   "size_pct": 3.0,
+   "notional_usd": 300.0,
+   "qty": 285.71428571,
+   "remaining_qty": 0.0,
+   "realized_usd": 309.43,
+   "tp1_done": true,
+   "tp2_done": false,
+   "tp3_done": false,
+   "opened": "2026-10-09",
+   "status": "CLOSED_STOP",
+   "assumed_fill": true,
+   "ref_price_at_issue": 1.0686,
+   "r_risk_usd": 20.57,
+   "note": "",
+   "events": [
+    {
+     "ts": "2026-10-12 22:02",
+     "act": "SCALE_TP1",
+     "px": 1.15,
+     "qty": 94.28571428
+    },
+    {
+     "ts": "2026-10-15 22:00",
+     "act": "EXIT_STOP",
+     "px": 1.05,
+     "qty": 191.42857143
+    }
+   ],
+   "closed_on": "2026-10-15",
+   "exit_px": 1.05
+  },
+  {
+   "id": "OP-20261010",
+   "symbol": "OP",
+   "cg_id": "optimism",
+   "binance": "OPUSDT",
+   "side": "long",
+   "style": "tactical",
+   "entry": 0.1308,
+   "initial_stop": 0.1225,
+   "stop": 0.1225,
+   "tp1": 0.1445,
+   "tp2": 0.152,
+   "tp3": 0.168,
+   "size_pct": 3.0,
+   "notional_usd": 300.0,
+   "qty": 2293.57798165,
+   "remaining_qty": 0.0,
+   "realized_usd": 280.96,
+   "tp1_done": false,
+   "tp2_done": false,
+   "tp3_done": false,
+   "opened": "2026-10-10",
+   "status": "CLOSED_STOP",
+   "assumed_fill": true,
+   "ref_price_at_issue": 0.1357,
+   "r_risk_usd": 19.04,
+   "note": "",
+   "events": [
+    {
+     "ts": "2026-10-22 22:00",
+     "act": "EXIT_STOP",
+     "px": 0.1225,
+     "qty": 2293.57798165
+    }
+   ],
+   "closed_on": "2026-10-22",
+   "exit_px": 0.1225
+  },
+  {
+   "id": "ADA-20261010",
+   "symbol": "ADA",
+   "cg_id": "cardano",
+   "binance": "ADAUSDT",
+   "side": "long",
+   "style": "swing",
+   "entry": 0.247,
+   "initial_stop": 0.234,
+   "stop": 0.234,
+   "tp1": 0.268,
+   "tp2": 0.2824,
+   "tp3": 0.31,
+   "size_pct": 3.0,
+   "notional_usd": 300.0,
+   "qty": 1214.57489879,
+   "remaining_qty": 0.0,
+   "realized_usd": 284.21,
+   "tp1_done": false,
+   "tp2_done": false,
+   "tp3_done": false,
+   "opened": "2026-10-10",
+   "status": "CLOSED_STOP",
+   "assumed_fill": true,
+   "ref_price_at_issue": 0.2547,
+   "r_risk_usd": 15.79,
+   "note": "",
+   "events": [
+    {
+     "ts": "2026-10-14 22:02",
+     "act": "EXIT_STOP",
+     "px": 0.234,
+     "qty": 1214.57489879
+    }
+   ],
+   "closed_on": "2026-10-14",
+   "exit_px": 0.234
+  },
+  {
+   "id": "TRX-20261014",
+   "symbol": "TRX",
+   "cg_id": "tron",
+   "binance": "TRXUSDT",
+   "side": "long",
+   "style": "swing",
+   "entry": 0.332,
+   "initial_stop": 0.3235,
+   "stop": 0.3235,
+   "tp1": 0.3409,
+   "tp2": 0.352,
+   "tp3": 0.364,
+   "size_pct": 3.0,
+   "notional_usd": 300.0,
+   "qty": 903.61445783,
+   "remaining_qty": 0.0,
+   "realized_usd": 292.32,
+   "tp1_done": false,
+   "tp2_done": false,
+   "tp3_done": false,
+   "opened": "2026-10-14",
+   "status": "CLOSED_STOP",
+   "assumed_fill": true,
+   "ref_price_at_issue": null,
+   "r_risk_usd": 7.68,
+   "note": "",
+   "events": [
+    {
+     "ts": "2026-10-31 22:02",
+     "act": "EXIT_STOP",
+     "px": 0.3235,
+     "qty": 903.61445783
+    }
+   ],
+   "closed_on": "2026-10-31",
+   "exit_px": 0.3235
+  },
+  {
+   "id": "WLD-20261016",
+   "symbol": "WLD",
+   "cg_id": "worldcoin-wld",
+   "binance": "WLDUSDT",
+   "side": "long",
+   "style": "tactical",
+   "entry": 0.521,
+   "initial_stop": 0.496,
+   "stop": 0.496,
+   "tp1": 0.6192,
+   "tp2": 0.6652,
+   "tp3": 0.74,
+   "size_pct": 3.0,
+   "notional_usd": 300.0,
+   "qty": 575.81573896,
+   "remaining_qty": 0.0,
+   "realized_usd": 285.6,
+   "tp1_done": false,
+   "tp2_done": false,
+   "tp3_done": false,
+   "opened": "2026-10-16",
+   "status": "CLOSED_STOP",
+   "assumed_fill": true,
+   "ref_price_at_issue": 0.5288,
+   "r_risk_usd": 14.4,
+   "note": "",
+   "events": [
+    {
+     "ts": "2026-10-18 21:46",
+     "act": "EXIT_STOP",
+     "px": 0.496,
+     "qty": 575.81573896
+    }
+   ],
+   "closed_on": "2026-10-18",
+   "exit_px": 0.496
+  },
+  {
+   "id": "FIL-20261016",
+   "symbol": "FIL",
+   "cg_id": "filecoin",
+   "binance": "FILUSDT",
+   "side": "long",
+   "style": "swing",
+   "entry": 1.115,
+   "initial_stop": 1.055,
+   "stop": 1.055,
+   "tp1": 1.2764,
+   "tp2": 1.4,
+   "tp3": 1.52,
+   "size_pct": 3.0,
+   "notional_usd": 300.0,
+   "qty": 269.05829596,
+   "remaining_qty": 0.0,
+   "realized_usd": 283.86,
+   "tp1_done": false,
+   "tp2_done": false,
+   "tp3_done": false,
+   "opened": "2026-10-16",
+   "status": "CLOSED_STOP",
+   "assumed_fill": true,
+   "ref_price_at_issue": 1.1505,
+   "r_risk_usd": 16.14,
+   "note": "",
+   "events": [
+    {
+     "ts": "2026-10-18 21:46",
+     "act": "EXIT_STOP",
+     "px": 1.055,
+     "qty": 269.05829596
+    }
+   ],
+   "closed_on": "2026-10-18",
+   "exit_px": 1.055
+  },
+  {
+   "id": "INJ-20261019",
+   "symbol": "INJ",
+   "cg_id": "injective-protocol",
+   "binance": "INJUSDT",
+   "side": "long",
+   "style": "tactical",
+   "entry": 8.18,
+   "initial_stop": 7.75,
+   "stop": 7.75,
+   "tp1": 9.413,
+   "tp2": 9.9,
+   "tp3": 10.5,
+   "size_pct": 3.0,
+   "notional_usd": 300.0,
+   "qty": 36.67481663,
+   "remaining_qty": 0.0,
+   "realized_usd": 284.23,
+   "tp1_done": false,
+   "tp2_done": false,
+   "tp3_done": false,
+   "opened": "2026-10-19",
+   "status": "CLOSED_STOP",
+   "assumed_fill": true,
+   "ref_price_at_issue": 8.44,
+   "r_risk_usd": 15.77,
+   "note": "",
+   "setup": "pullback",
+   "cost": {
+    "symbol": "INJ",
+    "notional_usd": 300.0,
+    "taker_bps": 10.0,
+    "spread_bps": 5.0,
+    "funding_bps_day": 1.7,
+    "hold_days": 7,
+    "fees_usd": 0.45,
+    "funding_usd": 0.36,
+    "cost_usd": 0.81,
+    "risk_usd": 15.77,
+    "reward_usd": 45.22,
+    "reward_r": 2.87,
+    "cost_r": 0.051,
+    "cost_share_of_reward": 0.018,
+    "verdict": "OK"
+   },
+   "events": [
+    {
+     "ts": "2026-10-24 22:01",
+     "act": "EXIT_STOP",
+     "px": 7.75,
+     "qty": 36.67481663
+    }
+   ],
+   "closed_on": "2026-10-24",
+   "exit_px": 7.75
+  },
+  {
+   "id": "WLD-20261020",
+   "symbol": "WLD",
+   "cg_id": "worldcoin-wld",
+   "binance": "WLDUSDT",
+   "side": "long",
+   "style": "tactical",
+   "entry": 0.5425,
+   "initial_stop": 0.515,
+   "stop": 0.515,
+   "tp1": 0.6192,
+   "tp2": 0.6652,
+   "tp3": 0.72,
+   "size_pct": 3.0,
+   "notional_usd": 300.0,
+   "qty": 552.99539171,
+   "remaining_qty": 0.0,
+   "realized_usd": 284.79,
+   "tp1_done": false,
+   "tp2_done": false,
+   "tp3_done": false,
+   "opened": "2026-10-20",
+   "status": "CLOSED_STOP",
+   "assumed_fill": true,
+   "ref_price_at_issue": 0.5615,
+   "r_risk_usd": 15.21,
+   "note": "",
+   "setup": "breakout",
+   "cost": {
+    "symbol": "WLD",
+    "notional_usd": 300.0,
+    "taker_bps": 10.0,
+    "spread_bps": 20.0,
+    "funding_bps_day": 1.15,
+    "hold_days": 7,
+    "fees_usd": 0.9,
+    "funding_usd": 0.24,
+    "cost_usd": 1.14,
+    "risk_usd": 15.21,
+    "reward_usd": 42.41,
+    "reward_r": 2.79,
+    "cost_r": 0.075,
+    "cost_share_of_reward": 0.027,
+    "verdict": "OK"
+   },
+   "events": [
+    {
+     "ts": "2026-10-24 22:01",
+     "act": "EXIT_STOP",
+     "px": 0.515,
+     "qty": 552.99539171
+    }
+   ],
+   "closed_on": "2026-10-24",
+   "exit_px": 0.515
+  },
+  {
+   "id": "NEAR-20261021",
+   "symbol": "NEAR",
+   "cg_id": "near",
+   "binance": "NEARUSDT",
+   "side": "long",
+   "style": "tactical",
+   "entry": 4.975,
+   "initial_stop": 4.62,
+   "stop": 4.62,
+   "tp1": 5.9,
+   "tp2": 6.35,
+   "tp3": 6.8,
+   "size_pct": 3.0,
+   "notional_usd": 300.0,
+   "qty": 60.30150754,
+   "remaining_qty": 0.0,
+   "realized_usd": 278.59,
+   "tp1_done": false,
+   "tp2_done": false,
+   "tp3_done": false,
+   "opened": "2026-10-21",
+   "status": "CLOSED_STOP",
+   "assumed_fill": true,
+   "ref_price_at_issue": 5.166,
+   "r_risk_usd": 21.41,
+   "note": "",
+   "setup": "pullback",
+   "cost": {
+    "symbol": "NEAR",
+    "notional_usd": 300.0,
+    "taker_bps": 10.0,
+    "spread_bps": 2.0,
+    "funding_bps_day": 1.33,
+    "hold_days": 7,
+    "fees_usd": 0.36,
+    "funding_usd": 0.28,
+    "cost_usd": 0.64,
+    "risk_usd": 21.41,
+    "reward_usd": 55.78,
+    "reward_r": 2.61,
+    "cost_r": 0.03,
+    "cost_share_of_reward": 0.011,
+    "verdict": "OK"
+   },
+   "events": [
+    {
+     "ts": "2026-10-24 22:01",
+     "act": "EXIT_STOP",
+     "px": 4.62,
+     "qty": 60.30150754
+    }
+   ],
+   "closed_on": "2026-10-24",
+   "exit_px": 4.62
+  },
+  {
+   "id": "ZEC-20261021",
+   "symbol": "ZEC",
+   "cg_id": "zcash",
+   "binance": "ZECUSDT",
+   "side": "long",
+   "style": "swing",
+   "entry": 1254.0,
+   "initial_stop": 1178.0,
+   "stop": 1178.0,
+   "tp1": 1452.0,
+   "tp2": 1560.0,
+   "tp3": 1698.0,
+   "size_pct": 3.0,
+   "notional_usd": 300.0,
+   "qty": 0.23923445,
+   "remaining_qty": 0.0,
+   "realized_usd": 281.82,
+   "tp1_done": false,
+   "tp2_done": false,
+   "tp3_done": false,
+   "opened": "2026-10-21",
+   "status": "CLOSED_STOP",
+   "assumed_fill": true,
+   "ref_price_at_issue": null,
+   "r_risk_usd": 18.18,
+   "note": "",
+   "setup": "trend_cont",
+   "cost": {
+    "symbol": "ZEC",
+    "notional_usd": 300.0,
+    "taker_bps": 10.0,
+    "spread_bps": 2.0,
+    "funding_bps_day": 1.76,
+    "hold_days": 14,
+    "fees_usd": 0.36,
+    "funding_usd": 0.74,
+    "cost_usd": 1.1,
+    "risk_usd": 18.18,
+    "reward_usd": 47.37,
+    "reward_r": 2.61,
+    "cost_r": 0.061,
+    "cost_share_of_reward": 0.023,
+    "verdict": "OK"
+   },
+   "events": [
+    {
+     "ts": "2026-10-24 22:01",
+     "act": "EXIT_STOP",
+     "px": 1178.0,
+     "qty": 0.23923445
+    }
+   ],
+   "closed_on": "2026-10-24",
+   "exit_px": 1178.0
+  },
+  {
+   "id": "BNB-20261023",
+   "symbol": "BNB",
+   "cg_id": "binancecoin",
+   "binance": "BNBUSDT",
+   "side": "long",
+   "style": "swing",
+   "entry": 727.5,
+   "initial_stop": 699.5,
+   "stop": 699.5,
+   "tp1": 810.0,
+   "tp2": 850.0,
+   "tp3": 890.0,
+   "size_pct": 3.0,
+   "notional_usd": 300.0,
+   "qty": 0.41237113,
+   "remaining_qty": 0.0,
+   "realized_usd": 288.45,
+   "tp1_done": false,
+   "tp2_done": false,
+   "tp3_done": false,
+   "opened": "2026-10-23",
+   "status": "CLOSED_STOP",
+   "assumed_fill": true,
+   "ref_price_at_issue": 749.2,
+   "r_risk_usd": 11.55,
+   "note": "",
+   "setup": "trend_cont",
+   "cost": {
+    "symbol": "BNB",
+    "notional_usd": 300.0,
+    "taker_bps": 10.0,
+    "spread_bps": 2.0,
+    "funding_bps_day": 0.17,
+    "hold_days": 14,
+    "fees_usd": 0.36,
+    "funding_usd": 0.07,
+    "cost_usd": 0.43,
+    "risk_usd": 11.55,
+    "reward_usd": 34.02,
+    "reward_r": 2.95,
+    "cost_r": 0.037,
+    "cost_share_of_reward": 0.013,
+    "verdict": "OK"
+   },
+   "events": [
+    {
+     "ts": "2026-10-30 22:00",
+     "act": "EXIT_STOP",
+     "px": 699.5,
+     "qty": 0.41237113
+    }
+   ],
+   "closed_on": "2026-10-30",
+   "exit_px": 699.5
+  },
+  {
+   "id": "PEPE-20261023",
+   "symbol": "PEPE",
+   "cg_id": "pepe",
+   "binance": "PEPEUSDT",
+   "side": "long",
+   "style": "tactical",
+   "entry": 4.675e-06,
+   "initial_stop": 4.3e-06,
+   "stop": 4.3e-06,
+   "tp1": 5.75e-06,
+   "tp2": 6.3e-06,
+   "tp3": 6.9e-06,
+   "size_pct": 3.0,
+   "notional_usd": 300.0,
+   "qty": 64171122.99465241,
+   "remaining_qty": 0.0,
+   "realized_usd": 275.94,
+   "tp1_done": false,
+   "tp2_done": false,
+   "tp3_done": false,
+   "opened": "2026-10-23",
+   "status": "CLOSED_STOP",
+   "assumed_fill": true,
+   "ref_price_at_issue": 5.08e-06,
+   "r_risk_usd": 24.06,
+   "note": "",
+   "setup": "breakout",
+   "cost": {
+    "symbol": "PEPE",
+    "notional_usd": 300.0,
+    "taker_bps": 10.0,
+    "spread_bps": 20.0,
+    "funding_bps_day": 3.0,
+    "hold_days": 7,
+    "fees_usd": 0.9,
+    "funding_usd": 0.63,
+    "cost_usd": 1.53,
+    "risk_usd": 24.06,
+    "reward_usd": 68.98,
+    "reward_r": 2.87,
+    "cost_r": 0.064,
+    "cost_share_of_reward": 0.022,
+    "verdict": "OK"
+   },
+   "events": [
+    {
+     "ts": "2026-10-24 22:00",
+     "act": "EXIT_STOP",
+     "px": 4.3e-06,
+     "qty": 64171122.99465241,
+     "backfilled": "weekly-review-2026-11-08: session low 4.23e-06 breached 4.30e-06 stop on 24 Oct; snapshot-only evaluate() missed it"
+    }
+   ],
+   "closed_on": "2026-10-24",
+   "exit_px": 4.3e-06
+  },
+  {
+   "id": "BTC-20261202",
+   "symbol": "BTC",
+   "cg_id": "bitcoin",
+   "binance": "BTCUSDT",
+   "side": "long",
+   "style": "swing",
+   "entry": 58700.0,
+   "initial_stop": 57150.0,
+   "stop": 57150.0,
+   "tp1": 64600.0,
+   "tp2": 71514.0,
+   "tp3": 73145.0,
+   "size_pct": 25.0,
+   "notional_usd": 2500.0,
+   "size_derived": true,
+   "stop_distance_pct": 2.64,
+   "risk_pct_at_issue": 0.66,
+   "qty": 0.04258944,
+   "remaining_qty": 0.0,
+   "realized_usd": 2433.99,
+   "tp1_done": false,
+   "tp2_done": false,
+   "tp3_done": false,
+   "opened": "2026-12-02",
+   "status": "CLOSED_STOP",
+   "assumed_fill": true,
+   "ref_price_at_issue": 59726.44,
+   "r_risk_usd": 66.01,
+   "note": "",
+   "setup": "pullback",
+   "cost": {
+    "symbol": "BTC",
+    "size_pct": 25.0,
+    "size_derived": false,
+    "size_capped": true,
+    "notional_usd": 2500.0,
+    "taker_bps": 10.0,
+    "spread_bps": 2.0,
+    "funding_bps_day": 0.8,
+    "hold_days": 14,
+    "fees_usd": 3.0,
+    "funding_usd": 2.8,
+    "cost_usd": 5.8,
+    "risk_usd": 66.01,
+    "risk_pct_of_equity": 0.66,
+    "stop_distance_pct": 2.64,
+    "chase": {
+     "status": "PASS",
+     "limit_pct": 12.0,
+     "distance_pct": 2.64,
+     "detail": "stop 2.6% away (limit 12.0%)"
+    },
+    "reward_usd": 251.28,
+    "reward_r": 3.81,
+    "cost_r": 0.088,
+    "cost_share_of_reward": 0.023,
+    "verdict": "OK",
+    "reject_reason": null
+   },
+   "events": [
+    {
+     "ts": "2026-12-03 22:00",
+     "act": "EXIT_STOP",
+     "px": 57150.0,
+     "qty": 0.04258944
+    }
+   ],
+   "closed_on": "2026-12-03",
+   "exit_px": 57150.0
+  },
+  {
+   "id": "HYPE-20261202",
+   "symbol": "HYPE",
+   "cg_id": "hyperliquid",
+   "binance": "HYPEUSDT",
+   "side": "long",
+   "style": "swing",
+   "entry": 65.5,
+   "initial_stop": 63.3,
+   "stop": 63.3,
+   "tp1": 72.21,
+   "tp2": 75.35,
+   "tp3": 82.0,
+   "size_pct": 25.0,
+   "notional_usd": 2500.0,
+   "size_derived": true,
+   "stop_distance_pct": 3.36,
+   "risk_pct_at_issue": 0.84,
+   "qty": 38.16793893,
+   "remaining_qty": 0.0,
+   "realized_usd": 2416.03,
+   "tp1_done": false,
+   "tp2_done": false,
+   "tp3_done": false,
+   "opened": "2026-12-02",
+   "status": "CLOSED_STOP",
+   "assumed_fill": true,
+   "ref_price_at_issue": 66.49,
+   "r_risk_usd": 83.97,
+   "note": "",
+   "setup": "breakout",
+   "cost": {
+    "symbol": "HYPE",
+    "size_pct": 25.0,
+    "size_derived": false,
+    "size_capped": true,
+    "notional_usd": 2500.0,
+    "taker_bps": 10.0,
+    "spread_bps": 2.0,
+    "funding_bps_day": 1.21,
+    "hold_days": 14,
+    "fees_usd": 3.0,
+    "funding_usd": 4.22,
+    "cost_usd": 7.22,
+    "risk_usd": 83.97,
+    "risk_pct_of_equity": 0.84,
+    "stop_distance_pct": 3.36,
+    "chase": {
+     "status": "PASS",
+     "limit_pct": 12.0,
+     "distance_pct": 3.36,
+     "detail": "stop 3.4% away (limit 12.0%)"
+    },
+    "reward_usd": 256.11,
+    "reward_r": 3.05,
+    "cost_r": 0.086,
+    "cost_share_of_reward": 0.028,
+    "verdict": "OK",
+    "reject_reason": null
+   },
+   "events": [
+    {
+     "ts": "2026-12-03 22:00",
+     "act": "EXIT_STOP",
+     "px": 63.3,
+     "qty": 38.16793893
+    }
+   ],
+   "closed_on": "2026-12-03",
+   "exit_px": 63.3
+  },
+  {
+   "id": "NEAR-20261203",
+   "symbol": "NEAR",
+   "cg_id": "near",
+   "binance": "NEARUSDT",
+   "side": "long",
+   "style": "tactical",
+   "entry": 3.2,
+   "initial_stop": 2.97,
+   "stop": 2.97,
+   "tp1": 3.8,
+   "tp2": 4.1,
+   "tp3": 4.45,
+   "size_pct": 13.91,
+   "notional_usd": 1391.0,
+   "size_derived": true,
+   "stop_distance_pct": 7.19,
+   "risk_pct_at_issue": 1.0,
+   "qty": 434.6875,
+   "remaining_qty": 0.0,
+   "realized_usd": 1291.02,
+   "tp1_done": false,
+   "tp2_done": false,
+   "tp3_done": false,
+   "opened": "2026-12-03",
+   "status": "CLOSED_STOP",
+   "assumed_fill": true,
+   "ref_price_at_issue": 3.315,
+   "r_risk_usd": 99.98,
+   "note": "",
+   "setup": "breakout",
+   "cost": {
+    "symbol": "NEAR",
+    "size_pct": 13.91,
+    "size_derived": false,
+    "size_capped": false,
+    "notional_usd": 1391.0,
+    "taker_bps": 10.0,
+    "spread_bps": 2.0,
+    "funding_bps_day": 1.33,
+    "hold_days": 7,
+    "fees_usd": 1.67,
+    "funding_usd": 1.3,
+    "cost_usd": 2.97,
+    "risk_usd": 99.98,
+    "risk_pct_of_equity": 1.0,
+    "stop_distance_pct": 7.19,
+    "chase": {
+     "status": "PASS",
+     "limit_pct": 8.0,
+     "distance_pct": 7.19,
+     "detail": "stop 7.2% away (limit 8.0%)"
+    },
+    "reward_usd": 260.81,
+    "reward_r": 2.61,
+    "cost_r": 0.03,
+    "cost_share_of_reward": 0.011,
+    "verdict": "OK",
+    "reject_reason": null
+   },
+   "events": [
+    {
+     "ts": "2026-12-05 22:00",
+     "act": "EXIT_STOP",
+     "px": 2.97,
+     "qty": 434.6875
+    }
+   ],
+   "closed_on": "2026-12-05",
+   "exit_px": 2.97
+  }
+ ],
+ "closed": [
+  {
+   "id": "ADA-20261006",
+   "symbol": "ADA",
+   "status": "CLOSED_STOP",
+   "realized_usd": 368.42,
+   "entry": 0.266,
+   "exit_px": 0.245,
+   "closed_on": "2026-10-08",
+   "events": [
+    {
+     "ts": "2026-10-08 23:40",
+     "act": "EXIT_STOP",
+     "px": 0.245,
+     "qty": 1503.7593985
+    }
+   ]
+  },
+  {
+   "id": "AVAX-20261006",
+   "symbol": "AVAX",
+   "status": "CLOSED_STOP",
+   "realized_usd": 472.73,
+   "entry": 11.0,
+   "exit_px": 10.4,
+   "closed_on": "2026-10-08",
+   "events": [
+    {
+     "ts": "2026-10-08 23:40",
+     "act": "EXIT_STOP",
+     "px": 10.4,
+     "qty": 45.45454545
+    }
+   ]
+  },
+  {
+   "id": "SOL-20261005",
+   "symbol": "SOL",
+   "status": "CLOSED_STOP",
+   "realized_usd": 1360.17,
+   "entry": 118,
+   "exit_px": 107,
+   "closed_on": "2026-10-13",
+   "events": [
+    {
+     "ts": "2026-10-13 22:01",
+     "act": "EXIT_STOP",
+     "px": 107,
+     "qty": 12.71186441
+    }
+   ]
+  },
+  {
+   "id": "HYPE-20261005",
+   "symbol": "HYPE",
+   "status": "CLOSED_STOP",
+   "realized_usd": 906.08,
+   "entry": 90.5,
+   "exit_px": 82,
+   "closed_on": "2026-10-13",
+   "events": [
+    {
+     "ts": "2026-10-13 22:01",
+     "act": "EXIT_STOP",
+     "px": 82,
+     "qty": 11.04972376
+    }
+   ]
+  },
+  {
+   "id": "AAVE-20261006",
+   "symbol": "AAVE",
+   "status": "CLOSED_STOP",
+   "realized_usd": 454.55,
+   "entry": 176.0,
+   "exit_px": 160.0,
+   "closed_on": "2026-10-13",
+   "events": [
+    {
+     "ts": "2026-10-13 22:01",
+     "act": "EXIT_STOP",
+     "px": 160.0,
+     "qty": 2.84090909
+    }
+   ]
+  },
+  {
+   "id": "ONDO-20261008",
+   "symbol": "ONDO",
+   "status": "CLOSED_STOP",
+   "realized_usd": 283.47,
+   "entry": 0.481,
+   "exit_px": 0.4545,
+   "closed_on": "2026-10-14",
+   "events": [
+    {
+     "ts": "2026-10-14 22:02",
+     "act": "EXIT_STOP",
+     "px": 0.4545,
+     "qty": 623.7006237
+    }
+   ]
+  },
+  {
+   "id": "DOT-20261009",
+   "symbol": "DOT",
+   "status": "CLOSED_STOP",
+   "realized_usd": 306.89,
+   "entry": 1.15,
+   "exit_px": 1.15,
+   "closed_on": "2026-10-14",
+   "events": [
+    {
+     "ts": "2026-10-10 22:01",
+     "act": "SCALE_TP1",
+     "px": 1.23,
+     "qty": 86.08695652
+    },
+    {
+     "ts": "2026-10-14 22:02",
+     "act": "EXIT_STOP",
+     "px": 1.15,
+     "qty": 174.7826087
+    }
+   ]
+  },
+  {
+   "id": "ADA-20261010",
+   "symbol": "ADA",
+   "status": "CLOSED_STOP",
+   "realized_usd": 284.21,
+   "entry": 0.247,
+   "exit_px": 0.234,
+   "closed_on": "2026-10-14",
+   "events": [
+    {
+     "ts": "2026-10-14 22:02",
+     "act": "EXIT_STOP",
+     "px": 0.234,
+     "qty": 1214.57489879
+    }
+   ]
+  },
+  {
+   "id": "TAO-20261005",
+   "symbol": "TAO",
+   "status": "CLOSED_STOP",
+   "realized_usd": 451.72,
+   "entry": 290,
+   "exit_px": 262,
+   "closed_on": "2026-10-15",
+   "events": [
+    {
+     "ts": "2026-10-15 22:00",
+     "act": "EXIT_STOP",
+     "px": 262,
+     "qty": 1.72413793
+    }
+   ]
+  },
+  {
+   "id": "NEAR-20261005",
+   "symbol": "NEAR",
+   "status": "CLOSED_STOP",
+   "realized_usd": 313.69,
+   "entry": 4.7,
+   "exit_px": 4.7,
+   "closed_on": "2026-10-15",
+   "events": [
+    {
+     "ts": "2026-10-10 22:01",
+     "act": "SCALE_TP1",
+     "px": 5.35,
+     "qty": 21.06382979
+    },
+    {
+     "ts": "2026-10-15 22:00",
+     "act": "EXIT_STOP",
+     "px": 4.7,
+     "qty": 42.76595744
+    }
+   ]
+  },
+  {
+   "id": "SUI-20261007",
+   "symbol": "SUI",
+   "status": "CLOSED_STOP",
+   "realized_usd": 364.98,
+   "entry": 1.085,
+   "exit_px": 0.99,
+   "closed_on": "2026-10-15",
+   "events": [
+    {
+     "ts": "2026-10-15 22:00",
+     "act": "EXIT_STOP",
+     "px": 0.99,
+     "qty": 368.66359447
+    }
+   ]
+  },
+  {
+   "id": "BNB-20261007",
+   "symbol": "BNB",
+   "status": "CLOSED_STOP",
+   "realized_usd": 287.86,
+   "entry": 766.0,
+   "exit_px": 735.0,
+   "closed_on": "2026-10-15",
+   "events": [
+    {
+     "ts": "2026-10-15 22:00",
+     "act": "EXIT_STOP",
+     "px": 735.0,
+     "qty": 0.39164491
+    }
+   ]
+  },
+  {
+   "id": "LINK-20261007",
+   "symbol": "LINK",
+   "status": "CLOSED_STOP",
+   "realized_usd": 276.73,
+   "entry": 13.28,
+   "exit_px": 12.25,
+   "closed_on": "2026-10-15",
+   "events": [
+    {
+     "ts": "2026-10-15 22:00",
+     "act": "EXIT_STOP",
+     "px": 12.25,
+     "qty": 22.59036145
+    }
+   ]
+  },
+  {
+   "id": "XRP-20261008",
+   "symbol": "XRP",
+   "status": "CLOSED_STOP",
+   "realized_usd": 278.49,
+   "entry": 1.395,
+   "exit_px": 1.295,
+   "closed_on": "2026-10-15",
+   "events": [
+    {
+     "ts": "2026-10-15 22:00",
+     "act": "EXIT_STOP",
+     "px": 1.295,
+     "qty": 215.05376344
+    }
+   ]
+  },
+  {
+   "id": "FIL-20261009",
+   "symbol": "FIL",
+   "status": "CLOSED_STOP",
+   "realized_usd": 309.43,
+   "entry": 1.05,
+   "exit_px": 1.05,
+   "closed_on": "2026-10-15",
+   "events": [
+    {
+     "ts": "2026-10-12 22:02",
+     "act": "SCALE_TP1",
+     "px": 1.15,
+     "qty": 94.28571428
+    },
+    {
+     "ts": "2026-10-15 22:00",
+     "act": "EXIT_STOP",
+     "px": 1.05,
+     "qty": 191.42857143
+    }
+   ]
+  },
+  {
+   "id": "WLD-20261016",
+   "symbol": "WLD",
+   "status": "CLOSED_STOP",
+   "realized_usd": 285.6,
+   "entry": 0.521,
+   "exit_px": 0.496,
+   "closed_on": "2026-10-18",
+   "events": [
+    {
+     "ts": "2026-10-18 21:46",
+     "act": "EXIT_STOP",
+     "px": 0.496,
+     "qty": 575.81573896
+    }
+   ]
+  },
+  {
+   "id": "FIL-20261016",
+   "symbol": "FIL",
+   "status": "CLOSED_STOP",
+   "realized_usd": 283.86,
+   "entry": 1.115,
+   "exit_px": 1.055,
+   "closed_on": "2026-10-18",
+   "events": [
+    {
+     "ts": "2026-10-18 21:46",
+     "act": "EXIT_STOP",
+     "px": 1.055,
+     "qty": 269.05829596
+    }
+   ]
+  },
+  {
+   "id": "OP-20261010",
+   "symbol": "OP",
+   "status": "CLOSED_STOP",
+   "realized_usd": 280.96,
+   "entry": 0.1308,
+   "exit_px": 0.1225,
+   "closed_on": "2026-10-22",
+   "events": [
+    {
+     "ts": "2026-10-22 22:00",
+     "act": "EXIT_STOP",
+     "px": 0.1225,
+     "qty": 2293.57798165
+    }
+   ]
+  },
+  {
+   "id": "INJ-20261019",
+   "symbol": "INJ",
+   "status": "CLOSED_STOP",
+   "realized_usd": 284.23,
+   "entry": 8.18,
+   "exit_px": 7.75,
+   "closed_on": "2026-10-24",
+   "events": [
+    {
+     "ts": "2026-10-24 22:01",
+     "act": "EXIT_STOP",
+     "px": 7.75,
+     "qty": 36.67481663
+    }
+   ]
+  },
+  {
+   "id": "WLD-20261020",
+   "symbol": "WLD",
+   "status": "CLOSED_STOP",
+   "realized_usd": 284.79,
+   "entry": 0.5425,
+   "exit_px": 0.515,
+   "closed_on": "2026-10-24",
+   "events": [
+    {
+     "ts": "2026-10-24 22:01",
+     "act": "EXIT_STOP",
+     "px": 0.515,
+     "qty": 552.99539171
+    }
+   ]
+  },
+  {
+   "id": "NEAR-20261021",
+   "symbol": "NEAR",
+   "status": "CLOSED_STOP",
+   "realized_usd": 278.59,
+   "entry": 4.975,
+   "exit_px": 4.62,
+   "closed_on": "2026-10-24",
+   "events": [
+    {
+     "ts": "2026-10-24 22:01",
+     "act": "EXIT_STOP",
+     "px": 4.62,
+     "qty": 60.30150754
+    }
+   ]
+  },
+  {
+   "id": "ZEC-20261021",
+   "symbol": "ZEC",
+   "status": "CLOSED_STOP",
+   "realized_usd": 281.82,
+   "entry": 1254.0,
+   "exit_px": 1178.0,
+   "closed_on": "2026-10-24",
+   "events": [
+    {
+     "ts": "2026-10-24 22:01",
+     "act": "EXIT_STOP",
+     "px": 1178.0,
+     "qty": 0.23923445
+    }
+   ]
+  },
+  {
+   "id": "BTC-20261005",
+   "symbol": "BTC",
+   "status": "CLOSED_STOP",
+   "realized_usd": 2240.88,
+   "entry": 84000,
+   "exit_px": 78900,
+   "closed_on": "2026-10-30",
+   "events": [
+    {
+     "ts": "2026-10-30 22:00",
+     "act": "EXIT_STOP",
+     "px": 78900,
+     "qty": 0.02860351
+    }
+   ]
+  },
+  {
+   "id": "BNB-20261023",
+   "symbol": "BNB",
+   "status": "CLOSED_STOP",
+   "realized_usd": 288.45,
+   "entry": 727.5,
+   "exit_px": 699.5,
+   "closed_on": "2026-10-30",
+   "events": [
+    {
+     "ts": "2026-10-30 22:00",
+     "act": "EXIT_STOP",
+     "px": 699.5,
+     "qty": 0.41237113
+    }
+   ]
+  },
+  {
+   "id": "TRX-20261014",
+   "symbol": "TRX",
+   "status": "CLOSED_STOP",
+   "realized_usd": 292.32,
+   "entry": 0.332,
+   "exit_px": 0.3235,
+   "closed_on": "2026-10-31",
+   "events": [
+    {
+     "ts": "2026-10-31 22:02",
+     "act": "EXIT_STOP",
+     "px": 0.3235,
+     "qty": 903.61445783
+    }
+   ]
+  },
+  {
+   "id": "PEPE-20261023",
+   "symbol": "PEPE",
+   "status": "CLOSED_STOP",
+   "realized_usd": 275.94,
+   "entry": 4.675e-06,
+   "exit_px": 4.3e-06,
+   "closed_on": "2026-10-24",
+   "events": [
+    {
+     "ts": "2026-10-24 22:00",
+     "act": "EXIT_STOP",
+     "px": 4.3e-06,
+     "qty": 64171122.99465241,
+     "backfilled": "weekly-review-2026-11-08: session low 4.23e-06 breached 4.30e-06 stop on 24 Oct; snapshot-only evaluate() missed it"
+    }
+   ]
+  },
+  {
+   "id": "BTC-20261202",
+   "symbol": "BTC",
+   "status": "CLOSED_STOP",
+   "realized_usd": 2433.99,
+   "entry": 58700.0,
+   "exit_px": 57150.0,
+   "closed_on": "2026-12-03",
+   "events": [
+    {
+     "ts": "2026-12-03 22:00",
+     "act": "EXIT_STOP",
+     "px": 57150.0,
+     "qty": 0.04258944
+    }
+   ]
+  },
+  {
+   "id": "HYPE-20261202",
+   "symbol": "HYPE",
+   "status": "CLOSED_STOP",
+   "realized_usd": 2416.03,
+   "entry": 65.5,
+   "exit_px": 63.3,
+   "closed_on": "2026-12-03",
+   "events": [
+    {
+     "ts": "2026-12-03 22:00",
+     "act": "EXIT_STOP",
+     "px": 63.3,
+     "qty": 38.16793893
+    }
+   ]
+  },
+  {
+   "id": "NEAR-20261203",
+   "symbol": "NEAR",
+   "status": "CLOSED_STOP",
+   "realized_usd": 1291.02,
+   "entry": 3.2,
+   "exit_px": 2.97,
+   "closed_on": "2026-12-05",
+   "events": [
+    {
+     "ts": "2026-12-05 22:00",
+     "act": "EXIT_STOP",
+     "px": 2.97,
+     "qty": 434.6875
+    }
+   ]
+  }
+ ],
+ "last_sync": "2026-12-20 22:01",
+ "equity_history": [
+  {
+   "date": "2026-10-05",
+   "equity": 10126.0,
+   "realized": 0.0,
+   "unreal": 126.0,
+   "deployed": 63.0,
+   "open": 5,
+   "btc": 85766.87
+  },
+  {
+   "date": "2026-10-06",
+   "equity": 10240.65,
+   "realized": 0.0,
+   "unreal": 240.65,
+   "deployed": 77.0,
+   "open": 8,
+   "btc": 86286.01
+  },
+  {
+   "date": "2026-10-07",
+   "equity": 9942.94,
+   "realized": 0.0,
+   "unreal": -57.06,
+   "deployed": 87.0,
+   "open": 11,
+   "btc": 83078.53
+  },
+  {
+   "date": "2026-10-08",
+   "equity": 9530.5,
+   "realized": 841.15,
+   "unreal": -410.65,
+   "deployed": 84.0,
+   "open": 11,
+   "btc": 81289.32
+  },
+  {
+   "date": "2026-10-09",
+   "equity": 9638.39,
+   "realized": 841.15,
+   "unreal": -302.76,
+   "deployed": 90.0,
+   "open": 13,
+   "btc": 82592.0
+  },
+  {
+   "date": "2026-10-10",
+   "equity": 9825.01,
+   "realized": 1059.73,
+   "unreal": -136.72,
+   "deployed": 94.0,
+   "open": 15,
+   "btc": 82826.0
+  },
+  {
+   "date": "2026-10-11",
+   "equity": 9804.92,
+   "realized": 1059.73,
+   "unreal": -156.81,
+   "deployed": 94.0,
+   "open": 15,
+   "btc": 83079.38
+  },
+  {
+   "date": "2026-10-12",
+   "equity": 9879.58,
+   "realized": 1168.16,
+   "unreal": -91.58,
+   "deployed": 93.0,
+   "open": 15,
+   "btc": 82987.05
+  },
+  {
+   "date": "2026-10-13",
+   "equity": 9638.09,
+   "realized": 3888.96,
+   "unreal": -53.87,
+   "deployed": 63.0,
+   "open": 12,
+   "btc": 83309.64
+  },
+  {
+   "date": "2026-10-14",
+   "equity": 9557.21,
+   "realized": 4657.64,
+   "unreal": -102.43,
+   "deployed": 58.0,
+   "open": 10,
+   "btc": 82400.02
+  },
+  {
+   "date": "2026-10-15",
+   "equity": 9384.16,
+   "realized": 6719.42,
+   "unreal": -135.26,
+   "deployed": 36.0,
+   "open": 3,
+   "btc": 80330.0
+  },
+  {
+   "date": "2026-10-16",
+   "equity": 9488.77,
+   "realized": 6719.42,
+   "unreal": -30.65,
+   "deployed": 42.0,
+   "open": 5,
+   "btc": 81961.61
+  },
+  {
+   "date": "2026-10-17",
+   "equity": 9418.61,
+   "realized": 6719.42,
+   "unreal": -100.81,
+   "deployed": 42.0,
+   "open": 5,
+   "btc": 81506.86
+  },
+  {
+   "date": "2026-10-18",
+   "equity": 9387.55,
+   "realized": 7288.88,
+   "unreal": -101.33,
+   "deployed": 36.0,
+   "open": 3,
+   "btc": 81561.06
+  },
+  {
+   "date": "2026-10-19",
+   "equity": 9406.65,
+   "realized": 7288.88,
+   "unreal": -82.23,
+   "deployed": 39.0,
+   "open": 4,
+   "btc": 81915.82
+  },
+  {
+   "date": "2026-10-20",
+   "equity": 9458.66,
+   "realized": 7288.88,
+   "unreal": -30.22,
+   "deployed": 42.0,
+   "open": 5,
+   "btc": 82334.44
+  },
+  {
+   "date": "2026-10-21",
+   "equity": 9533.78,
+   "realized": 7288.88,
+   "unreal": 44.9,
+   "deployed": 48.0,
+   "open": 7,
+   "btc": 83738.0
+  },
+  {
+   "date": "2026-10-22",
+   "equity": 9400.07,
+   "realized": 7553.9,
+   "unreal": -53.84,
+   "deployed": 39.0,
+   "open": 6,
+   "btc": 81816.3
+  },
+  {
+   "date": "2026-10-23",
+   "equity": 9421.88,
+   "realized": 7553.9,
+   "unreal": -32.03,
+   "deployed": 45.0,
+   "open": 8,
+   "btc": 82006.0
+  },
+  {
+   "date": "2026-10-24",
+   "equity": 9274.98,
+   "realized": 8683.33,
+   "unreal": -108.36,
+   "deployed": 33.0,
+   "open": 4,
+   "btc": 80724.02
+  },
+  {
+   "date": "2026-10-25",
+   "equity": 9264.28,
+   "realized": 8683.33,
+   "unreal": -119.05,
+   "deployed": 33.0,
+   "open": 4,
+   "btc": 80360.76
+  },
+  {
+   "date": "2026-10-26",
+   "equity": 9240.24,
+   "realized": 8683.33,
+   "unreal": -143.1,
+   "deployed": 33.0,
+   "open": 4,
+   "btc": 79606.51
+  },
+  {
+   "date": "2026-10-27",
+   "equity": 9251.86,
+   "realized": 8683.33,
+   "unreal": -131.48,
+   "deployed": 33.0,
+   "open": 4,
+   "btc": 79976.0
+  },
+  {
+   "date": "2026-10-28",
+   "equity": 9311.07,
+   "realized": 8683.33,
+   "unreal": -72.27,
+   "deployed": 33.0,
+   "open": 4,
+   "btc": 80749.8
+  },
+  {
+   "date": "2026-10-29",
+   "equity": 9296.79,
+   "realized": 8683.33,
+   "unreal": -86.54,
+   "deployed": 33.0,
+   "open": 4,
+   "btc": 80354.01
+  },
+  {
+   "date": "2026-10-30",
+   "equity": 9256.39,
+   "realized": 11228.6,
+   "unreal": 30.48,
+   "deployed": 6.0,
+   "open": 2,
+   "btc": 77066.01
+  },
+  {
+   "date": "2026-10-31",
+   "equity": 9239.09,
+   "realized": 11520.92,
+   "unreal": 20.86,
+   "deployed": 3.0,
+   "open": 1,
+   "btc": 77526.14
+  },
+  {
+   "date": "2026-11-01",
+   "equity": 9234.59,
+   "realized": 11520.92,
+   "unreal": 16.36,
+   "deployed": 3.0,
+   "open": 1,
+   "btc": 78006.06
+  },
+  {
+   "date": "2026-11-02",
+   "equity": 9226.25,
+   "realized": 11520.92,
+   "unreal": 8.02,
+   "deployed": 3.0,
+   "open": 1,
+   "btc": 77956.64
+  },
+  {
+   "date": "2026-11-03",
+   "equity": 9227.53,
+   "realized": 11520.92,
+   "unreal": 9.3,
+   "deployed": 3.0,
+   "open": 1,
+   "btc": 77220.0
+  },
+  {
+   "date": "2026-11-04",
+   "equity": 9231.39,
+   "realized": 11520.92,
+   "unreal": 13.16,
+   "deployed": 3.0,
+   "open": 1,
+   "btc": 78256.0
+  },
+  {
+   "date": "2026-11-05",
+   "equity": 9233.31,
+   "realized": 11520.92,
+   "unreal": 15.08,
+   "deployed": 3.0,
+   "open": 1,
+   "btc": 79666.01
+  },
+  {
+   "date": "2026-11-06",
+   "equity": 9241.01,
+   "realized": 11520.92,
+   "unreal": 22.78,
+   "deployed": 3.0,
+   "open": 1,
+   "btc": 75722.53
+  },
+  {
+   "date": "2026-11-07",
+   "equity": 9233.95,
+   "realized": 11520.92,
+   "unreal": 15.72,
+   "deployed": 3.0,
+   "open": 1,
+   "btc": 75943.56
+  },
+  {
+   "date": "2026-11-08",
+   "equity": 9194.17,
+   "realized": 11796.86,
+   "unreal": 0,
+   "deployed": 0.0,
+   "open": 0,
+   "btc": 75920.32
+  },
+  {
+   "date": "2026-11-09",
+   "equity": 9194.17,
+   "realized": 11796.86,
+   "unreal": 0,
+   "deployed": 0.0,
+   "open": 0,
+   "btc": 74722.53
+  },
+  {
+   "date": "2026-11-10",
+   "equity": 9194.17,
+   "realized": 11796.86,
+   "unreal": 0,
+   "deployed": 0.0,
+   "open": 0,
+   "btc": 73841.35
+  },
+  {
+   "date": "2026-11-11",
+   "equity": 9194.17,
+   "realized": 11796.86,
+   "unreal": 0,
+   "deployed": 0.0,
+   "open": 0,
+   "btc": 73872.01
+  },
+  {
+   "date": "2026-11-12",
+   "equity": 9194.17,
+   "realized": 11796.86,
+   "unreal": 0,
+   "deployed": 0.0,
+   "open": 0,
+   "btc": 72459.59
+  },
+  {
+   "date": "2026-11-13",
+   "equity": 9194.17,
+   "realized": 11796.86,
+   "unreal": 0,
+   "deployed": 0.0,
+   "open": 0,
+   "btc": 69557.22
+  },
+  {
+   "date": "2026-11-14",
+   "equity": 9194.17,
+   "realized": 11796.86,
+   "unreal": 0,
+   "deployed": 0.0,
+   "open": 0,
+   "btc": 66364.99
+  },
+  {
+   "date": "2026-11-15",
+   "equity": 9194.17,
+   "realized": 11796.86,
+   "unreal": 0,
+   "deployed": 0.0,
+   "open": 0,
+   "btc": 65340.0
+  },
+  {
+   "date": "2026-11-16",
+   "equity": 9194.17,
+   "realized": 11796.86,
+   "unreal": 0,
+   "deployed": 0.0,
+   "open": 0,
+   "btc": 64117.98
+  },
+  {
+   "date": "2026-11-17",
+   "equity": 9194.17,
+   "realized": 11796.86,
+   "unreal": 0,
+   "deployed": 0.0,
+   "open": 0,
+   "btc": 65038.47
+  },
+  {
+   "date": "2026-11-18",
+   "equity": 9194.17,
+   "realized": 11796.86,
+   "unreal": 0,
+   "deployed": 0.0,
+   "open": 0,
+   "btc": 63967.54
+  },
+  {
+   "date": "2026-11-19",
+   "equity": 9194.17,
+   "realized": 11796.86,
+   "unreal": 0,
+   "deployed": 0.0,
+   "open": 0,
+   "btc": 64019.63
+  },
+  {
+   "date": "2026-11-20",
+   "equity": 9194.17,
+   "realized": 11796.86,
+   "unreal": 0,
+   "deployed": 0.0,
+   "open": 0,
+   "btc": 61858.01
+  },
+  {
+   "date": "2026-11-21",
+   "equity": 9194.17,
+   "realized": 11796.86,
+   "unreal": 0,
+   "deployed": 0.0,
+   "open": 0,
+   "btc": 60332.05
+  },
+  {
+   "date": "2026-11-22",
+   "equity": 9194.17,
+   "realized": 11796.86,
+   "unreal": 0,
+   "deployed": 0.0,
+   "open": 0,
+   "btc": 60767.03
+  },
+  {
+   "date": "2026-11-23",
+   "equity": 9194.17,
+   "realized": 11796.86,
+   "unreal": 0,
+   "deployed": 0.0,
+   "open": 0,
+   "btc": 63712.26
+  },
+  {
+   "date": "2026-11-24",
+   "equity": 9194.17,
+   "realized": 11796.86,
+   "unreal": 0,
+   "deployed": 0.0,
+   "open": 0,
+   "btc": 60396.44
+  },
+  {
+   "date": "2026-11-25",
+   "equity": 9194.17,
+   "realized": 11796.86,
+   "unreal": 0,
+   "deployed": 0.0,
+   "open": 0,
+   "btc": 58171.03
+  },
+  {
+   "date": "2026-11-26",
+   "equity": 9194.17,
+   "realized": 11796.86,
+   "unreal": 0,
+   "deployed": 0.0,
+   "open": 0,
+   "btc": 60891.35
+  },
+  {
+   "date": "2026-11-27",
+   "equity": 9194.17,
+   "realized": 11796.86,
+   "unreal": 0,
+   "deployed": 0.0,
+   "open": 0,
+   "btc": 61442.01
+  },
+  {
+   "date": "2026-11-28",
+   "equity": 9194.17,
+   "realized": 11796.86,
+   "unreal": 0,
+   "deployed": 0.0,
+   "open": 0,
+   "btc": 59176.5
+  },
+  {
+   "date": "2026-11-29",
+   "equity": 9194.17,
+   "realized": 11796.86,
+   "unreal": 0,
+   "deployed": 0.0,
+   "open": 0,
+   "btc": 59695.7
+  },
+  {
+   "date": "2026-11-30",
+   "equity": 9194.17,
+   "realized": 11796.86,
+   "unreal": 0,
+   "deployed": 0.0,
+   "open": 0,
+   "btc": 59125.65
+  },
+  {
+   "date": "2026-12-01",
+   "equity": 9194.17,
+   "realized": 11796.86,
+   "unreal": 0,
+   "deployed": 0.0,
+   "open": 0,
+   "btc": 60443.49
+  },
+  {
+   "date": "2026-12-02",
+   "equity": 9269.83,
+   "realized": 11796.86,
+   "unreal": 75.66,
+   "deployed": 50.0,
+   "open": 2,
+   "btc": 59589.32
+  },
+  {
+   "date": "2026-12-03",
+   "equity": 9090.7,
+   "realized": 16646.88,
+   "unreal": 46.51,
+   "deployed": 13.9,
+   "open": 1,
+   "btc": 52575.2
+  },
+  {
+   "date": "2026-12-04",
+   "equity": 9098.96,
+   "realized": 16646.88,
+   "unreal": 54.77,
+   "deployed": 13.9,
+   "open": 1,
+   "btc": 51991.58
+  },
+  {
+   "date": "2026-12-05",
+   "equity": 8944.21,
+   "realized": 17937.9,
+   "unreal": 0,
+   "deployed": 0.0,
+   "open": 0,
+   "btc": 42203.67
+  },
+  {
+   "date": "2026-12-06",
+   "equity": 8944.21,
+   "realized": 17937.9,
+   "unreal": 0,
+   "deployed": 0.0,
+   "open": 0,
+   "btc": 45991.18
+  },
+  {
+   "date": "2026-12-07",
+   "equity": 8944.21,
+   "realized": 17937.9,
+   "unreal": 0,
+   "deployed": 0.0,
+   "open": 0,
+   "btc": 46710.33
+  },
+  {
+   "date": "2026-12-08",
+   "equity": 8944.21,
+   "realized": 17937.9,
+   "unreal": 0,
+   "deployed": 0.0,
+   "open": 0,
+   "btc": 47679.48
+  },
+  {
+   "date": "2026-12-09",
+   "equity": 8944.21,
+   "realized": 17937.9,
+   "unreal": 0,
+   "deployed": 0.0,
+   "open": 0,
+   "btc": 49671.45
+  },
+  {
+   "date": "2026-12-10",
+   "equity": 8944.21,
+   "realized": 17937.9,
+   "unreal": 0,
+   "deployed": 0.0,
+   "open": 0,
+   "btc": 48187.41
+  },
+  {
+   "date": "2026-12-11",
+   "equity": 8944.21,
+   "realized": 17937.9,
+   "unreal": 0,
+   "deployed": 0.0,
+   "open": 0,
+   "btc": 46538.63
+  },
+  {
+   "date": "2026-12-12",
+   "equity": 8944.21,
+   "realized": 17937.9,
+   "unreal": 0,
+   "deployed": 0.0,
+   "open": 0,
+   "btc": 47887.28
+  },
+  {
+   "date": "2026-12-13",
+   "equity": 8944.21,
+   "realized": 17937.9,
+   "unreal": 0,
+   "deployed": 0.0,
+   "open": 0,
+   "btc": 47936.08
+  },
+  {
+   "date": "2026-12-14",
+   "equity": 8944.21,
+   "realized": 17937.9,
+   "unreal": 0.0,
+   "deployed": 0.0,
+   "open": 0,
+   "btc": 46842.22
+  },
+  {
+   "date": "2026-12-15",
+   "equity": 8944.21,
+   "realized": 17937.9,
+   "unreal": 0.0,
+   "deployed": 0.0,
+   "open": 0,
+   "btc": 45710.54
+  },
+  {
+   "date": "2026-12-16",
+   "equity": 8944.21,
+   "realized": 17937.9,
+   "unreal": 0.0,
+   "deployed": 0.0,
+   "open": 0,
+   "btc": 43840.83
+  },
+  {
+   "date": "2026-12-17",
+   "equity": 8944.21,
+   "realized": 17937.9,
+   "unreal": 0.0,
+   "deployed": 0.0,
+   "open": 0,
+   "btc": 45423.72
+  },
+  {
+   "date": "2026-12-18",
+   "equity": 8944.21,
+   "realized": 17937.9,
+   "unreal": 0.0,
+   "deployed": 0.0,
+   "open": 0,
+   "btc": 44094.28
+  },
+  {
+   "date": "2026-12-19",
+   "equity": 8944.21,
+   "realized": 17937.9,
+   "unreal": 0.0,
+   "deployed": 0.0,
+   "open": 0,
+   "btc": 47334.17
+  },
+  {
+   "date": "2026-12-20",
+   "equity": 8944.21,
+   "realized": 17937.9,
+   "unreal": 0.0,
+   "deployed": 0.0,
+   "open": 0,
+   "btc": 46500.0
+  }
+ ],
+ "gates": [
+  {
+   "gate": "aggregate_open_risk",
+   "limit": 6.0,
+   "actual": 0.0,
+   "unit": "% of equity",
+   "status": "PASS",
+   "detail": "$0 at risk across 0 open (0.00% of base)"
+  },
+  {
+   "gate": "cash_floor",
+   "limit": 10.0,
+   "actual": 100.0,
+   "unit": "% of equity",
+   "status": "PASS",
+   "detail": "$8,944 cash (89.44% of base)"
+  }
+ ],
+ "trims": [
+  {
+   "date": "2026-10-22",
+   "symbol": "BTC",
+   "reason": "concentration 31.21% > 25% limit",
+   "policy": "partial",
+   "mark": 81758.3,
+   "qty": 0.00711078,
+   "proceeds_usd": 581.37,
+   "realized_usd": -15.94
+  }
+ ]
+}

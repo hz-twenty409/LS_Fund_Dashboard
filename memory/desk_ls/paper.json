@@ -1,0 +1,91 @@
+{
+ "start": "2026-12-21",
+ "generated": "2026-12-21",
+ "per_sleeve": 10000.0,
+ "capital": 30000.0,
+ "sleeves": [
+  {
+   "key": "anchor1_theme",
+   "label": "A1 Thematic AI capex L/S",
+   "longs": {
+    "NVDA": 0.25,
+    "TSM": 0.25,
+    "AVGO": 0.25,
+    "ASML": 0.25
+   },
+   "shorts": {
+    "CRWV": 0.15,
+    "BRUN": 0.15,
+    "NBIS": 0.1,
+    "APLD": 0.1
+   },
+   "long_gross": 1,
+   "short_gross": 0.5,
+   "daily": [
+    [
+     "2026-12-21",
+     10000.0
+    ]
+   ]
+  },
+  {
+   "key": "anchor2_quality",
+   "label": "A2 Quality long / junk short",
+   "longs": {
+    "V": 0.25,
+    "MA": 0.25,
+    "COST": 0.25,
+    "MSFT": 0.25
+   },
+   "shorts": {
+    "M": 0.34,
+    "KSS": 0.33,
+    "BBWI": 0.33
+   },
+   "long_gross": 1,
+   "short_gross": 0.5,
+   "daily": [
+    [
+     "2026-12-21",
+     10000.0
+    ]
+   ]
+  },
+  {
+   "key": "anchor3_130_30",
+   "label": "A3 130/30 core",
+   "longs": {
+    "NVDA": 0.3,
+    "MSFT": 0.3,
+    "COST": 0.25,
+    "V": 0.25,
+    "MA": 0.2
+   },
+   "shorts": {
+    "F": 0.4,
+    "CCL": 0.3,
+    "KSS": 0.3
+   },
+   "long_gross": 1.3,
+   "short_gross": 0.3,
+   "daily": [
+    [
+     "2026-12-21",
+     10000.0
+    ]
+   ]
+  }
+ ],
+ "rows": [
+  {
+   "date": "2026-12-21",
+   "pnl": 0.0,
+   "equity": 30000.0,
+   "sleeves": {
+    "A1 Thematic AI capex L/S": 0.0,
+    "A2 Quality long / junk short": 0.0,
+    "A3 130/30 core": 0.0
+   }
+  }
+ ]
+}

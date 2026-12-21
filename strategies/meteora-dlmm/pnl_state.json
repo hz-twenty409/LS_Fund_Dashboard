@@ -1,0 +1,1515 @@
+{
+ "strategy": "meteora-dlmm",
+ "updated": "2026-12-20",
+ "mode": "paper-simulation (no live wallet)",
+ "capital_paper_usd": 10000,
+ "data_source": "dlmm.datapi.meteora.ag /pools (live)",
+ "scale_rule": "fee_tvl_ratio.24h from the API is ALREADY percent/day (0.129 == 0.129%/day). Never multiply by 100.",
+ "data_gap_closed": "The 2026-10-11 snapshot carried no price and no full pool address, so Week 0 could not be marked to market. The API DOES expose `address` and `current_price`; every position below now records both. From Week 1 onward PnL is exact, not modelled.",
+ "verification_20261018": {
+  "snapshot_vs_live": "16/18 rows matched exactly; 2 drifted within normal intra-window movement (BORDR 2.88->2.80, VEIL 3.31->3.29 %/day). Snapshot accepted.",
+  "hermes_prose_fix": "CONFIRMED FIXED - section 3 no longer hardcodes ratios and explicitly points to the live snapshot. The 100x restatement did not recur.",
+  "live_repull": "2026-10-18T17:05 SGT, 29 blue-chip + 50 mid-cap pools"
+ },
+ "week0_review": {
+  "date": "2026-10-11",
+  "status": "closed at the 2026-10-18 run",
+  "fees_modelled_gross_usd": 172.66,
+  "fees_modelled_conservative_usd": 114.7,
+  "note": "Gross assumes in-range 85% (A/B) / 60% (Tier C). $57.96 of it is QI-SOL, whose TVL collapsed to $27k - that fee stream is not real; conservative figure excludes it.",
+  "by_tier_gross_usd": {
+   "A": 17.14,
+   "B": 21.34,
+   "C": 134.19
+  },
+  "composition": [
+   {
+    "pair": "SOL-USDC",
+    "fr_0": 0.062,
+    "fr_1": 0.13,
+    "decay_pct": 110,
+    "fees_usd": 17.14
+   },
+   {
+    "pair": "HYPE-SOL",
+    "fr_0": 0.19,
+    "fr_1": 0.08,
+    "decay_pct": -58,
+    "fees_usd": 8.03
+   },
+   {
+    "pair": "MET-SOL",
+    "fr_0": 0.162,
+    "fr_1": 0.1,
+    "decay_pct": -38,
+    "fees_usd": 6.24
+   },
+   {
+    "pair": "JUP-SOL",
+    "fr_0": 0.088,
+    "fr_1": 0.05,
+    "decay_pct": -43,
+    "fees_usd": 2.46
+   },
+   {
+    "pair": "wNEAR-USDC",
+    "fr_0": 0.138,
+    "fr_1": 0.12,
+    "decay_pct": -13,
+    "fees_usd": 4.61
+   },
+   {
+    "pair": "STRK-USDC",
+    "fr_0": 6.04,
+    "fr_1": 0.17,
+    "decay_pct": -97,
+    "fees_usd": 26.08
+   },
+   {
+    "pair": "QI-SOL",
+    "fr_0": 9.84,
+    "fr_1": 3.96,
+    "decay_pct": -60,
+    "fees_usd": 57.96
+   },
+   {
+    "pair": "CLAUDIA-SOL",
+    "fr_0": 3.94,
+    "fr_1": 2.14,
+    "decay_pct": -46,
+    "fees_usd": 25.54
+   },
+   {
+    "pair": "HOTBOT-SOL",
+    "fr_0": 4.52,
+    "fr_1": 1.34,
+    "decay_pct": -70,
+    "fees_usd": 24.61
+   }
+  ],
+  "divergence": "NOT MEASURED - Week 0 entry marks were never captured. Not estimated, not fabricated.",
+  "lesson": "Tier-C single-day density prints decayed 46-97% within one week. Treating them as a fee stream was the error; they are one-off harvest events at best."
+ },
+ "week1_entry": {
+  "date": "2026-10-18",
+  "breakeven_test": "fee density (%/day) must clear expected daily divergence: majors ~0.3-0.5, memecoins ~2-3",
+  "positions": [
+   {
+    "pair": "SOL-USDC",
+    "pool_address": "5rCf1DM8LjKTw4YqhnoLcngyZYeNnQqztScTogYHAS6",
+    "bin_step": 4,
+    "bins": 138,
+    "tier": "A",
+    "alloc_usd": 4000,
+    "entry_price_sol_usdc": 103.11136707180611,
+    "fee_tvl_daily_pct": 0.1288,
+    "tvl_usd": 4356206,
+    "vol24_usd": 14541238,
+    "verdict": "CORE - deepest pool, $14.5M vol, 0.13%/day, turnover 3.3x. Widened to 138 bins per the IL rule.",
+    "stop": "exit below range min (chart support near 50% mark)"
+   },
+   {
+    "pair": "FTR-SOL",
+    "pool_address": "2jAq7KMy4eqxex1DQHo1nSybEv2yTY94dUDKmvZ2yUb3",
+    "bin_step": 50,
+    "bins": 69,
+    "tier": "C",
+    "alloc_usd": 200,
+    "entry_price_sol": 2.4096383578086e-05,
+    "fee_tvl_daily_pct": 5.8252,
+    "tvl_usd": 227762,
+    "vol24_usd": 1969534,
+    "verdict": "HARVEST ONLY - only name clearing its hurdle (5.83%/day vs ~2-3 needed). Turnover 8.6x = launch pump, not steady state. ONE pool only: the second FTR pool (bin 100, 4.22%) is the same token - taking both doubles the same risk.",
+    "time_stop": "out after 2 weeks or when density drops below 2%/day"
+   },
+   {
+    "pair": "CLAUDIA-SOL",
+    "pool_address": "DfHEafDf9vk6tJzo7UEUQK6hMWnikzFvvW55WsxDyJuU",
+    "bin_step": 125,
+    "bins": 69,
+    "tier": "C",
+    "alloc_usd": 100,
+    "entry_price_sol": 8.9818089692847e-05,
+    "fee_tvl_daily_pct": 2.137,
+    "tvl_usd": 457743,
+    "vol24_usd": 606788,
+    "verdict": "MARGINAL - 2.14%/day sits right on the memecoin hurdle. Minimum size, strict stop.",
+    "time_stop": "out after 2 weeks"
+   }
+  ],
+  "cash_usd": 5700,
+  "cash_pct": 57,
+  "fee_projection_usd_week": 35.7,
+  "rationale": "Tier B was NOT taken. Every Tier-B pool failed the breakeven test after one week of density decay (0.05-0.12%/day vs 0.3-0.5 needed). 57% cash is the deliberate output of a week with no defensible carry, not an oversight."
+ },
+ "rejected_this_week": {
+  "HYPE-SOL": "0.08%/day, density -58% wk/wk. Fails hurdle.",
+  "MET-SOL": "0.10%/day, -38%. Fails.",
+  "JUP-SOL": "0.05%/day, -43%. Fails.",
+  "wNEAR-USDC": "0.12%/day, -13%. Fails.",
+  "STRK-USDC": "6.04 -> 0.17%/day (-97%). The clearest proof that Tier-C prints are single-day artifacts.",
+  "QI-SOL": "TVL collapsed to $27k from ~$250k. Liquidity drain - do not touch.",
+  "STONK-SOL": "0.17%/day looks good vs Tier B, but memecoin vol (sigma ~25%/wk) needs ~2-3%/day to break even. Fails.",
+  "MU-USDC": "0.13%/day, $3.9M TVL - but MU is a tokenised equity: market-hours gap and issuer/oracle risk. LP is 24/7, the underlying is not. Excluded on principle.",
+  "USDC-SOL bin2": "0.41%/day on $109k TVL with $2.25M volume = 20x turnover. Churn artifact, not stayable.",
+  "TRUMP-USDC": "Deep ($6.2M) and liquid but only 0.06%/day. Too thin to pay for the risk.",
+  "BP-USDC": "0.06%/day. Fails."
+ },
+ "missed_by_hermes": {
+  "SOL-HYPE": "pool 6oQ9wVex4mKZti2GsGCfD8FWTMMC9PLQkztRU5cd6MK8 - 0.186%/day on $734k TVL with $3.64M volume (5x turnover). Hermes picked HYPE-SOL at 0.08%/day; SOL-HYPE is 2.3x the density on 3.6x the volume. Same token pair, better pool. Still fails the hurdle this week, but it is the right HYPE pool to watch.",
+  "STONK-SOL": "Top blue-chip density at 0.17%/day - worth tracking, still short of the memecoin hurdle."
+ },
+ "weeks": [
+  {
+   "date": "2026-10-11",
+   "label": "Week 0",
+   "status": "closed 2026-10-18",
+   "fees_usd": 114.7,
+   "divergence": "unmeasured"
+  },
+  {
+   "date": "2026-10-18",
+   "label": "Week 1 - entry",
+   "status": "closed 2026-10-25",
+   "fees_usd": 50.98,
+   "divergence": -138.36,
+   "net_usd": -257.04,
+   "nav_close": 9742.96
+  },
+  {
+   "date": "2026-10-25",
+   "label": "Week 2 - entry",
+   "status": "closed 2026-11-01",
+   "fees_usd": 20.15,
+   "divergence": -72.64,
+   "deployed": 4000,
+   "cash": 5742.96,
+   "proj_fees": 30.6,
+   "net_usd": -52.48,
+   "nav_close": 9591.43
+  },
+  {
+   "date": "2026-11-01",
+   "label": "Week 3 - entry",
+   "status": "open",
+   "fees_usd": null,
+   "divergence": null,
+   "deployed": 3900,
+   "cash": 5691.43,
+   "proj_fees": 28.07
+  },
+  {
+   "date": "2026-11-01",
+   "label": "Week 3 - entry",
+   "status": "closed 2026-11-08",
+   "fees_usd": 10.13,
+   "divergence": -87.2,
+   "deployed": 3900,
+   "cash": 5691.43,
+   "proj_fees": 28.07,
+   "net_usd": -206.79,
+   "nav_close": 9384.64,
+   "note": "SOL-HYPE closed on its pre-committed trigger; entry mark was never persisted so its own PnL is unmeasurable (bounded +/-$40)."
+  },
+  {
+   "date": "2026-11-08",
+   "label": "Week 4 - entry",
+   "status": "closed 2026-11-15",
+   "fees_usd": 1.29,
+   "divergence": -3.8,
+   "deployed": 2300,
+   "cash": 7084.64,
+   "proj_fees": 40.52,
+   "net_usd": -30.36,
+   "nav_close": 9354.28,
+   "note": "Stop fired at 86.54 on the Nov-8 daily close and saved $321.57 vs marking at 70.95. STONK trial closed on its density trigger but PnL is unmeasurable: the token was redenominated ~71:1 mid-week."
+  },
+  {
+   "date": "2026-11-15",
+   "label": "Week 5 - entry",
+   "status": "closed",
+   "fees_usd": 8.66,
+   "divergence": -0.99,
+   "deployed": 1400,
+   "cash": 7954.28,
+   "proj_fees": 12.43,
+   "net_usd": 7.67,
+   "nav_close": 9348.83,
+   "note": "SOL-USDC $1,400 at +-15% / 756 bins, risk-budget stop 64.15. Size derived from risk budget, not conviction. Tier B skipped on the measurement gate; Tier C zero for the 5th week."
+  },
+  {
+   "date": "2026-11-29",
+   "label": "Week 6 - entry",
+   "status": "closed",
+   "fees_usd": 6.25,
+   "divergence": -95.98,
+   "deployed": 1700,
+   "cash": 7648.83,
+   "proj_fees": 4.82,
+   "net_usd": -89.73,
+   "nav_close": 9121.04,
+   "note": "SOL-USDC $1,700 at +-15% / 750 bins, stop 64.15 (real double-bottom shelf, daily close). First net-positive week banked (+$7.53). Tier B/C zero with per-pool reasons."
+  },
+  {
+   "date": "2026-12-06",
+   "label": "Week 7 - entry",
+   "status": "closed",
+   "fees_usd": 3.59,
+   "divergence": -0.39,
+   "deployed": 950,
+   "cash": 8171.04,
+   "proj_fees": 4.49,
+   "net_usd": 3.2,
+   "nav_close": 9116.94,
+   "note": "SOL-USDC 950 at +-18% / 910 bins, risk-budget stop 50.50 on INTRADAY TOUCH. Stop-evaluation rule reversed on three-event evidence."
+  },
+  {
+   "date": "2026-12-13",
+   "label": "Week 8 - entry",
+   "status": "closed",
+   "fees_usd": 4.71,
+   "divergence": -2.14,
+   "deployed": 1150,
+   "cash": 7966.94,
+   "proj_fees": 3.62,
+   "net_usd": 2.57,
+   "nav_close": 9137.21,
+   "note": "SOL-USDC 1150 at +-15% / 756 bins, stop 51.00 under the 52.00/53.02 double bottom, touch-triggered. Width narrowed on p90 14.79."
+  },
+  {
+   "date": "2026-12-20",
+   "label": "Week 9 - entry",
+   "status": "open",
+   "fees_usd": null,
+   "divergence": null,
+   "deployed": 900,
+   "cash": 8237.21,
+   "proj_fees": 5.1,
+   "net_usd": null,
+   "nav_close": 9137.21,
+   "note": "SOL-USDC 900 at +-15% / 756 bins, stop 51.00 under the three-touch shelf. Size down on a wider stop distance."
+  }
+ ],
+ "next_run": "2026-12-27",
+ "week1_review": {
+  "date": "2026-10-18",
+  "closed": "2026-10-25",
+  "method": "EXACT - entry prices and pool addresses were recorded, so every position was marked to the live /pools/{address} endpoint instead of modelled.",
+  "deployed_usd": 4300,
+  "cash_at_entry_usd": 5700,
+  "closing_marks": {
+   "SOL-USDC": {
+    "entry_price": 103.11136707180611,
+    "mark_price": 100.70690391059448,
+    "move_pct": -2.332,
+    "range": [
+     100.3048,
+     105.9963
+    ],
+    "side": "in range (83% of the way to the lower edge)",
+    "lp_value": 3933.28,
+    "hold_value": 3953.36,
+    "il_usd": -20.08,
+    "fees_usd": 35.03,
+    "net_usd": 14.95,
+    "in_range_frac": 1.0
+   },
+   "FTR-SOL": {
+    "entry_price_sol": 2.4096383578086e-05,
+    "mark_price_sol": 2.752421894294e-06,
+    "move_pct": -88.58,
+    "range": [
+     2.029e-05,
+     2.862e-05
+    ],
+    "side": "100% FTR (below range) - PRICE COLLAPSE",
+    "lp_value": 23.87,
+    "hold_value": 111.42,
+    "il_usd": -87.55,
+    "fees_usd": 9.02,
+    "net_usd": -78.53,
+    "in_range_frac": 0.15,
+    "tvl_entry": 227762,
+    "tvl_now": 4040,
+    "tvl_change_pct": -98.23,
+    "exit_liquidity_warning": "TVL $227,762 -> $4,040 (-98.2%). The $23.87 mark assumes a buyer in a near-empty pool; the realisable exit is worse."
+   },
+   "CLAUDIA-SOL": {
+    "entry_price_sol": 8.9818089692847e-05,
+    "mark_price_sol": 2.7940284027437e-05,
+    "move_pct": -68.89,
+    "range": [
+     5.851e-05,
+     0.0001379
+    ],
+    "side": "100% CLAUDIA (below range) - PRICE COLLAPSE",
+    "lp_value": 34.82,
+    "hold_value": 65.55,
+    "il_usd": -30.73,
+    "fees_usd": 6.93,
+    "net_usd": -23.8,
+    "in_range_frac": 0.5,
+    "tvl_entry": 457743,
+    "tvl_now": 114218,
+    "tvl_change_pct": -75.05
+   }
+  },
+  "totals": {
+   "lp_value": 3991.98,
+   "hold_value": 4130.34,
+   "divergence_usd": -138.36,
+   "divergence_pct_deployed": -3.22,
+   "fees_usd": 50.98,
+   "net_vs_hold_usd": -87.38,
+   "underlying_move_usd": -169.66,
+   "net_vs_entry_usd": -257.04,
+   "book_nav_usd": 9742.96,
+   "book_return_pct": -2.57
+  },
+  "verdict": "The core worked; the Tier-C sleeve did not. SOL-USDC netted +$14.95 on $4,000 (+0.37%/wk) with IL held to -0.50%. FTR and CLAUDIA lost $102.33 on $300 (-34.1% of that sleeve) to token collapse, not fee decay - they carried the highest fee density in the book.",
+  "rules_that_fired": "Both Tier-C exits were mandated twice over: the 30% divergence cap was breached (-43.8% FTR, -30.7% CLAUDIA) AND price had left the range. The 1-2% sizing rule capped total damage at ~$106 on a $10k book."
+ },
+ "week2_entry": {
+  "date": "2026-10-25",
+  "book_nav_at_entry": 9742.96,
+  "breakeven_test": "Unchanged. Majors ~0.3-0.5%/day; memecoins ~2-3%/day. Tier C additionally needs a demonstrated survival signal, which no name currently shows.",
+  "positions": [
+   {
+    "pair": "SOL-USDC",
+    "pool_address": "5rCf1DM8LjKTw4YqhnoLcngyZYeNnQqztScTogYHAS6",
+    "bin_step": 4,
+    "bins": 138,
+    "tier": "A",
+    "alloc_usd": 4000,
+    "entry_price": 100.70690391059448,
+    "range_min": 97.966,
+    "range_max": 103.525,
+    "recentred": true,
+    "recentre_reason": "The Week-1 position sat 83% of the way to its lower edge (100.71 vs min 100.30). Per the de-range rule it is re-centred on the current snapshot price: [97.97, 103.53].",
+    "fee_tvl_daily_pct": 0.12139,
+    "tvl_usd": 4278925,
+    "vol24_usd": 12475437,
+    "verdict": "CORE - the only repeatable earner (+$14.95 net). Density 0.129 -> 0.121 wk/wk (-6%), the most stable pool in the book.",
+    "stop": "exit below range min"
+   }
+  ],
+  "cash_usd": 5742.96,
+  "cash_pct": 58.9,
+  "fee_projection_usd_week": 30.6,
+  "projection_basis": "$4,000 x 0.1214%/day x 7d x 90% in-range = $30.6. Last week the model projected $35.7 for the book and actual SOL-USDC fees were $35.03 - the fee model is calibrated.",
+  "tier_c_decision": "ZERO allocation. Two of two Week-1 Tier-C positions collapsed (FTR -88.6% price, CLAUDIA -68.9%). Fee density did not compensate - FTR had the HIGHEST density in the book at 5.83%/day.",
+  "tier_b_decision": "REJECTED again. JUP-SOL 0.07, HYPE-SOL 0.05, MET-SOL 0.07, wNEAR-USDC 0.13 %/day - none reaches the 0.3-0.5 majors hurdle. Second consecutive week."
+ },
+ "data_integrity_flags": [
+  {
+   "date": "2026-11-15",
+   "flag": "STONK token redenominated ~71:1 mid-position, so price legs recorded at entry are in retired units and PnL is permanently unmeasurable.",
+   "fix": "Record token MINT ADDRESS + TOTAL SUPPLY at entry. A mint/supply discontinuity is detectable; a raw price leg is not."
+  },
+  {
+   "date": "2026-11-15",
+   "flag": "Support-shelf heuristic cannot distinguish a shelf from a fresh 60-day low.",
+   "fix": "Require >=2 touches with recovery between them. If the only candidate is the current low, use a risk-budget stop and label it as such."
+  },
+  {
+   "date": "2026-11-15",
+   "flag": "This week's PnL was only correct after clamping the CLMM value function outside [Pa,Pb]; the unclamped version reported +$588 IL (a gain), which is impossible.",
+   "fix": "meteora_pnl_check.py must clamp P into [range_min, range_max] before computing x/y; assert IL <= 0 always."
+  },
+  {
+   "date": "2026-11-29",
+   "flag": "Hermes section 1 states SOL coverage as '+-12% = 82%'. Measured on 200d daily closes it is 85.7%; the 82% figure belongs to +-10% (82.1%). The bin count in the same line (565) is also wrong - +-12% at step 4 is 600 bins.",
+   "fix": "Quote coverage from this week's measurement, not a remembered constant. Both numbers now live in the verification appendix."
+  },
+  {
+   "date": "2026-11-29",
+   "flag": "Hermes section 3 Tier B/C names four pools absent from this week's snapshot or data: wNEAR-USDC (exists, $912K, 0.061%/d - below every gate), STRK-*, QI-SOL, HOTBOT-SOL (none in the top-50 by density OR volume). The named lists are template residue from an older week.",
+   "fix": "Tier B/C prose must be regenerated from the current snapshot each run, or state the gate failure explicitly. A named pool with no live row is unverifiable and should never reach the strategy section."
+  },
+  {
+   "date": "2026-12-06",
+   "flag": "RULE REVERSAL: stops evaluated on DAILY CLOSES cost money. Week 6's gap-through sold at 57.61 when a touch stop at 64.15 would have returned 149.59 more; Week 4 would have gained 21.96; Week 5 gained 0 (wick 64.87 never reached 64.15). Three events: touch +171.55, close 0.",
+   "fix": "Evaluate stops on INTRADAY TOUCH at the level. The noise protection close-evaluation was supposed to give is already provided by placing the stop below a shelf. Residual risk accepted and stated: an overnight gap below the level still slips."
+  },
+  {
+   "date": "2026-12-06",
+   "flag": "A dead pool can top a naive TVL sort: YZY-USDC shows 37.6M TVL on 502 USD of 24h volume at a 1.00% base fee; MELANIA-USDC 6.25M on 46 USD; arc-USDC 8.89M on 0 USD. Their fee density rounds to 0.00% but the TVL is larger than any live pool in the set.",
+   "fix": "Require 24h volume > 0 AND turnover >= 0.02x before a pool may appear in ANY tier, however it is sorted."
+  },
+  {
+   "date": "2026-12-06",
+   "flag": "Hermes added a POOL GATE block that itself flags 5 named-but-absent pools (HOTBOT-SOL, MET-SOL, QI-SOL, SOL-USDT, WNEAR-USDC). The renderer now marks its own template residue instead of asserting it as picks.",
+   "fix": "Keep it; verify the flagged list matches this run's snapshot. It did (none of the 5 appear in the top-50 by density or volume)."
+  },
+  {
+   "date": "2026-12-13",
+   "flag": "Hermes emitted a STOP-TOUCH CHECK block with a PASS verdict, but meteora_pnl_check.py has no --stop mode: the flag is silently ignored and the script runs ENTRY gates instead. A reader would take the block as an independent stop verification.",
+   "fix": "Verify the stop independently from klines every week (done: low 55.96 vs stop 50.50). If the stop gate is wanted in the pipeline, implement it in the checker with a real flag and an explicit mode in the header, not as prose in the Hermes render."
+  },
+  {
+   "date": "2026-12-13",
+   "flag": "Hermes still hardcodes +-12% = 82% and '~565 bins at step 4' in sections 1 and 2, unchanged for four weeks. Measured this week: +-15% = 89.3%, p90 14.79%; +-12% is 600 bins, not 565.",
+   "fix": "Prose constants in sections 1-2 must be generated from the run or removed. They have now been wrong in four consecutive runs."
+  },
+  {
+   "date": "2026-12-20",
+   "flag": "GATE GAP: G3 only checks stop > range_min, not that the stop leaves real headroom. This week at +-15% the floor was 50.805 and the shelf stop 51.00 - 0.4 pct apart, so the stop would have fired at 99 pct conversion (15.53 SOL + 10.96 USDC) and protected 3.06 of value. It passed G3 while being effectively decorative.",
+   "fix": "Widened the range to +-18% so the stop has 4.1 pct of headroom and protects 29.75. Also: the checker should assert a minimum stop-to-floor gap (e.g. stop >= floor*1.02), not merely stop > floor."
+  },
+  {
+   "date": "2026-12-20",
+   "flag": "Hermes STOP GATE still runs an hourly-candle 'STOP-TOUCH CHECK' that meteora_pnl_check.py cannot produce - there is no --stop mode. Third week the block has appeared. Its numbers (low 53.8) differ from my daily-kline low (52.97) because of the candle granularity.",
+   "fix": "Ignored as evidence, verified independently again. Either implement a real stop mode in the checker or drop the block."
+  },
+  {
+   "date": "2026-12-20",
+   "flag": "Screen now carries a LOW-TURNOVER rejection using the 0.02x turnover floor added on 2026-12-06: SPCX-USDC, MELANIA-USDC, YZY-USDC forced to NOT RANKED. Majors table shrank 15 -> 12 rows as a result - dead pools no longer displace live ones.",
+   "fix": "Confirmed working. This is the dead-pool guard landing end to end."
+  }
+ ],
+ "watch": [
+  {
+   "pair": "SI-SOL",
+   "bin_step": 100,
+   "pool": null,
+   "fr": 2.21,
+   "fr_prev": 0.42,
+   "tvl": 305794,
+   "vol24": 412991,
+   "verdict": "FIRST TIER-C CANDIDATE WORTH A PAPER TEST in nine weeks: 2.21%/day, 1.35x turnover, 306K TVL - clears the 250K floor, real density, sane turnover. Not taken this week because a memecoin at 306K TVL needs its own stop discipline and I would rather design that deliberately than improvise it. Watch one more week."
+  },
+  {
+   "pair": "SKYNET-SOL",
+   "bin_step": 100,
+   "pool": null,
+   "fr": 4.48,
+   "fr_prev": null,
+   "tvl": 100411,
+   "vol24": 232982,
+   "verdict": "Top density in the screen (4.48%/day) at 2.3x turnover - healthy turnover, but 100K TVL is the entire exit. Below the 250K floor."
+  },
+  {
+   "pair": "HYPE-SOL",
+   "bin_step": 20,
+   "pool": null,
+   "fr": 0.14,
+   "fr_prev": 0.08,
+   "tvl": 1846449,
+   "vol24": 1424456,
+   "verdict": "Recovered 0.08 -> 0.14 with turnover 0.46x -> 0.78x. Still ~80 days of history against the 100-day gate. Closest yet."
+  },
+  {
+   "pair": "JUP-SOL",
+   "bin_step": 80,
+   "pool": null,
+   "fr": 0.04,
+   "fr_prev": 0.14,
+   "tvl": 1381190,
+   "vol24": 425509,
+   "verdict": "Density 0.14 -> 0.04 and turnover 0.95x -> 0.31x in one week. Last week it passed every gate; this week it fails turnover. Evidence that majors-tier density at these TVLs is noise, not a regime."
+  },
+  {
+   "pair": "STONK-SOL",
+   "bin_step": 20,
+   "pool": "zxTpi4BtaWX3mgdAPoezkMD1hxx8CdeCfrqXMWvSCLX",
+   "fr": 0.35,
+   "fr_prev": 0.43,
+   "tvl": 457439,
+   "vol24": 844315,
+   "verdict": "Still permanently excluded: the ~71:1 redenomination makes any entry price retired units."
+  },
+  {
+   "pair": "ORE-SOL",
+   "bin_step": 20,
+   "pool": "3Mt1bpU3fnSXyPEm66HKKXyQTpLWrwYziPLqwTqK4ZT7",
+   "fr": 0.25,
+   "fr_prev": 0.59,
+   "tvl": 196888,
+   "vol24": 273204,
+   "verdict": "Density back down to 0.25 (needs 2.27) and TVL 197K just under the 200K bar. Re-entry gates still far away."
+  }
+ ],
+ "hermes_gaps": [
+  {
+   "date": "2026-11-01",
+   "status": "PARTIALLY CLOSED",
+   "closed": [
+    "Identity assertion landed: snapshot now resolves token_x/token_y name + is_verified and prints NOT RANKED for failures. BTC-SOL (Big Titty Coin) and GTA6-SOL were auto-excluded before ranking - I did not have to catch them by hand. This is the 2026-10-25 request, delivered."
+   ],
+   "still_open": [
+    "Pool address and entry price still absent from the snapshot - OpenClaw backfills from /pools/{address}.",
+    "Bin bounds (range min/max) still absent, so range is still reconstructed as bin_step x bins. That approximation is exactly what produced this week's invalid stop level.",
+    "Two renderers still not collapsed (guard now prevents double-send, but a stale-first render would still be delivered)."
+   ]
+  }
+ ],
+ "week2_review": {
+  "date": "2026-10-25",
+  "closed": "2026-11-01",
+  "method": "Marks EXACT from /pools/{address} current_price. Fee accrual MODELLED from pool fee density with an in-range haircut (no live wallet, so fees cannot be claimed on-chain).",
+  "deployed_usd": 4000,
+  "cash_at_entry_usd": 5742.96,
+  "closing_marks": {
+   "SOL-USDC": {
+    "entry_price": 100.70690391059448,
+    "mark_price": 95.71973684859984,
+    "move_pct": -4.954,
+    "range": [
+     97.966,
+     103.525
+    ],
+    "side": "100% SOL (BELOW range) - price broke the floor",
+    "lp_value": 3828.32,
+    "hold_value": 3900.96,
+    "il_usd": -72.64,
+    "il_pct_of_deployed": -1.82,
+    "fees_usd": 20.15,
+    "fees_method": "$4,000 x avg density 0.1066%/day x 7d x 90% capture x 75% in-range = $20.15. Bounds: $16.12 (60% in-range) to $26.87 (100%).",
+    "net_usd": -52.48,
+    "ftv_entry_pct_day": 0.1214,
+    "ftv_now_pct_day": 0.09187,
+    "ftv_change_pct": -24.3,
+    "tvl_entry": 4278925,
+    "tvl_now": 4494358,
+    "tvl_change_pct": 2.7
+   }
+  },
+  "totals": {
+   "lp_value": 3828.32,
+   "hold_value": 3900.96,
+   "divergence_usd": -72.64,
+   "fees_usd": 20.15,
+   "net_vs_hold_usd": -52.48,
+   "underlying_usd": -99.04,
+   "net_vs_entry_usd": -151.52,
+   "book_nav": 9591.43,
+   "nav_change_pct": -1.556,
+   "nav_vs_original_pct": -4.086
+  },
+  "attribution": "Of the -$151.52, -$99.04 (65%) is SOL price beta that any holder took, -$72.64 (48%) is LP divergence, +$20.15 (-13%) is the fee offset. LP-specific cost net of fees was -$52.48 = -0.54% of NAV. The drawdown is SOL beta, not LP mechanics failing.",
+  "divergence_cap_check": "stable-tier cap 5%; actual 1.82% of deployed. NOT breached.",
+  "stop_test": "INAPPLICABLE, and that is a finding: range_min 97.966 was derived mechanically as bin_step x bins (+/-2.76%), never anchored to chart support. The exit-on-support-break clause cannot be validly triggered by a level that was never support. Open gap."
+ },
+ "week3_entry": {
+  "date": "2026-11-01",
+  "book_nav_at_entry": 9591.43,
+  "breakeven_test": "Unchanged. Majors ~0.3-0.5%/day; memecoins ~2-3%/day; Tier C needs a demonstrated survival signal.",
+  "positions": [
+   {
+    "pair": "SOL-USDC",
+    "pool_address": "5rCf1DM8LjKTw4YqhnoLcngyZYeNnQqztScTogYHAS6",
+    "bin_step": 4,
+    "bins": 200,
+    "tier": "A",
+    "alloc_usd": 3500,
+    "entry_price": 95.71973684859984,
+    "range_min": 92.038,
+    "range_max": 99.549,
+    "recentred": true,
+    "recentre_reason": "Price broke below the Week-2 floor 97.966. De-range rule fires: re-centre on the weekly snapshot price.",
+    "width_change": "+/-2.76% (138 bins) -> +/-4.0% (200 bins). Observed weekly SOL moves were -2.33% and -4.95%, so the old width sat INSIDE normal noise - the de-range was a geometry problem, not a directional call.",
+    "fee_tvl_daily_pct": 0.09187,
+    "tvl_usd": 4494358,
+    "vol24_usd": 11349588,
+    "verdict": "CORE, size trimmed $4,000 -> $3,500. Density decayed 24% wk/wk (0.1214 -> 0.0919) and the position failed its one job (staying in range). Still the deepest pool.",
+    "stop": "exit below range min"
+   },
+   {
+    "pair": "SOL-HYPE",
+    "pool_address": "6oQ9wVex4mKZti2GsGCfD8FWTMMC9PLQkztRU5cd6MK8",
+    "bin_step": 4,
+    "bins": 200,
+    "tier": "B-trial",
+    "alloc_usd": 400,
+    "fee_tvl_daily_pct": 0.31,
+    "tvl_usd": 572273,
+    "vol24_usd": 4599003,
+    "verdict": "PROMOTION TEST PASSED on the pre-committed rule (>0.30%/day): 0.226 -> 0.31 (+37% wk/wk), both tokens verified. Sized small ($400) because TVL FELL 31% (825,490 -> 572,273) and turnover is 8.0x - the density is coming partly from churn in a thinning pool. Refusing after pre-committing to the threshold would be moving the goalposts.",
+    "exit_trigger": "density <0.30%/day OR TVL <$400K at the next run -> close. 2-week time stop."
+   }
+  ],
+  "cash_usd": 5691.43,
+  "cash_pct": 59.3,
+  "deployed_pct": 40.7,
+  "fee_projection_usd_week": 28.07,
+  "projection_basis": "$3,500 x 0.0919%/day x 7d x 90% + $400 x 0.31%/day x 7d x 90% = $28.07",
+  "tier_b_decision": "REJECTED a THIRD week. JUP 0.02, HYPE-SOL 0.09, MET 0.04, wNEAR-USDC 0.06 %/day - none is even half the 0.3-0.5 majors hurdle.",
+  "tier_c_decision": "ZERO for a third week. Best both-verified name is DOGE-SOL at 1.26%/day, below the 2-3% memecoin hurdle. No name shows a survival signal.",
+  "status": "closed 2026-11-08"
+ },
+ "week3_review": {
+  "date": "2026-11-08",
+  "sol_mark": 89.17838326003266,
+  "sol_move_pct": -6.83,
+  "sol_usdc": {
+   "pool": "5rCf1DM8LjKTw4YqhnoLcngyZYeNnQqztScTogYHAS6",
+   "entry": 95.71973684859984,
+   "range": [
+    92.038,
+    99.549
+   ],
+   "mark": 89.17838326003266,
+   "composition": "36.9283 SOL (100%)",
+   "lp_value": 3293.21,
+   "hold_value": 3380.41,
+   "il_usd": -87.2,
+   "il_pct_deployed": -2.49,
+   "fees_modelled": 10.13,
+   "fees_bounds": [
+    6.75,
+    13.5
+   ],
+   "net_vs_hold": -77.07,
+   "de_ranged": "YES - third consecutive week. Price closed below the range floor (-3.10% under 92.038)."
+  },
+  "sol_hype": {
+   "pool": "6oQ9wVex4mKZti2GsGCfD8FWTMMC9PLQkztRU5cd6MK8",
+   "alloc": 400,
+   "density_entry": 0.31,
+   "density_now": 0.13567784689380916,
+   "tvl_now": 647693,
+   "trigger": "density <0.30%/day -> FIRED",
+   "action": "CLOSED",
+   "pnl": "UNMEASURABLE - entry_price and bin bounds were never persisted at open. Bounded at +/-$40 (4% of NAV). Carried at cost $400.",
+   "verdict": "The promotion test was measuring churn, not yield: density 0.31 -> 0.136 (-56%) while TVL held and turnover ran 3.7x. The pre-committed exit rule caught it in one week - the rule worked."
+  },
+  "book": {
+   "nav_open": 9591.43,
+   "nav_close": 9384.64,
+   "chg_usd": -206.79,
+   "chg_pct": -2.16,
+   "from_start_pct": -6.15,
+   "cash": 6091.43,
+   "deployed": 3293.21
+  },
+  "attribution": {
+   "beta_usd": -119.59,
+   "il_usd": -87.2,
+   "fees_usd": 10.13,
+   "note": "58% beta / 42% IL. Fees did not offset either."
+  },
+  "structural_finding": "IL AMPLIFICATION. A full-range LP on a -6.83% move loses ~0.058% (2*sqrt(r)/(1+r)-1). This +-4% position lost 2.49% of deployed - 42.7x the theoretical full-range IL. Mechanism: the range was narrower than the move, so the position converted its whole USDC half to SOL at the floor and then carried 100% SOL exposure through the rest of the decline. A narrow range on a trending asset is a leveraged directional bet, not a market-making position.",
+  "width_evidence": {
+   "source": "Binance SOLUSDT daily klines 200d, sorted by openTime",
+   "weekly_moves_n": 28,
+   "mean_abs_pct": 6.54,
+   "p90_pct": 15.15,
+   "max_pct": 24.5,
+   "rolling7d_n": 193,
+   "rolling_mean_abs": 6.61,
+   "rolling_p90": 14.97,
+   "rolling_p95": 19.55,
+   "realised_7d_stdev_90d": 8.11,
+   "coverage": {
+    "+-4%": "43% of weeks",
+    "+-6%": "64%",
+    "+-8%": "82%",
+    "+-12%": "82%",
+    "+-15%": "86%"
+   },
+   "conclusion": "+-2.76% (138 bins) and +-4.0% (200 bins) were BOTH far inside normal SOL noise. The 2026-11-01 rule 'half-width must exceed the normal weekly move' was directionally right but still sized off my memory of two observed weeks instead of the distribution. Correct rule: half-width >= the pair's p80-p90 rolling 7d move."
+  }
+ },
+ "week4_entry": {
+  "date": "2026-11-08",
+  "book_nav_at_entry": 9384.64,
+  "framework_rule": "Range half-width must cover the pair p80-p90 rolling-7d move. For SOL at bin_step 4 that is +-8-12% = 400-600 bins. Anything narrower converts the LP into a leveraged directional bet (42.7x IL amplification measured this week).",
+  "positions": [
+   {
+    "pair": "SOL-USDC",
+    "pool_address": "5rCf1DM8LjKTw4YqhnoLcngyZYeNnQqztScTogYHAS6",
+    "bin_step": 4,
+    "bins": 600,
+    "tier": "A",
+    "alloc_usd": 2000,
+    "entry_price": 89.17838326003266,
+    "range_min": 78.477,
+    "range_max": 99.8798,
+    "half_width_pct": 12.0,
+    "fee_tvl_daily_pct": 0.043757,
+    "tvl_usd": 3965002,
+    "vol24_usd": 4766056,
+    "verdict": "CORE, cut $3,500 -> $2,000 and WIDENED +-4% -> +-12%. Not because fees improved - density fell a third straight week (0.1214 -> 0.0919 -> 0.0438, -64% over two weeks) - but because the narrow range was the loss mechanism. A wide range caps IL near 0.06-0.3% on a normal week instead of 2.5%.",
+    "stop": "HARD EXIT on a daily close below $88.30. This is a REAL level: the 14d/20d/30d/60d low is 88.30 on all four windows (60 days of support, price sits 1.0% above it). Unlike the rejected bin_step x bins edge, this is enforceable and the stop sits ABOVE the range floor by design.",
+    "stop_is_not_range_floor": "range floor 78.48 is a re-centre trigger, not a risk stop. The stop (88.30) is a risk control and fires first."
+   },
+   {
+    "pair": "STONK-SOL",
+    "pool_address": "zxTpi4BtaWX3mgdAPoezkMD1hxx8CdeCfrqXMWvSCLX",
+    "bin_step": 20,
+    "bins": 250,
+    "tier": "B-trial",
+    "alloc_usd": 300,
+    "entry_price": 0.000801621905795883,
+    "range_min": 0.000601216,
+    "range_max": 0.001002027,
+    "half_width_pct": 25.0,
+    "fee_tvl_daily_pct": 1.8523,
+    "tvl_usd": 1740431,
+    "vol24_usd": 9039870,
+    "verdict": "Best both-verified pool in the TVL>=1M bucket at 42x the core's density, mcap $55.7M, $9.0M volume (5.2x turnover), not blacklisted. Sized at $300 (3.2% of NAV) because: (a) first week in the data set - the ORE-SOL pattern was exactly this and reverted 78%; (b) its price-move distribution is unknown, so +-25% is a guess not a measurement; (c) implied effective fee is 0.356%/swap vs 0.20% base, i.e. the density IS a volatility premium, and that same volatility is what creates LVR.",
+    "exit_trigger": "density <1.0%/day OR TVL <$1.2M OR time stop 2 weeks -> close. Also exit on a break of the 0.000601 range floor."
+   }
+  ],
+  "cash_usd": 7084.64,
+  "cash_pct": 75.5,
+  "deployed_pct": 24.5,
+  "fee_projection_usd_week": 40.52,
+  "projection_basis": "$2,000 x 0.04376%/day x 7d x 90% = $5.51; $300 x 1.8523%/day x 7d x 90% = $35.01. The projection is 86% STONK-dependent and should not be trusted: if its density halves the total falls to $23.02.",
+  "tier_b_decision": "STONK-SOL taken as a $300 trial. MET-SOL (0.35%/day, $1.19M TVL) REJECTED - it is the same pair that read 0.35 last week, so it is durable but earns less than a wide core position and carries single-token risk. HYPE-SOL, wNEAR-USDC, JUP-SOL all under 0.04%/day.",
+  "tier_c_decision": "Still zero, fourth week. FLOAT-SOL at 7.00%/day ($448K TVL, 1.00% base fee) is a first-week entrant and is precisely the ORE-SOL shape that reverted 78%. Not taking it."
+ },
+ "week4_review": {
+  "date": "2026-11-15",
+  "sol_mark": 71.28,
+  "sol_move_pct": -20.1,
+  "sol_usdc": {
+   "pool": "5rCf1DM8LjKTw4YqhnoLcngyZYeNnQqztScTogYHAS6",
+   "entry": 89.17838326003266,
+   "range": [
+    78.477,
+    99.8798
+   ],
+   "bins": 600,
+   "position_type": "dynamic",
+   "exit_price": 86.54,
+   "exit_basis": "STOP FIRED on the 2026-11-08 daily close (86.54) = first daily close below the pre-committed 88.30. Held 15h. Marked from klines, not from the Sunday snapshot.",
+   "deposit": {
+    "sol": 10.5591,
+    "usdc": 1058.35,
+    "usd": 2000.0
+   },
+   "lp_value": 1968.34,
+   "hold_value": 1972.14,
+   "il_usd": -3.8,
+   "il_pct_deployed": -0.19,
+   "fees_modelled": 1.29,
+   "fees_bounds": [
+    0.25,
+    2.34
+   ],
+   "net_vs_hold": -2.51,
+   "proceeds": 1969.64,
+   "counterfactual_no_stop": {
+    "mark": 70.95,
+    "all_sol": 23.2103,
+    "lp_value": 1646.77,
+    "hold": 1807.52,
+    "il_usd": -160.76,
+    "il_pct_deployed": -8.04
+   },
+   "stop_verdict": "THE STOP WAS THE ONLY RULE THAT MADE MONEY. Exiting at 86.54 kept $1,968.34; ignoring the stop and marking at 70.95 would have left $1,646.77 fully converted to SOL. Saved $321.57 on a $2,000 position, and avoided $156.96 of IL. First week the stop was a REAL level rather than a bin_step x bins edge - and the first week it fired."
+  },
+  "stonk_sol": {
+   "pool": "zxTpi4BtaWX3mgdAPoezkMD1hxx8CdeCfrqXMWvSCLX",
+   "alloc": 300,
+   "density_entry": 1.8523,
+   "density_now": 0.2295,
+   "tvl_now": 1924486,
+   "trigger": "density <1.0%/day -> FIRED (1.8523 -> 0.2295, -88%)",
+   "action": "CLOSED",
+   "pnl": "UNMEASURABLE - the token was REDENOMINATED mid-position (~71:1). Price/token rose 42.1x in token units ($0.0715 -> $3.0091) while market cap FELL 41% ($55.7M -> $32.8M) and TVL was flat (+10%): implied supply 779.2M -> 10.9M tokens. The recorded entry price and bin bounds are in retired units, so no mark exists. Economic move vs SOL = -26.1%, i.e. it de-ranged too. Carried at cost $300, bounded +/-$40.",
+   "verdict": "Second consecutive unmeasurable trial. Density decayed 88% exactly like ORE-SOL (-78%) and SOL-HYPE (-56%): the 1.85%/day was one day of churn, not a fee regime."
+  },
+  "book": {
+   "nav_open": 9384.64,
+   "nav_close": 9354.28,
+   "chg_usd": -30.36,
+   "chg_pct": -0.32,
+   "from_start_pct": -6.46,
+   "cash": 7084.64,
+   "deployed": 2300
+  },
+  "attribution": {
+   "beta_usd": -27.86,
+   "il_usd": -3.8,
+   "fees_usd": 1.29,
+   "note": "Almost pure beta again. The stop converted a would-be -$160 IL week into -$3.80."
+  },
+  "structural_finding": "STOP HEURISTIC FLAW FOUND. Last week's stop rule said 'min low across 14/20/30/60d, require all four to agree'. This week all four agree at 67.41 - but only because TODAY's low is the lowest in 60 days. In a downtrend that agreement is a signature of a NEW LOW, not a support shelf. A shelf requires repeated touches with recovery between them; agreement across lookback windows cannot distinguish the two. Rule amended: if the only candidate level is the current low, there is no shelf - use a disclosed risk-budget stop instead of claiming support.",
+  "width_note": "Re-measured with this week included: SOL weekly |move| mean 6.97%, p80 11.58%, p90 15.65%, max 30.19%. Coverage +/-12% = 81.3% (still >=80% but only just), +/-15% = 89.1%. Last six weeks: -10.2, -12.9, -8.5, -13.2, -21.7, -17.4."
+ },
+ "week5_entry": {
+  "date": "2026-11-15",
+  "book_nav_at_entry": 9354.28,
+  "framework_rule": "Width covers the measured p80-p90 of weekly |move|; SIZE is set by risk budget / stop distance, not by conviction. Stop is a real shelf where one exists, otherwise a disclosed risk budget. Never claim support for a fresh low.",
+  "regime_note": "Six consecutive red weeks (last six: -10.2 to -21.7pct), realised vol elevated, price at a fresh 60-day low. Deployed cut to 15% and Tier B/C skipped.",
+  "positions": [
+   {
+    "pair": "SOL-USDC",
+    "pool": "SOL-USDC",
+    "address": "5rCf1DM8LjKTw4YqhnoLcngyZYeNnQqztScTogYHAS6",
+    "bin_step": 4,
+    "bins": 756,
+    "position_type": "dynamic",
+    "tier": "A",
+    "size_usd": 1400,
+    "alloc_usd": 1400,
+    "entry_price": 71.28,
+    "range_min": 60.588,
+    "range_max": 81.972,
+    "half_width_pct": 15.0,
+    "move_p80_pct": 11.58,
+    "move_p90_pct": 15.65,
+    "stop_price": 64.15,
+    "entered_at": "2026-11-15",
+    "fee_tvl_daily_pct": 0.4135,
+    "tvl_usd": 3180578,
+    "vol24_usd": 27551135,
+    "sizing_rule": "size = risk budget / stop distance = (1.5% x 9354) / 10% = $1,403 -> $1,400.",
+    "verdict": "Core kept but cut $2,000 -> $1,400 and widened +-12% -> +-15% (coverage 81.3% -> 89.1%). Density is 0.4135%/day - 10x last week - but that is CRASH VOLUME and will decay toward the 0.12-0.15 typical; the projection is built on the decayed number, not the spike.",
+    "stop_is_risk_budget": "64.15 is entry -10%, NOT support. 67.41 (the 14/20/30/60d low) was REJECTED as a stop because all-four-windows agreement at a fresh 60-day low is a downtrend signature, not a shelf. The range floor 60.59 is the re-centre trigger."
+   }
+  ],
+  "skipped": [
+   {
+    "tier": "B",
+    "pair": "HYPE-SOL",
+    "density": 0.4575,
+    "tvl": 1622565,
+    "reason": "Best clean pool in the set (2.5x turnover, not churn-driven) BUT HYPE has only 53 days of klines = 7 weekly observations. p80 13.95%/p90 14.99% off 7 points is max-of-7, not a distribution. Measurement gate fails -> skip. Revisit when HYPE has >=100 days (~2027-01)."
+   },
+   {
+    "tier": "C",
+    "reason": "Fifth consecutive week at zero. Mid-cap top was TTWO-SOL 3.51%/day with volume 37.8x TVL and SPCX-SOL 1.11%/day at 12x TVL - both wash/points-farm shapes, not fee regimes. Handled per the standing ORE-SOL precedent."
+   }
+  ],
+  "projected_fees": {
+   "low": 6.62,
+   "high": 18.24,
+   "centre": 12.43,
+   "basis": "$1,400 x 7d x 45% capture at 0.15%/day (decayed) to 0.4135%/day (spike holds)"
+  },
+  "book": {
+   "nav_open": 9354.28,
+   "deployed": 1400,
+   "cash": 7954.28,
+   "deployed_pct": 15.0
+  }
+ },
+ "positions": [
+  {
+   "pair": "SOL-USDC",
+   "pool": "SOL-USDC",
+   "address": "5rCf1DM8LjKTw4YqhnoLcngyZYeNnQqztScTogYHAS6",
+   "bin_step": 4,
+   "bins": 910,
+   "position_type": "dynamic",
+   "tier": "A",
+   "size_usd": 900,
+   "alloc_usd": 900,
+   "entry_price": 59.77,
+   "range_min": 49.011,
+   "range_max": 70.529,
+   "half_width_pct": 18.0,
+   "move_p80_pct": 9.22,
+   "move_p90_pct": 14.28,
+   "stop_price": 51.0,
+   "stop_basis": "INTRADAY TOUCH at 51.00",
+   "entered_at": "2026-12-20",
+   "fee_tvl_daily_pct": 0.18,
+   "tvl_usd": 2274792,
+   "vol24_usd": 10367724,
+   "sizing_rule": "size = (1.5% x NAV) / stop distance = (0.015 x 9137.21) / 14.67% = 934 -> 900 (rounded DOWN to the 50, never up). Risk 132.06 = 1.45% of NAV.",
+   "verdict": "Size 900 (down from 1150) because the shelf is now 14.67 pct below a higher price; width widened to +-18 pct so the 51.00 stop has 4.1 pct of headroom above the floor instead of 0.4 pct.",
+   "stop_rationale": "THREE-TOUCH SHELF at 52.00 / 53.02 / 52.97 (Dec 4, 5, 16) with recoveries to 63.27 and 60.69. 51.00 sits 1.9% under the lowest touch. Intraday-touch trigger.",
+   "range_rationale": "+-18% [49.011, 70.529], 910 bins. DEVIATION FROM 'smallest round width >= p90' (p90 14.28 -> 15pct), taken deliberately: at +-15% the range floor is 50.805 and the 51.00 shelf-stop sits only 0.4pct above it, so the stop would fire at 99 pct conversion (15.53 SOL + 10.96 USDC) and protect 3.06 of value - the degenerate stop==floor case G3 exists to forbid. At +-18% the floor is 49.011 and the stop protects 29.75 while keeping 94 USDC. A stop that fires at full conversion is not a stop.",
+   "token_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+   "total_supply_at_entry": "7959030882.223829",
+   "identity": {
+    "USDC": {
+     "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "total_supply_at_entry": "7959030882.223829",
+     "source": "solana getTokenSupply 2026-12-20"
+    },
+    "SOL": {
+     "mint": "So11111111111111111111111111111111111111112",
+     "total_supply_at_entry": 639555953,
+     "source": "solana getSupply (native) 2026-12-20. wSOL SPL mint returns 0.0 - not used."
+    }
+   }
+  }
+ ],
+ "week5_review": {
+  "date": "2026-11-29",
+  "sol_mark": 69.84,
+  "sol_move_pct": -2.02,
+  "sol_usdc": {
+   "pool": "5rCf1DM8LjKTw4YqhnoLcngyZYeNnQqztScTogYHAS6",
+   "entry": 71.28,
+   "range": [
+    60.588,
+    81.972
+   ],
+   "bins": 756,
+   "position_type": "dynamic",
+   "mark": 69.84,
+   "stop_price": 64.15,
+   "stop_fired": false,
+   "stop_check": "Lowest DAILY CLOSE over the week was 68.88 (2026-11-20); lowest intraday wick 64.87 (2026-11-21), $0.72 above the 64.15 stop. Never triggered, on either basis.",
+   "in_range": "YES - 100% of the week. Lows 64.87 / highs 75.19, both inside [60.588, 81.972]. First week in six with no de-range and no stop.",
+   "deposit": {
+    "sol": 9.1085,
+    "usdc": 750.74,
+    "usd": 1400.0
+   },
+   "exit_composition": {
+    "sol": 10.4927,
+    "usdc": 653.08
+   },
+   "lp_value": 1385.89,
+   "hold_value": 1386.88,
+   "il_usd": -0.99,
+   "il_pct_deployed": -0.07,
+   "fees_modelled": 8.66,
+   "fees_bounds": [
+    3.97,
+    18.24
+   ],
+   "net_vs_hold": 7.67,
+   "verdict": "FIRST NET-POSITIVE WEEK vs hold (+$7.53). The +-15% width did its job: price moved -2.0% and never came near an edge, so IL was -0.08% of deployed rather than the 42.7x-amplified -2.5% a +-4% range produced on a similar move. Fees were thin ($8.66) because the crash-spike density decayed exactly as projected (0.4135 -> 0.09%/day)."
+  },
+  "book": {
+   "nav_open": 9354.28,
+   "nav_close": 9348.83,
+   "chg_usd": -5.45,
+   "chg_pct": -0.06,
+   "from_start_pct": -6.51,
+   "cash": 7962.94,
+   "deployed": 1385.89,
+   "deployed_pct": 14.8
+  },
+  "structural_finding": "WIDTH IS NOT A STOP, AND A STOP IS NOT WIDTH. Week 4 proved the stop pays when the trend runs (saved $321.57); Week 5 proves the width pays when the market chops (IL -0.08%, +$7.53). They cover different failure modes and neither substitutes for the other. Both rules now have one clean supporting week each.",
+  "density_decay": "PREDICTED AND CONFIRMED. Projection was built on 0.15%/day decayed from a 0.4135 crash spike; realised 0.09%/day. The +$18.24 upper bound was never available - using the spike as the centre would have overstated fees 2.9x."
+ },
+ "week6_entry": {
+  "date": "2026-11-29",
+  "book_nav_at_entry": 9348.83,
+  "framework_rule": "Width covers the measured p80-p90 of weekly |move| and must clear the most recent extreme; SIZE is risk budget / stop distance. Stop is a real shelf where one exists, otherwise a disclosed risk budget. Stops are evaluated on daily closes.",
+  "regime_note": "Price 69.84, +7.6% off the 64.87 low, chopping in a 65-75 band. Fee density normalised to 0.09%/day from the 0.41 crash spike. Deployed stepped up to 18.2% because the stop distance tightened on a real level.",
+  "positions": [
+   {
+    "pair": "SOL-USDC",
+    "pool": "SOL-USDC",
+    "address": "5rCf1DM8LjKTw4YqhnoLcngyZYeNnQqztScTogYHAS6",
+    "bin_step": 4,
+    "bins": 756,
+    "position_type": "dynamic",
+    "tier": "A",
+    "size_usd": 1700,
+    "alloc_usd": 1700,
+    "entry_price": 69.84,
+    "range_min": 59.364,
+    "range_max": 80.316,
+    "half_width_pct": 15.0,
+    "move_p80_pct": 9.22,
+    "move_p90_pct": 14.79,
+    "stop_price": 64.15,
+    "stop_basis": "daily close below 64.15",
+    "entered_at": "2026-11-29",
+    "fee_tvl_daily_pct": 0.09,
+    "tvl_usd": 2861757,
+    "vol24_usd": 6515945,
+    "sizing_rule": "size = (1.5% x NAV) / stop distance = (0.015 x 9348.83) / 8.15% = $1,720 -> $1,700. Risk $138.50 = 1.48% of NAV.",
+    "verdict": "Kept, widened back to +-15% (750 bins) and upsized $1,400 -> $1,700 because the stop is now a REAL shelf at a tighter 8.15% distance. Same risk budget, more capital: that is the point of risk-based sizing.",
+    "stop_rationale": "64.15 is a REAL level this week, not a risk budget: the 60d low 64.87 (2026-11-21) and 65.84 (2026-11-25) are TWO touches with a recovery to 72.03 between them - a double bottom, not a fresh low. Stop sits 1.1% below the shelf low so a retest of the exact low does not stop us out. Evaluated on DAILY CLOSES only.",
+    "range_rationale": "+-15% covers 89.3% of 200d weekly moves and clears the most recent extreme (15.91%) with margin. +-12% (85.7%) fails that week. The 200d window now reads p80 9.22%, p90 14.79% - lower than last week's 11.58/15.65 only because an April move aged out, not because vol fell.",
+    "token_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+    "total_supply_at_entry": "8585304359.72",
+    "identity": {
+     "USDC": {
+      "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "total_supply_at_entry": "8585304359.72",
+      "source": "solana getTokenSupply, exact"
+     },
+     "SOL": {
+      "mint": "So11111111111111111111111111111111111111112",
+      "total_supply_at_entry": 638407302,
+      "source": "solana getSupply (native, lamports/1e9). NOTE: getTokenSupply on the wSOL SPL mint returned 0.0 from the only RPC that answered - not used, it is not a real supply."
+     }
+    }
+   }
+  ],
+  "skipped": [
+   {
+    "tier": "B",
+    "pair": "HYPE-SOL",
+    "density": 0.106,
+    "tvl": 1749183,
+    "turnover": 0.58,
+    "reason": "Cleanest Tier B again (0.58x turnover, not churn) but HYPE has ~67 days of klines = 9-10 weekly obs. Still under the >=100-day measurement gate. Revisit ~2027-01."
+   },
+   {
+    "tier": "B",
+    "pair": "JUP-SOL",
+    "density": 0.047,
+    "tvl": 1582289,
+    "turnover": 0.35,
+    "reason": "Turnover 0.35x is below the 0.5x floor and density 0.047%/day does not pay for the IL. Fails two gates."
+   },
+   {
+    "tier": "B",
+    "pair": "MET-SOL",
+    "density": 0.215,
+    "tvl": 172661,
+    "turnover": 0.24,
+    "reason": "Turnover 0.24x fails the 0.5x floor; at $172K TVL it is a mid-cap, not a majors pool."
+   },
+   {
+    "tier": "B",
+    "pair": "wNEAR-USDC",
+    "density": 0.061,
+    "tvl": 912796,
+    "reason": "Exists but sits below the $1M majors cut and earns 0.061%/day - no gate passes. Hermes named it without noting either fact."
+   },
+   {
+    "tier": "C",
+    "reason": "Sixth consecutive week at zero, and this time the reason is arithmetic rather than shape: every pool showing the week's top density (SI-SOL 0.98% at $201K, CLAUDIA 0.90% at $167K, FLOAT 0.87% at $117K, mihao 0.73% at $238K) fails the $250K TVL floor. The pools that DO clear $250K (SPCX-SOL $521K 4.2x turnover, CARDS $264K 1.1x, BP $293K 1.0x) show only 0.19-0.38%/day - not enough to justify Tier C risk over the core. High density and adequate TVL did not coexist in one pool this week."
+   }
+  ],
+  "rejected_pool": "SOL-USDC bin 1: $180K TVL on $6.38M volume = 35.4x turnover, outside the 8x ceiling. That is an arb/wash shape, not a fee regime - same class as TTWO-SOL (37.8x) and SPCX-SOL (12x) in prior weeks.",
+  "projected_fees": {
+   "low": 2.68,
+   "high": 10.71,
+   "centre": 4.82,
+   "basis": "$1,700 x 7d x 45% capture at 0.05%/day (quiet) to 0.20%/day (spike), centre at the current 0.09%/day. Deliberately NOT centred on a spike - last week's decay is the evidence."
+  },
+  "book": {
+   "nav_open": 9348.83,
+   "deployed": 1700,
+   "cash": 7648.83,
+   "deployed_pct": 18.2
+  }
+ },
+ "week6_review": {
+  "date": "2026-12-06",
+  "sol_mark": 57.61,
+  "sol_move_pct": -17.51,
+  "sol_usdc": {
+   "entry": 69.84,
+   "range": [
+    59.364,
+    80.316
+   ],
+   "bins": 756,
+   "position_type": "dynamic",
+   "exit_price": 57.61,
+   "exit_basis": "STOP FIRED on the 2026-12-04 daily close (57.61) - the first close below the pre-committed 64.15. Gap day: 2026-12-03 closed 68.76, 2026-12-04 traded 69.90 down to 52.00 and closed 57.61 (-16.2%).",
+   "deposit": {
+    "sol": 11.2884,
+    "usdc": 911.62,
+    "usd": 1700.0
+   },
+   "exit_composition": {
+    "sol": 25.4463,
+    "usdc": 0.0,
+    "note": "100% SOL - the gap took price below the 59.364 floor before any exit was possible, so the position was fully converted."
+   },
+   "lp_value": 1465.96,
+   "hold_value": 1561.94,
+   "il_usd": -95.98,
+   "il_pct_deployed": -5.65,
+   "fees_modelled": 6.25,
+   "fees_bounds": [
+    2.96,
+    13.16
+   ],
+   "net_vs_hold": -89.73,
+   "gap_cost_vs_floor_exit": 44.63,
+   "stop_evaluation_test": {
+    "touch_at_64.15_usd": 1615.55,
+    "close_at_57.61_usd": 1465.96,
+    "touch_advantage_usd": 149.59,
+    "no_stop_at_sunday_usd": 1497.26,
+    "close_minus_no_stop_usd": -31.3,
+    "week4_touch_advantage_usd": 21.96,
+    "week5_touch_advantage_usd": 0.0,
+    "verdict": "THE DAILY-CLOSE RULE COST MONEY. A touch stop at 64.15 would have returned 1,615.55 vs the close stop's 1,465.96: 149.59 better, and 21.96 better on the Week-4 event too. Week 5's 64.87 wick never reached 64.15, so close-evaluation bought nothing there. Across three events the rule gained 0 and lost 171.55."
+   },
+   "verdict": "Stop fired for the second time, and this time it lost. Not to the stop's placement - 64.15 was 1.1% under a real double-bottom - but to the EVALUATION METHOD: on a gap-through day a close-confirmed stop sells at the close, 10% under the trigger. Worse, by the Sunday mark SOL had bounced to 58.84, so the stop also sold the bottom: it underperformed doing nothing by 31.30 over two days."
+  },
+  "book": {
+   "nav_open": 9348.83,
+   "nav_close": 9121.04,
+   "chg_usd": -227.79,
+   "chg_pct": -2.44,
+   "from_start_pct": -8.79,
+   "cash": 7655.08,
+   "deployed": 0.0
+  },
+  "attribution": {
+   "beta_usd": -138.06,
+   "il_usd": -95.98,
+   "fees_usd": 6.25,
+   "note": "Beta was the whole story: the pair fell 17.5% and holding alone lost 138.06. IL added 95.98 because the gap converted everything at the floor."
+  },
+  "structural_finding": "A STOP ON A CLOSE IS A STOP THAT GAPS. Three events now measured: Week 4 touch +21.96, Week 5 touch +0 (wick never reached it), Week 6 touch +149.59. Intraday-touch evaluation dominates on price every time. The only thing close-evaluation bought was protection from wick noise - and the stop already sits below a shelf, which is the real protection. Switch to touch."
+ },
+ "week7_entry": {
+  "date": "2026-12-06",
+  "book_nav_at_entry": 9121.04,
+  "framework_rule": "Width covers p80-p90 of the measured weekly distribution and must clear the latest extreme. Size is risk budget / stop distance. Stops are evaluated on INTRADAY TOUCH (changed this week on three-event evidence). No shelf -> the stop is labelled a risk budget.",
+  "regime_note": "Post-crash: SOL -17.5% on the week (high 74.25, low 52.00, now 58.84). Two of the last three weeks moved >15%. Realised vol elevated (weekly stdev 6.52, p90 16.40). Deployed cut to 10.4%.",
+  "positions": [
+   {
+    "pair": "SOL-USDC",
+    "pool": "SOL-USDC",
+    "address": "5rCf1DM8LjKTw4YqhnoLcngyZYeNnQqztScTogYHAS6",
+    "bin_step": 4,
+    "bins": 910,
+    "position_type": "dynamic",
+    "tier": "A",
+    "size_usd": 950,
+    "alloc_usd": 950,
+    "entry_price": 58.84,
+    "range_min": 48.249,
+    "range_max": 69.431,
+    "half_width_pct": 18.0,
+    "move_p80_pct": 11.07,
+    "move_p90_pct": 16.4,
+    "stop_price": 50.5,
+    "stop_basis": "INTRADAY TOUCH at 50.50 (rule changed 2026-12-06)",
+    "entered_at": "2026-12-06",
+    "fee_tvl_daily_pct": 0.4,
+    "tvl_usd": 3530861,
+    "vol24_usd": 25839694,
+    "sizing_rule": "size = (1.5% x NAV) / stop distance = (0.015 x 9121.04) / 14.17% = 965 -> 950. Risk 134.65 = 1.48% of NAV.",
+    "verdict": "Re-entered after a -17.5% week at a third of last week's size. Not caution - arithmetic: the stop distance nearly doubled (8.15% -> 14.17%) so the same 1.5% risk budget buys 950 instead of 1700.",
+    "stop_rationale": "RISK BUDGET, labelled as one. There is NO shelf: the 52.00 low of 2026-12-04 is a SINGLE touch 2 days old, and the old 64.87/65.84 shelf is now 10% above price. 50.50 sits 3% under the crash low so a retest does not wick us out. Evaluated on INTRADAY TOUCH, not closes.",
+    "range_rationale": "+-18% covers 92.9% of the 200d weekly distribution and clears the most recent extreme (17.54%) with margin. +-15% covers 85.7% but WOULD have de-ranged this week; p90 is 16.40%, so 18% is the smallest round width above it.",
+    "token_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+    "total_supply_at_entry": "8199874702.693109",
+    "identity": {
+     "USDC": {
+      "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "total_supply_at_entry": "8199874702.693109",
+      "source": "solana getTokenSupply 2026-12-06"
+     },
+     "SOL": {
+      "mint": "So11111111111111111111111111111111111111112",
+      "total_supply_at_entry": 638770872,
+      "source": "solana getSupply (native, lamports/1e9) 2026-12-06. NOTE: getTokenSupply on the wSOL SPL mint returned 0.0 - not used, it is not a real supply."
+     }
+    }
+   }
+  ],
+  "skipped": [
+   {
+    "tier": "B",
+    "pair": "HYPE-SOL",
+    "density": 0.5,
+    "tvl": 1557763,
+    "turnover": 2.73,
+    "reason": "Density 0.50%/day is the best clean Tier B yet and turnover 2.73x is healthy - but HYPE still has ~74 days of klines = 10-11 weekly obs, under the >=100-day gate. Closer; revisit ~2027-01."
+   },
+   {
+    "tier": "B",
+    "pair": "JUP-SOL",
+    "density": 0.19,
+    "tvl": 1337618,
+    "turnover": 1.38,
+    "reason": "Gates now PASS (1.38x turnover, decent density) - the only reason it is not taken is that a second position in a falling market adds correlated beta, not diversification. Revisit once SOL stabilises."
+   },
+   {
+    "tier": "C",
+    "reason": "Seventh consecutive week at zero. Top mid-cap density is now real (STRK-USDC 2.74% at 8.9x turnover, FIGHT 1.63% at 6.6x, ZEC-USDC 1.18% at 6.3x) and several CLEAR the 250K floor this week - but all sit at 6-9x turnover, at or over the 8x ceiling, which is the wash/points-farm shape. The one clean-looking name, DOGE-SOL 1.26% at 5.6x, is a memecoin with no exit depth at 134K TVL. No Tier C."
+   },
+   {
+    "tier": "A",
+    "pair": "cbBTC-USDC",
+    "reason": "Highest density in the whole screen (1.51%/day, 1.39M TVL) but 25.9x turnover - that is crash arbitrage between cbBTC and USDC, not capturable LP fees. Same class as the SOL-USDC bin-1 pool (0.93%/day at 44.8x)."
+   },
+   {
+    "tier": "A",
+    "pair": "YZY-USDC",
+    "reason": "REJECTED OUTRIGHT: 37.6M TVL against 502 USD of 24h volume at a 1.00% base fee. A dead pool wearing a big number - the density rounds to 0.00% but the TVL would top any naive sort. Same for MELANIA-USDC (6.25M / 46 USD) and arc-USDC (8.89M / 0 USD)."
+   }
+  ],
+  "projected_fees": {
+   "low": 2.69,
+   "high": 11.97,
+   "centre": 4.49,
+   "basis": "950 x 7d x 45% capture at 0.09%/day (quiet) to 0.40%/day (current crash spike), centre 0.15%/day. Deliberately not centred on the spike."
+  },
+  "book": {
+   "nav_open": 9121.04,
+   "deployed": 950,
+   "cash": 8171.04,
+   "deployed_pct": 10.4
+  }
+ },
+ "week7_review": {
+  "date": "2026-12-13",
+  "sol_mark": 57.85,
+  "sol_move_pct": -1.68,
+  "sol_usdc": {
+   "entry": 58.84,
+   "range": [
+    48.249,
+    69.431
+   ],
+   "bins": 910,
+   "position_type": "dynamic",
+   "mark": 57.85,
+   "stop_price": 50.5,
+   "stop_fired": false,
+   "stop_check": "Independent kline check: lowest low 55.96 (2026-12-11), lowest close 57.11 (2026-12-12) - 5.46 above the 50.50 touch stop. Hermes's own STOP GATE reported 55.81 on hourly candles; the 0.15 gap is granularity, both agree the stop was never touched.",
+   "in_range": "YES - 100% of the week. Low 55.96, high 63.27, both inside [48.249, 69.431].",
+   "deposit": {
+    "sol": 7.3747,
+    "usdc": 516.07,
+    "usd": 950.0
+   },
+   "composition": {
+    "sol": 8.1658,
+    "usdc": 469.92
+   },
+   "lp_value": 942.31,
+   "hold_value": 942.7,
+   "il_usd": -0.39,
+   "il_pct_deployed": -0.04,
+   "fees_modelled": 3.59,
+   "fees_bounds": [
+    2.39,
+    7.48
+   ],
+   "net_vs_hold": 3.2,
+   "verdict": "Quiet week, and the point is that it was boring: a 1.68% move inside a +-18% range produced IL of -0.04% and the two new rules were never tested. That is the intended steady state - the +-18% width absorbs chop and the stop only matters when a trend arrives."
+  },
+  "book": {
+   "nav_open": 9121.04,
+   "nav_close": 9116.94,
+   "chg_usd": -4.1,
+   "chg_pct": -0.04,
+   "from_start_pct": -8.83,
+   "cash": 8174.63,
+   "deployed": 942.31
+  },
+  "structural_finding": "FIRST WEEK THE NEW RULES WERE NOT TESTED - and that is a result, not a gap. Two consecutive weeks now with no stop and no de-range. Fee income is thin (3.59 on 950 = 0.38%/wk) because density fell to 0.08%/day, so carry alone will not rebuild the book; the strategy needs either wider density or a second uncorrelated pool."
+ },
+ "week8_entry": {
+  "date": "2026-12-13",
+  "book_nav_at_entry": 9116.94,
+  "framework_rule": "Width = smallest round width >= measured p90 (covers p80-p90). Size = risk budget / stop distance. Stops trigger on INTRADAY TOUCH. Shelf if >=2 touches with recovery, else a labelled risk budget.",
+  "regime_note": "Post-crash consolidation. SOL 57.85, holding a 56-63 band for two weeks. Realised vol falling (p90 14.79 vs 16.40). Fee density thin at 0.08%/day. Deployed stepped up to 12.6% on a real shelf.",
+  "positions": [
+   {
+    "pair": "SOL-USDC",
+    "pool": "SOL-USDC",
+    "address": "5rCf1DM8LjKTw4YqhnoLcngyZYeNnQqztScTogYHAS6",
+    "bin_step": 4,
+    "bins": 756,
+    "position_type": "dynamic",
+    "tier": "A",
+    "size_usd": 1150,
+    "alloc_usd": 1150,
+    "entry_price": 57.85,
+    "range_min": 49.172,
+    "range_max": 66.528,
+    "half_width_pct": 15.0,
+    "move_p80_pct": 11.07,
+    "move_p90_pct": 14.79,
+    "stop_price": 51.0,
+    "stop_basis": "INTRADAY TOUCH at 51.00",
+    "entered_at": "2026-12-13",
+    "fee_tvl_daily_pct": 0.08,
+    "tvl_usd": 2434847,
+    "vol24_usd": 4782134,
+    "sizing_rule": "size = (1.5% x NAV) / stop distance = (0.015 x 9116.94) / 11.84% = 1154 -> 1150. Risk 136.17 = 1.49% of NAV.",
+    "verdict": "Upsized 950 -> 1150 because the stop became a REAL level at a tighter distance (14.17% -> 11.84%). Same 1.5% risk budget. First week in this lane where size rises on a stronger technical, not on conviction.",
+    "stop_rationale": "REAL SHELF. 2026-12-04 low 52.00 and 2026-12-05 low 53.02 are two touches 1.9% apart with a 22% recovery to 63.27 (Dec 9) between them - a double bottom, the cleanest one this lane has had. 51.00 sits 1.9% under the lower touch so a retest of the exact low does not exit. Trigger on INTRADAY TOUCH.",
+    "range_rationale": "+-15% is the smallest round width above the measured p90 of 14.79% and covers 89.3% of 200d weekly moves. p90 fell from 16.40% last week to 14.79% this week, which is exactly why the width narrows 18% -> 15%: the rule is 'smallest round width >= p90', applied mechanically in both directions.",
+    "token_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+    "total_supply_at_entry": "8468871439.056083",
+    "identity": {
+     "USDC": {
+      "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "total_supply_at_entry": "8468871439.056083",
+      "source": "solana getTokenSupply 2026-12-13"
+     },
+     "SOL": {
+      "mint": "So11111111111111111111111111111111111111112",
+      "total_supply_at_entry": 639194698,
+      "source": "solana getSupply (native) 2026-12-13. wSOL SPL mint still returns 0.0 - not used."
+     }
+    }
+   }
+  ],
+  "skipped": [
+   {
+    "tier": "B",
+    "pair": "JUP-SOL",
+    "density": 0.13,
+    "tvl": 1388441,
+    "turnover": 0.95,
+    "reason": "Best-ranked majors pool this week and passes every gate (0.13%/day, 0.95x turnover). Still skipped on correlation: a JUP-SOL position is ~the same beta as the core at 2x the IL. Would only make sense if SOL beta exposure were the goal, and it is not."
+   },
+   {
+    "tier": "B",
+    "pair": "HYPE-SOL",
+    "density": 0.08,
+    "tvl": 1780014,
+    "turnover": 0.46,
+    "reason": "Turnover fell to 0.46x (below 0.5x) AND density fell to 0.08%/day. It also still fails the 100-day gate. Two independent failures now."
+   },
+   {
+    "tier": "C",
+    "reason": "Eighth consecutive week at zero. Punch-SOL tops the mid-cap table at 3.46%/day on 101K TVL and 3.1x turnover - a genuine density, but it is a Japanese-named memecoin at the very bottom of the TVL floor with 101K of exit depth. mihao-SOL 0.77% at 0.7x, DOGE-SOL 0.68% at 3.0x, META-USDC 0.55% at 0.3x: none pairs real density with real depth. Unchanged verdict."
+   },
+   {
+    "tier": "C",
+    "pair": "ANT-USDC",
+    "reason": "Top of the VOLUME table at 1.74%/day on 64K TVL from 3.87M of volume = 60x turnover. That is not liquidity provision, it is a throughput pump - the single most extreme wash shape seen in eight weeks. Rejected on the turnover ceiling."
+   }
+  ],
+  "projected_fees": {
+   "low": 2.09,
+   "high": 6.9,
+   "centre": 3.62,
+   "basis": "1150 x 7d x 45% capture at 0.05%/day (quiet) to 0.165%/day (spike), centre at the current 0.08%/day. Density has normalised hard - projecting anything above this is fantasy."
+  },
+  "book": {
+   "nav_open": 9116.94,
+   "deployed": 1150,
+   "cash": 7966.94,
+   "deployed_pct": 12.6
+  }
+ },
+ "week8_review": {
+  "date": "2026-12-20",
+  "sol_mark": 59.77,
+  "sol_move_pct": 3.32,
+  "sol_usdc": {
+   "entry": 57.85,
+   "range": [
+    49.172,
+    66.528
+   ],
+   "bins": 756,
+   "position_type": "dynamic",
+   "mark": 59.77,
+   "stop_price": 51.0,
+   "stop_fired": false,
+   "stop_check": "Lowest low 52.97 (2026-12-16), lowest close 54.21 (2026-12-16). Stop 51.00 never touched - the 52.97 low is 1.97 above it. Hermes's STOP GATE reported 53.8 over hourly candles; both agree the stop held.",
+   "in_range": "YES - 100%. Low 52.97, high 60.69, inside [49.172, 66.528].",
+   "deposit": {
+    "sol": 9.2189,
+    "usdc": 616.68,
+    "usd": 1150.0
+   },
+   "composition": {
+    "sol": 7.0073,
+    "usdc": 746.73
+   },
+   "lp_value": 1165.56,
+   "hold_value": 1167.7,
+   "il_usd": -2.14,
+   "il_pct_deployed": -0.19,
+   "fees_modelled": 4.71,
+   "fees_bounds": [
+    3.26,
+    6.52
+   ],
+   "net_vs_hold": 2.57,
+   "verdict": "Up 3.32% and the position captured almost all of it: IL -0.19% of deployed, net +2.57 vs hold. Third week running with no stop and no de-range. The 52.97 low was the third touch of the 52.00 shelf - the level is getting stronger, not weaker."
+  },
+  "book": {
+   "nav_open": 9116.94,
+   "nav_close": 9137.21,
+   "chg_usd": 20.27,
+   "chg_pct": 0.22,
+   "from_start_pct": -8.63,
+   "cash": 7971.65,
+   "deployed": 1165.56
+  },
+  "structural_finding": "THE SHELF GOT A THIRD TOUCH. Lows 52.00 (Dec 4), 53.02 (Dec 5), 52.97 (Dec 16) - three touches inside 2% over two weeks, with recoveries to 63.27 and 60.69 between them. By the shelf test this is now a well-established floor, not a V-bottom. Fee density also recovered 0.08 -> 0.18 pct/day as volume returned (10.4M vs 4.8M)."
+ },
+ "week9_entry": {
+  "date": "2026-12-20",
+  "book_nav_at_entry": 9137.21,
+  "framework_rule": "Width = smallest round width >= measured p90. Size = risk budget / stop distance, rounded DOWN. Stops trigger on INTRADAY TOUCH. Shelf = >=2 touches with recovery.",
+  "regime_note": "Recovery week. SOL 59.77 (+3.32%), third straight week in range. Shelf confirmed by a third touch at 52.97. Density back to 0.18%/day as volume returned to 10.4M. Deployed 9.8%.",
+  "positions": [
+   {
+    "pair": "SOL-USDC",
+    "pool": "SOL-USDC",
+    "address": "5rCf1DM8LjKTw4YqhnoLcngyZYeNnQqztScTogYHAS6",
+    "bin_step": 4,
+    "bins": 910,
+    "position_type": "dynamic",
+    "tier": "A",
+    "size_usd": 900,
+    "alloc_usd": 900,
+    "entry_price": 59.77,
+    "range_min": 49.011,
+    "range_max": 70.529,
+    "half_width_pct": 18.0,
+    "move_p80_pct": 9.22,
+    "move_p90_pct": 14.28,
+    "stop_price": 51.0,
+    "stop_basis": "INTRADAY TOUCH at 51.00",
+    "entered_at": "2026-12-20",
+    "fee_tvl_daily_pct": 0.18,
+    "tvl_usd": 2274792,
+    "vol24_usd": 10367724,
+    "sizing_rule": "size = (1.5% x NAV) / stop distance = (0.015 x 9137.21) / 14.67% = 934 -> 900 (rounded DOWN to the 50, never up). Risk 132.06 = 1.45% of NAV.",
+    "verdict": "Size 900 (down from 1150) because the shelf is now 14.67 pct below a higher price; width widened to +-18 pct so the 51.00 stop has 4.1 pct of headroom above the floor instead of 0.4 pct.",
+    "stop_rationale": "THREE-TOUCH SHELF at 52.00 / 53.02 / 52.97 (Dec 4, 5, 16) with recoveries to 63.27 and 60.69. 51.00 sits 1.9% under the lowest touch. Intraday-touch trigger.",
+    "range_rationale": "+-18% [49.011, 70.529], 910 bins. DEVIATION FROM 'smallest round width >= p90' (p90 14.28 -> 15pct), taken deliberately: at +-15% the range floor is 50.805 and the 51.00 shelf-stop sits only 0.4pct above it, so the stop would fire at 99 pct conversion (15.53 SOL + 10.96 USDC) and protect 3.06 of value - the degenerate stop==floor case G3 exists to forbid. At +-18% the floor is 49.011 and the stop protects 29.75 while keeping 94 USDC. A stop that fires at full conversion is not a stop.",
+    "token_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+    "total_supply_at_entry": "7959030882.223829",
+    "identity": {
+     "USDC": {
+      "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "total_supply_at_entry": "7959030882.223829",
+      "source": "solana getTokenSupply 2026-12-20"
+     },
+     "SOL": {
+      "mint": "So11111111111111111111111111111111111111112",
+      "total_supply_at_entry": 639555953,
+      "source": "solana getSupply (native) 2026-12-20. wSOL SPL mint returns 0.0 - not used."
+     }
+    }
+   }
+  ],
+  "skipped": [
+   {
+    "tier": "B",
+    "pair": "HYPE-SOL",
+    "density": 0.14,
+    "tvl": 1846449,
+    "turnover": 0.78,
+    "reason": "Density recovered 0.08 -> 0.14 and turnover 0.46x -> 0.78x. Still fails the 100-day gate (~80 days). Closer again."
+   },
+   {
+    "tier": "B",
+    "pair": "JUP-SOL",
+    "density": 0.04,
+    "tvl": 1381190,
+    "turnover": 0.31,
+    "reason": "Density collapsed 0.13 -> 0.04 and turnover 0.95x -> 0.31x. Fails turnover now; last week it passed every gate. Confirms density at these sizes is noise, not a regime."
+   },
+   {
+    "tier": "C",
+    "reason": "Ninth consecutive week at zero. SKYNET-SOL tops the mid-cap table at 4.48%/day on 100K TVL at 2.3x turnover - real density and healthy turnover, but 100K of depth is the entire market. SI-SOL 2.21% at 1.35x on 306K TVL is the closest to qualifying in nine weeks: it clears the 250K floor, density is real, turnover is sane. NOT taken because a memecoin at 306K TVL is a different risk class than the core, and the lane has no tested stop discipline for it. Flagging it as the first Tier C candidate worth a paper test."
+   },
+   {
+    "tier": "C",
+    "pair": "SOL-USDC bin 1",
+    "reason": "0.56%/day at 47x turnover on 105K TVL. Still the arb-churn shape - the 0.56% headline is not capturable by a passive position."
+   }
+  ],
+  "projected_fees": {
+   "low": 2.55,
+   "high": 8.51,
+   "centre": 5.1,
+   "basis": "900 x 7d x 45% capture at 0.09%/day (quiet) to 0.30%/day (spike), centre at the current 0.18%/day. Density has now been observed at 0.08-0.18 across three weeks, so the range is real, not a guess."
+  },
+  "book": {
+   "nav_open": 9137.21,
+   "deployed": 900,
+   "cash": 8237.21,
+   "deployed_pct": 9.8
+  }
+ }
+}

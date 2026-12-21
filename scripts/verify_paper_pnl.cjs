@@ -1,0 +1,64 @@
+// verify_paper_pnl.cjs — headless regression of the strategy dashboard (3 tabs).
+// Serves the built page on 127.0.0.1:8899 (python http.server must be running in the workspace),
+// clicks each tab, checks overflow / off-screen SVGs / placeholder leakage and required content.
+const puppeteer = require('puppeteer');
+(async () => {
+  const b = await puppeteer.launch({args:['--no-sandbox']});
+  const pg = await b.newPage();
+  await pg.setViewport({width:1100, height:900});
+  const errs = [];
+  pg.on('console', m => { if (m.type() === 'error' && !/favicon|404/.test(m.text())) errs.push(m.text()); });
+  await pg.goto('http://127.0.0.1:8899/paper-pnl.html', {waitUntil:'networkidle0'});
+  const docW = await pg.evaluate(() => document.documentElement.clientWidth);
+  const tabs = {};
+  for (const id of ['eq','cr','mk']) {
+    await pg.click('.tab[data-tab="' + id + '"]');
+    await new Promise(r => setTimeout(r, 250));
+    tabs[id] = await pg.evaluate((id) => {
+      const pane = document.getElementById('pane-' + id);
+      const svgs = [...pane.querySelectorAll('svg.chart')];
+      const docW = document.documentElement.clientWidth;
+      return {
+        h1: document.getElementById('dash-title').textContent,
+        cards: pane.querySelectorAll('.card').length,
+        svgs: svgs.length,
+        offsvgs: svgs.filter(s => s.getBoundingClientRect().right > docW + 2).length,
+        overflow: [...pane.querySelectorAll('.card,table,.brief,.chips,.gauge,.tape')].filter(e => e.scrollWidth > e.clientWidth + 2).length,
+        briefs: pane.querySelectorAll('.brief').length,
+        labels: pane.querySelectorAll('.chartlabel').length,
+        gauges: pane.querySelectorAll('.gauge').length,
+        tape: (pane.querySelector('.tape') || {textContent:''}).textContent.trim().slice(0, 80),
+        placeholders: (pane.innerHTML.match(/__[A-Z_]+__/g) || []).length
+      };
+    }, id);
+  }
+  // content assertions
+  const body = await pg.evaluate(() => document.body.innerHTML);
+  const need = {
+    eqTape: /SPY/.test(tabs.eq.tape) && /VIX/.test(tabs.eq.tape),
+    crTape: ['BTC','ETH','SOL','HYPE'].every(t => tabs.cr.tape.includes(t)),
+    eqGauge: tabs.eq.gauges >= 1,
+    crGauge: tabs.cr.gauges >= 1,
+    tabsOk: tabs.eq.h1 === 'Strategy Dashboard - Equity' && tabs.cr.h1 === 'Strategy Dashboard - Crypto',
+    noPh: Object.values(tabs).every(t => t.placeholders === 0),
+    noOldTitle: !/OrphanCrawl|Paper trading performance/i.test(body),
+    hasNews: Object.keys(tabs).length === 3 && /nitem/.test(body),
+    mkCards: tabs.mk.cards >= 6
+  };
+  const overflow = Object.values(tabs).reduce((a, t) => a + t.overflow, 0);
+  const offsvgs = Object.values(tabs).reduce((a, t) => a + t.offsvgs, 0);
+  const svgs = Object.values(tabs).reduce((a, t) => a + t.svgs, 0);
+  const briefs = Object.values(tabs).reduce((a, t) => a + t.briefs, 0);
+  const labels = Object.values(tabs).reduce((a, t) => a + t.labels, 0);
+  const failed = Object.entries(need).filter(([, v]) => !v).map(([k]) => k);
+  console.log(JSON.stringify({
+    r: { docW, overflow, svgs, offsvgs, labels, briefs },
+    tabs,
+    checks: need,
+    failed,
+    errs
+  }));
+  const ok = overflow === 0 && offsvgs === 0 && failed.length === 0;
+  await b.close();
+  process.exit(ok ? 0 : 1);
+})();
