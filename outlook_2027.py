@@ -31,13 +31,14 @@ def post(payload, timeout=25):
         return json.loads(r.read().decode())
 
 def crypto_prices():
-    """Daily closes for LINK, ONDO, BTC from Hyperliquid candles (cached per day)."""
+    """Daily closes for the crypto sleeves from Hyperliquid candles (cached per day)."""
+    SYMS = ("LINK", "ONDO", "BTC", "ETH", "HYPE", "DOGE", "kPEPE", "kBONK", "WIF", "FARTCOIN")
     cache = load(DIR / "crypto_prices.json", {}) or {}
-    if cache.get("date") == TODAY and all(cache.get(k) for k in ("LINK", "ONDO", "BTC", "ETH")):
+    if cache.get("date") == TODAY and all(cache.get(k) for k in SYMS):
         return cache
     out = {"date": TODAY}
     now = int(time.time() * 1000)
-    for sym in ("LINK", "ONDO", "BTC", "ETH"):
+    for sym in SYMS:
         rows = []
         try:
             c = post({"type": "candleSnapshot", "req": {"coin": sym, "interval": "1d",
@@ -47,9 +48,57 @@ def crypto_prices():
                 rows.append([d, float(x["c"])])
         except Exception as e:
             rows = (cache.get(sym) or [])
+        time.sleep(0.15)
         out[sym] = rows
     (DIR / "crypto_prices.json").write_text(json.dumps(out))
     return out
+
+
+UA_YAHOO = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 Safari/605.1.15"}
+
+
+def yahoo_daily(sym, rng="3y"):
+    u = "https://query1.finance.yahoo.com/v8/finance/chart/" + sym + "?range=" + rng + "&interval=1d"
+    req = urllib.request.Request(u, headers=UA_YAHOO)
+    j = json.loads(urllib.request.urlopen(req, timeout=20).read())
+    res = j["chart"]["result"][0]
+    ts, cl = res["timestamp"], res["indicators"]["quote"][0]["close"]
+    return [[time.strftime("%Y-%m-%d", time.gmtime(t)), round(float(c), 4)] for t, c in zip(ts, cl) if c is not None]
+
+
+def refresh_equity_extra():
+    """Nightly refresh of the extra equity tickers (Yahoo). Keeps old rows on failure."""
+    f = DIR / "eq_prices_extra.json"
+    cache = load(f, {}) or {}
+    if cache.get("as_of") == TODAY and cache.get("rows"):
+        return cache["rows"]
+    rows = dict(cache.get("rows") or {})
+    syms = ["HYG", "LQD", "JAAA", "IGV", "MCO", "SPGI", "PYPL", "FIS", "GPN", "LLY", "GE", "MSI", "JPM", "V", "QQQ"]
+    for i, s in enumerate(syms):
+        try:
+            rows[s] = yahoo_daily(s)
+            time.sleep(1.2)
+        except Exception as e:
+            print("equity refresh fail", s, str(e)[:60])
+    f.write_text(json.dumps({"as_of": TODAY, "rows": rows}))
+    return rows
+
+
+def refresh_irx():
+    """Nightly refresh of the 13-week T-bill yield series."""
+    f = DIR / "irx.json"
+    cache = load(f, []) or []
+    if cache and cache[-1][0] >= TODAY:
+        return cache
+    try:
+        rows = yahoo_daily("%5EIRX")
+        if rows:
+            f.write_text(json.dumps(rows))
+            return rows
+    except Exception as e:
+        print("irx refresh fail", str(e)[:60])
+    return cache
+
 
 def series(stats_ret):
     """[[date, ret]] -> [[date, idx=100]]"""
@@ -301,9 +350,9 @@ def main():
     fund = load(WS / "memory" / "neutral" / "funding.json", {}) or {}
     cp = crypto_prices()
     d2, spreads = eq2(px)
-    xp = alt_prices()
+    xp = refresh_equity_extra()
     xo = dict(px); xo.update(xp)
-    irx = load(DIR / "irx.json", []) or []
+    irx = refresh_irx()
     meteor = load(WS / "strategies" / "meteora-dlmm" / "pnl_state.json", {}) or {}
     books = [
         ("EQ4 Broadening vs mega-tech", "equity", series(eq_weights({"LLY": .25, "GE": .25, "MSI": .25, "JPM": .25}, {"QQQ": .25, "IGV": .25}, xo)),
