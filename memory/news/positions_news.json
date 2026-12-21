@@ -1,7 +1,15 @@
 {
- "fetched": "2026-12-21 19:28 SGT",
+ "fetched": "2026-12-21 19:33 SGT",
  "kind": "regime",
  "items": [
+  {
+   "category": "Commodities",
+   "ticker": "Commodities",
+   "title": "Oil stable as caution remains over Middle East backdrop - Reuters",
+   "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQUHNlU3BuNXQ1OGE0LWNwOXEzVkR2Q210WF90RHFPaFkyOXFfM0pDZl9UMm1xeEFtczF2UWFmVHNkYUI0dDBPNURKOExSSG1BUXlXb0ZNc052WEtHV2dPYm9GWkNmclFKSURvSnBCWUVrX0lIZ0o0MXhvWFB6ZTRRX1k3WWM0SERsYXkzSi04WloydnNCc0hFRTdDdXkxdTBZZ2RCMEthdW1aX21hZFQwbC13?oc=5",
+   "source": "news.google.com",
+   "published": "2026-12-21 18:02"
+  },
   {
    "category": "Equities",
    "ticker": "Equities",
@@ -9,6 +17,14 @@
    "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNNnlGWGt4RlFXellfZkNFcDJsTTRaMXFwaEJDaHhzU01vb29laWRGZDBicHprMnBVb2RGS1FZVWZxajZsbXpmMXByTllteXY3VmxhN1M1RXVpVHMyeUVseG5qM0RveDVqUS1PVFpGRHdTU1lOamYyaTRxbklmSnlTajBKQkpVRkEzYUpjbWlfUEl0OUVVaHd5Vy1fT0pMcmJVMVVCbXp4a1hBYjNUTTk4T210VURWNVRpNUQ4WEYzb2FnRV9JYVZRTmtleEh0U0JKRjNKek5wcTQwUHJZYThGalBNWVI?oc=5",
    "source": "news.google.com",
    "published": "2026-12-21 17:00"
+  },
+  {
+   "category": "Volatility",
+   "ticker": "Volatility",
+   "title": "AI boom masks rising stock market volatility, with peak expected in late 2027: SocGen (VIX) - Seeking Alpha",
+   "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQb2ZSUEJ4aXdMVU9LUjh1X2lHcGNhRktKZ2Z4SjBodG40ODAzV3RiNGUxZU5jUEJUNnc5bDF1OFpFR2hLbndqeENDaUN1ck5ndTdQR29XMVVEM1M0c0JIcUR2SWgzVzM3SHp6emNjQ2tnZTF5Sy1JNmxTbDdYUDM0bllvLTRvT05iRk1kRWxwTWt0WHM1RFRjelRfekFDYnl2M2VkRWFtWFpOQnNHRVcxd203ZFA1NC04amw0a1Vn?oc=5",
+   "source": "news.google.com",
+   "published": "2026-12-21 04:47"
   },
   {
    "category": "Crypto",
@@ -65,14 +81,6 @@
    "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQdmRJaW9UUG41RjV1eGVILVQ4UlU2Y1F4ZmNYQVNTbE94dzNsZnJsbGI1d2sxREt3QklGeGJzRDExZlhBOWdlUlhKZlY5eE9mc3ZMa3U2dm5RaWFnXzlZMGtpd0xYOHRFQXRBcXppUExSZWhzVDlCSzRQVWZ6SW1VaTVlek1kcmvSAYwBQVVfeXFMUDBpeFB3bExJMGk0bm1PNkpTZERzQ0lxRHJLdnRjMFlUeFRzczBRNlFhUjRXQ001WVFKUEtnTGt3R0p4ejJCT2VJMkF5N01EYVJ3TjRMYmwwZUNCdm9jazZGWkczcW42TTNKR0FQcm0wN1NJeDByNGRNQnBIeGZaY1NSOGh5a3NsQUU1MVg?oc=5",
    "source": "news.google.com",
    "published": "2026-12-18 23:02"
-  },
-  {
-   "category": "Equities",
-   "ticker": "Equities",
-   "title": "Stock market today: Dow, S&P 500, Nasdaq futures mixed after Micron earnings - Yahoo Finance",
-   "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOalc1MzdpbTRwY2JabjVXSElaaUN0ZzZfd3FaSnMzcFM0WElaZndGUDFLNWxWcExNVXNTdHNHX1Z6dmJBUjlzQ2p5OFBOVEh1QWY5YkRrRVBOTmxGNlBlcmZBdGtBUjVqMDAyYlYzdnlXTDl6Nk9rUGRZdjJMNTVvaFZfb3dxZFlTMHcwa09VMFU2aE04bGhoN29CWS1iZGRGZ0tRdkkzbTZKVExzdWc?oc=5",
-   "source": "news.google.com",
-   "published": "2026-12-18 21:54"
   }
  ]
 }

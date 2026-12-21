@@ -454,6 +454,57 @@ def group_tile(name, equity, base, ret, sub, accent):
             '<span class="tmuted">vs ' + D + format(base, ",.0f") + ' start</span></div>'
             '<div class="trow tmuted">' + html.escape(sub) + '</div></div>')
 
+FUNDING_CARRY = WS / "memory" / "crypto" / "funding_carry.json"
+
+
+def _fm(v):
+    v = float(v or 0)
+    if v >= 1e9:
+        return format(v / 1e9, ".2f") + "B"
+    if v >= 1e6:
+        return format(v / 1e6, ".0f") + "M"
+    return money0(v)
+
+
+def funding_carry_card():
+    """Spot-long / perp-short funding carry card for the crypto tab."""
+    d = load(FUNDING_CARRY) or {}
+    rows = d.get("rows") or []
+    if not rows:
+        return ""
+    best = rows[0]
+    hype = next((r for r in rows if r.get("sym") == "HYPE"), best)
+    qual = [r for r in rows if r.get("qualifies")]
+    body = ""
+    for r in rows:
+        ok = r.get("qualifies")
+        sig = '<span class="pos">CARRY</span>' if ok else '<span class="tmuted">below floor</span>'
+        body += ('<tr><td><b>' + html.escape(r["sym"]) + '</b></td>'
+                 '<td class="num">' + format(r.get("funding_1h", 0) * 100, ".4f") + '%</td>'
+                 '<td class="num ' + cls(r.get("apr")) + '">' + format(r.get("apr", 0), ".1f") + '%</td>'
+                 '<td class="num">' + (format(r["apr_21d"], ".1f") + '%' if r.get("apr_21d") is not None else "—") + '</td>'
+                 '<td class="num">' + format(r.get("premium", 0) * 100, ".2f") + '%</td>'
+                 '<td class="num">' + _fm(r.get("oi_usd")) + '</td>'
+                 '<td class="num">' + _fm(r.get("vol24h_usd")) + '</td><td>' + sig + '</td></tr>')
+    b = brief('delta-neutral crypto carry: buy the coin on spot, short the same notional on the perp, collect the funding the longs pay. $10k long spot + $10k short perp per sleeve.',
+              ['Entry: funding >= ' + format(d.get("floor_apr", 8.0), ".0f") + '% annualised and the 21-day average also >= the floor; skip if the perp premium is above 0.5%.',
+               'Exit: funding turns negative or the basis (perp premium) blows past 1%. Keep the short leg at 2x+ margin so a wick cannot liquidate it.',
+               'Today: HYPE ' + format(hype.get("apr", 0), ".1f") + '% APR (' + (format(hype["apr_21d"], ".1f") + '% 21d avg' if hype.get("apr_21d") is not None else 'n/a') + '), best 21d = ' + html.escape(best["sym"]) + ' at ' + (format(best["apr_21d"], ".1f") + '%' if best.get("apr_21d") is not None else "n/a") + '.'],
+              'days-weeks; review daily')
+    return ('<div class="card" style="border-left:6px solid #12306b"><h2>Funding carry — long spot / short perp</h2>'
+            + b +
+            '<h3>Candidate screen (' + html.escape(str(d.get("source", "Hyperliquid perps"))) + ', ' + html.escape(str(d.get("as_of", ""))) + ')</h3>'
+            '<div class="tablewrap"><table><thead><tr><th>Coin</th><th class="num">Funding 1h</th><th class="num">APR now</th>'
+            '<th class="num">APR 21d</th><th class="num">Perp premium</th><th class="num">Open interest</th>'
+            '<th class="num">24h volume</th><th>Signal</th></tr></thead><tbody>' + body + '</tbody></table></div>'
+            '<div class="chips">' + chip('Carry names at floor', str(len(qual))) + chip('Best 21d carry', html.escape(best["sym"]) + ' ' + (format(best["apr_21d"], ".1f") + '%' if best.get("apr_21d") is not None else '—'))
+            + chip('HYPE APR now', format(hype.get("apr", 0), ".1f") + '%', cls(hype.get("apr"))) + chip('HYPE perp premium', format(hype.get("premium", 0) * 100, ".2f") + '%') + '</div>'
+            '<div class="note">Paper only. Funding is paid every hour by the perp longs to the shorts when positive; the short perp leg is delta-neutral against the spot long. '
+            'Main risks: exchange/custody of the spot leg, liquidation on the short leg, funding flipping negative, and basis blowouts. Not investment advice.</div>'
+            '<p class="desc">Starter size: $10,000 long HYPE spot + $10,000 short HYPE perp at ' + format(hype.get("mark", 0), ",.2f") + ' — expected carry '
+            + format(hype.get("apr", 0), ".1f") + '% APR at today\'s rate (before fees, borrow and slippage).</p></div>')
+
+
 def main():
     bm = get_benchmarks()
     cmeta, crows = rows_crypto()
@@ -931,6 +982,8 @@ def main():
                   + 'extreme fear usually marks capitulation lows (contrarian), extreme greed marks crowded tops (source: alternative.me index). The two gauges are independent: '
                   + 'equity fear does not automatically mean crypto fear.</p></div>')
 
+    funding_card = funding_carry_card()
+
     # ---- markets tab ----
     md_sectors = DMK.sectors_html(md)
     md_themes = DMK.themes_html(md)
@@ -1204,6 +1257,7 @@ __MBARS__
 </div>
 
 __NEUTRAL_CR__
+__FUNDING_CARRY__
 </section>
 
 <section class="pane" id="pane-mk">
@@ -1293,7 +1347,7 @@ __MD_TRADES__
         "__REGCARD_EQ__": regcard_eq, "__REGCARD_CR__": regcard_cr,
         "__FG_EQ__": fg_eq_card, "__FG_CR__": fg_cr_card,
         "__NEWS_EQ__": news_eq, "__NEWS_CR__": news_cr,
-        "__NEUTRAL_EQ__": neu_eq_html, "__NEUTRAL_CR__": neu_cr_html,
+        "__NEUTRAL_EQ__": neu_eq_html, "__NEUTRAL_CR__": neu_cr_html, "__FUNDING_CARRY__": funding_card,
         "__MD_BREADTH__": md_breadth, "__MD_SECTORS__": md_sectors, "__MD_THEMES__": md_themes,
         "__MD_SEASON__": md_season, "__MD_CREDIT__": md_credit, "__MD_BONDS__": md_bonds, "__MD_TRADES__": trades_html,
         "__MDFETCH__": html.escape(str((md or {}).get("fetched", "unavailable"))),

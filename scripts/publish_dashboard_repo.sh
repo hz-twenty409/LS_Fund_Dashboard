@@ -4,10 +4,11 @@ set -u
 W=/home/hanzhong/.openclaw/workspace
 D=/home/hanzhong/LS_Fund_Dashboard
 git -C "$D" pull -q --ff-only 2>/dev/null || true
+mkdir -p "$D/memory/crypto"
 cd "$W" || exit 1
 for f in paper_pnl_dashboard.py dashboard_markets.py markets_data.py positions_news.py \
          neutral_strategies.py desk_ls_paper.py desk_anchors.py theme_paper.py \
-         bl_sector_paper.py bl_sector_rotation.py; do
+         bl_sector_paper.py bl_sector_rotation.py funding_carry.py; do
   [ -f "$f" ] && cp "$f" "$D/$f"
 done
 cp scripts/serve_dashboard.sh scripts/paper_pnl_regression.sh scripts/verify_paper_pnl.cjs scripts/paper_pnl_cron.js "$D/scripts/" 2>/dev/null
@@ -18,6 +19,7 @@ cp memory/theme_paper/config.json "$D/memory/theme_paper/" 2>/dev/null
 cp memory/theme_paper/ledger.jsonl "$D/memory/theme_paper/" 2>/dev/null
 cp memory/desk_anchors/backtest.json memory/desk_anchors/config.json memory/desk_anchors/prices.json "$D/memory/desk_anchors/" 2>/dev/null
 cp memory/news/positions_news.json "$D/memory/news/" 2>/dev/null
+cp memory/crypto/funding_carry.json "$D/memory/crypto/" 2>/dev/null
 cp "Memory/CryptoTrade/portfolio_state.json" "$D/Memory/CryptoTrade/" 2>/dev/null
 cp strategies/meteora-dlmm/pnl_state.json "$D/strategies/meteora-dlmm/" 2>/dev/null
 cp /home/hanzhong/spy0dte/cache/paper.json "$D/spy0dte_cache/paper.json" 2>/dev/null

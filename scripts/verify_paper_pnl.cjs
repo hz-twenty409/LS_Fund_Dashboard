@@ -43,7 +43,8 @@ const puppeteer = require('puppeteer');
     noPh: Object.values(tabs).every(t => t.placeholders === 0),
     noOldTitle: !/OrphanCrawl|Paper trading performance/i.test(body),
     hasNews: Object.keys(tabs).length === 3 && /nitem/.test(body),
-    mkCards: tabs.mk.cards >= 6
+    mkCards: tabs.mk.cards >= 6,
+    hasCarry: /Funding carry/.test(body) && /CARRY/.test(body)
   };
   const overflow = Object.values(tabs).reduce((a, t) => a + t.overflow, 0);
   const offsvgs = Object.values(tabs).reduce((a, t) => a + t.offsvgs, 0);
