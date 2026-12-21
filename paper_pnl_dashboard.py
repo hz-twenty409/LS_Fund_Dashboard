@@ -297,7 +297,7 @@ def stats(eq_pts):
     rets = [(vals[i] / vals[i - 1] - 1) * 100 for i in range(1, len(vals)) if vals[i - 1]]
     wins = sum(1 for r in rets if r > 0)
     return dict(total=tot, mdd=mdd, best=max(rets) if rets else 0, worst=min(rets) if rets else 0,
-                win=(100 * wins / len(rets)) if rets else 0, n=len(pts))
+                win=(100 * wins / len(rets)) if rets else 0, n=len(pts), base=base, last=vals[-1])
 
 D = chr(36)
 def money(x):
@@ -430,7 +430,12 @@ def chip(k, v, c=""):
     return '<div class="chip"><div class="ck">' + html.escape(k) + '</div><div class="cv ' + c + '">' + html.escape(v) + '</div></div>'
 
 def stat_chips(st, bench_txt):
+    base = st.get("base") or 0
+    pl = (st.get("last") - base) if base else 0
+    pl_txt = (("+" if pl >= 0 else "-") + D + format(abs(pl), ",.0f")) if base else "—"
+    cap_txt = (D + format(base, ",.0f")) if base else "—"
     return ('<div class="chips">' + chip("Total return", pct(st.get("total")), cls(st.get("total")))
+            + chip("P&L", pl_txt, cls(pl)) + chip("Capital", cap_txt)
             + chip("Max drawdown", pct(st.get("mdd")), "neg" if st.get("mdd") else "")
             + chip("Best day", pct(st.get("best")), cls(st.get("best")))
             + chip("Worst day", pct(st.get("worst")), cls(st.get("worst")))
@@ -514,34 +519,46 @@ def _legret(prices, sym, a, b):
     return (pts[-1][1] / pts[0][1] - 1) * 100
 
 
+def _pl(stats_total_pct, alloc=10000.0):
+    amt = alloc * (stats_total_pct or 0) / 100.0
+    return amt
+
+
 def outlook_stats_table(klass):
     bt = load(WS / "memory" / "outlook_2027" / "backtest.json") or {}
     pb = load(WS / "memory" / "outlook_2027" / "paper.json") or {}
     sl = bt.get("sleeves") or {}
     rows = ""
-    for name, v in sl.items():
+    for name, v in sorted(sl.items(), key=lambda kv: (kv[1].get("key") or kv[0].split(" ")[0])):
         if v.get("class") != klass:
             continue
         s = v.get("stats") or {}
+        tot = s.get("total_pct") or 0
+        amt = _pl(tot)
         p = (pb.get("sleeves") or {}).get(name) or {}
         praw = p.get("rows") or []
         peq = praw[-1][2] if praw else None
+        pamt = (peq - 10000.0) if peq is not None else None
+        ppct = ((peq / 10000.0 - 1) * 100) if peq is not None else None
         rows += ('<tr><td>' + html.escape(name) + '</td>'
-                 '<td class="num ' + cls(s.get("total_pct")) + '">' + format(s.get("total_pct") or 0, "+.1f") + '%</td>'
+                 '<td class="num ' + cls(tot) + '">' + format(tot, "+.1f") + '%</td>'
+                 '<td class="num ' + cls(amt) + '">' + ("+" if amt >= 0 else "-") + "$" + format(abs(amt), ",.0f") + '</td>'
                  '<td class="num">' + format(s.get("vol_pct") or 0, ".1f") + '%</td>'
                  '<td class="num neg">' + format(s.get("max_dd_pct") or 0, ".1f") + '%</td>'
                  '<td class="num">' + format(s.get("sharpe") or 0, "+.2f") + '</td>'
-                 '<td class="num">' + (("$" + format(peq, ",.0f")) if peq is not None else "&mdash;") + '</td></tr>')
+                 '<td class="num ' + cls(ppct) + '">' + (format(ppct, "+.2f") + '%' if ppct is not None else "&mdash;") + '</td>'
+                 '<td class="num ' + cls(pamt) + '">' + (("+" if pamt >= 0 else "-") + "$" + format(abs(pamt), ",.2f") if pamt is not None else "&mdash;") + '</td></tr>')
     if not rows:
         return ""
-    return ('<h3>Backtest &amp; paper book</h3><div class="tablewrap"><table><thead><tr><th>Sleeve</th>'
-            '<th class="num">Backtest</th><th class="num">Vol</th><th class="num">Max DD</th>'
-            '<th class="num">Sharpe</th><th class="num">Paper equity</th></tr></thead><tbody>'
-            + rows + '</tbody></table></div>')
+    return ('<h3>Backtest &amp; paper book (every strategy allocated $10,000)</h3><div class="tablewrap"><table><thead><tr><th>Sleeve</th>'
+            '<th class="num">Backtest %</th><th class="num">Backtest P&amp;L</th><th class="num">Vol</th><th class="num">Max DD</th>'
+            '<th class="num">Sharpe</th><th class="num">Paper %</th><th class="num">Paper P&amp;L</th></tr></thead><tbody>'
+            + rows + '</tbody></table></div>'
+            '<div class="note">Backtest P&amp;L is on a $10,000 allocation over the test window; Paper P&amp;L is since the paper start (2026-12-21) and is $0.00 until the next close.</div>')
 
 
 def outlook_sleeve_cards(klass):
-    """One card per 2027 sleeve: legs/instruments, backtest stats, chart, paper book."""
+    """One card per 2027 sleeve: P&L ($ and %), legs/instruments, backtest stats, chart."""
     bt = load(WS / "memory" / "outlook_2027" / "backtest.json") or {}
     pb = load(WS / "memory" / "outlook_2027" / "paper.json") or {}
     out = []
@@ -549,33 +566,39 @@ def outlook_sleeve_cards(klass):
     for name, v in items:
         if v.get("class") != klass:
             continue
-        key = v.get("key") or name.split(" ")[0]
-        title = name
         st_ = v.get("stats") or {}
+        tot = st_.get("total_pct") or 0
+        amt = _pl(tot)
         legs = v.get("legs") or []
         lr = ""
         for side, inst, wt, role in legs:
-            lr += ('<tr><td onclick="this.closest(\'table\').querySelectorAll(\'td.tin\').forEach(function(e){e.style.background=\'\'})" style="cursor:pointer">'
-                   + '<span class="' + ("neg" if side.lower().startswith("short") else "pos") + '">' + html.escape(side) + '</span></td>'
-                   + '<td class="tin"><b>' + html.escape(inst) + '</b></td><td class="num">' + html.escape(wt) + '</td>'
-                   + '<td class="note">' + html.escape(role) + '</td></tr>')
+            lr += ('<tr><td style="cursor:pointer"><span class="' + ("neg" if side.lower().startswith("short") else "pos") + '">' + html.escape(side) + '</span></td>'
+                   '<td><b>' + html.escape(inst) + '</b></td><td class="num">' + html.escape(wt) + '</td>'
+                   '<td class="note">' + html.escape(role) + '</td></tr>')
         daily = v.get("daily") or []
         pts = [(d, round(val - 100, 2)) for d, val in daily]
-        chart = svg_lines([{"name": title, "color": ROYAL, "pts": pts, "label": False}], height=190, width=940, pad_r=24)
+        chart = svg_lines([{"name": name, "color": ROYAL, "pts": pts, "label": False}], height=190, width=940, pad_r=24)
         p = (pb.get("sleeves") or {}).get(name) or {}
         praw = p.get("rows") or []
+        peq = praw[-1][2] if praw else None
+        pamt = (peq - 10000.0) if peq is not None else None
+        ppct = ((peq / 10000.0 - 1) * 100) if peq is not None else None
         chips = ('<div class="chips">'
-                 + chip("Backtest", format(st_.get("total_pct") or 0, "+.1f") + "%", cls(st_.get("total_pct")))
+                 + chip("Backtest P&L %", format(tot, "+.1f") + "%", cls(tot))
+                 + chip("Backtest P&L $", ("+" if amt >= 0 else "-") + "$" + format(abs(amt), ",.0f") + " on $10,000", cls(amt))
+                 + chip("Paper P&L %", (format(ppct, "+.2f") + "%" if ppct is not None else "—"), cls(ppct))
+                 + chip("Paper P&L $", (("+" if pamt >= 0 else "-") + "$" + format(abs(pamt), ",.2f") if pamt is not None else "—"), cls(pamt))
                  + chip("Vol", format(st_.get("vol_pct") or 0, ".1f") + "%")
                  + chip("Max DD", format(st_.get("max_dd_pct") or 0, ".1f") + "%", "neg")
                  + chip("Sharpe", format(st_.get("sharpe") or 0, "+.2f"))
-                 + chip("Days", str(st_.get("days") or 0))
-                 + chip("Paper equity", ("$" + format(praw[-1][2], ",.0f")) if praw else "&mdash;")
+                 + chip("Backtest days", str(st_.get("days") or 0))
+                 + chip("Paper equity", ("$" + format(peq, ",.2f")) if peq is not None else "—")
                  + '</div>')
         out.append('<div class="card" style="border-left:6px solid '
                    + ("#4169e1" if klass == "equity" else "#f7931a") + '">'
-                   + '<h2>2027 ' + html.escape(title) + '</h2>'
-                   + brief(v.get("desc") or "", [v.get("caveat") or "", "Marks: nightly close; paper book $10,000 start 2026-12-21."],
+                   + '<h2>2027 ' + html.escape(name) + '</h2>'
+                   + brief(v.get("desc") or "", [v.get("caveat") or "",
+                           "Allocation: $10,000 per strategy. Backtest = full history; Paper = since 2026-12-21, marked nightly close."],
                            "2027; paper-marked daily")
                    + '<h3>Trades / instruments</h3><div class="tablewrap"><table><thead><tr><th>Side</th><th>Instrument</th>'
                    '<th class="num">Weight</th><th>Role</th></tr></thead><tbody>' + lr + '</tbody></table></div>'
