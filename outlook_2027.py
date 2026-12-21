@@ -224,7 +224,8 @@ def main():
          "BTC/ETH 50/50; 1.0x above the 200d MA with vol <85th pct, 0.5x below, 0.2x in crisis.",
          "Daily closes; whipsaw and costs excluded."),
     ]
-    start = TODAY
+    prev = load(DIR / "paper.json", {}) or {}
+    start = prev.get("start") or TODAY
     bt, paper = {"as_of": TODAY, "sleeves": {}}, {"start": start, "capital": 60000.0,
               "allocations": {}, "sleeves": {}}
     sens = st(series(cr2(fund, 0.05, 0.08)))
