@@ -73,6 +73,37 @@ def st(daily):
             "sharpe": round(mu / sd * math.sqrt(252), 2),
             "days": len(daily)}
 
+
+LEGS = {
+ "EQ1": [("Long", "NVDA", "32.5%", "self-funded AI capex"), ("Long", "TSM", "32.5%", "foundry monopoly"),
+         ("Long", "AVGO", "32.5%", "custom silicon"), ("Long", "ASML", "32.5%", "EUV tooling"),
+         ("Short", "CRWV", "9%", "debt-funded neocloud"), ("Short", "BRUN", "9%", "debt-funded neocloud"),
+         ("Short", "NBIS", "6%", "debt-funded neocloud"), ("Short", "APLD", "6%", "debt-funded neocloud")],
+ "EQ2": [("Long", "NVDA/AMD/AVGO/TSM/MU/MSFT/GOOGL/AMZN", "12.5% each", "single-stock 1m straddles (vol-cap proxy)"),
+         ("Short", "QQQ", "100% notional", "index 1m straddle, vega-matched")],
+ "EQ3": [("Long", "TLT", "60%", "5-20y Treasuries duration"), ("Long", "SHV", "40%", "short T-bills / cash")],
+ "EQ4": [("Long", "LLY", "25%", "healthcare broadening"), ("Long", "GE", "25%", "industrial broadening"),
+         ("Long", "MSI", "25%", "industrial tech"), ("Long", "JPM", "25%", "financials broadening"),
+         ("Short", "QQQ", "25%", "mega-tech concentration"), ("Short", "IGV", "25%", "software concentration")],
+ "EQ5": [("Long", "V", "33.3%", "payment toll"), ("Long", "MCO", "33.3%", "ratings toll"), ("Long", "SPGI", "33.3%", "ratings toll"),
+         ("Short", "PYPL", "33.3%", "weaker payments"), ("Short", "FIS", "33.3%", "weaker payments"), ("Short", "GPN", "33.3%", "weaker payments")],
+ "EQ6": [("Long", "JAAA", "50%", "AAA CLO floating"), ("Long", "LQD", "50%", "IG credit"), ("Short", "HYG", "50%", "high-yield junk")],
+ "EQ7": [("Long", "LLY", "26%", "compounder"), ("Long", "COST", "26%", "compounder"), ("Long", "V", "26%", "compounder"),
+         ("Long", "MA", "26%", "compounder"), ("Long", "SPGI", "26%", "compounder"),
+         ("Short", "KSS", "10%", "junk"), ("Short", "M", "10%", "junk"), ("Short", "BBWI", "10%", "junk")],
+ "CR1": [("Long", "LINK", "50%", "oracle fee revenue"), ("Long", "ONDO", "50%", "tokenised T-bills"), ("Short", "BTC", "50% notional", "beta hedge")],
+ "CR2": [("Long", "BTC spot", "50%", "basis leg"), ("Long", "ETH spot", "50%", "basis leg"),
+         ("Short", "BTC perp", "50%", "funding leg"), ("Short", "ETH perp", "50%", "funding leg")],
+ "CR3": [("Long", "BTC", "50%", "beta, scaled 1.0/0.5/0.2"), ("Long", "ETH", "50%", "beta, scaled 1.0/0.5/0.2")],
+ "CR4": [("Long", "BTC spot", "100%", "basis leg"), ("Short", "BTC perp", "100%", "funding leg, always on")],
+ "CR5": [("Long", "USDC / tokenised T-bill", "100%", "yield at 13-week bill rate")],
+ "CR6": [("Long", "Meteora DLMM LP (HYPE/SOL-USDC)", "100%", "LP fees net of divergence")],
+ "CR7": [("Long", "HYPE", "100%", "venue token with fee revenue"),
+         ("Short", "DOGE", "10%", "no cash flow"), ("Short", "kPEPE", "10%", "no cash flow"), ("Short", "kBONK", "10%", "no cash flow"),
+         ("Short", "WIF", "10%", "no cash flow"), ("Short", "FARTCOIN", "10%", "no cash flow")],
+}
+
+
 # ---------- equity ----------
 def eq1(px):
     longs = {"NVDA": .325, "TSM": .325, "AVGO": .325, "ASML": .325}
@@ -324,8 +355,9 @@ def main():
               "allocations": {}, "sleeves": {}}
     sens = st(series(cr2(fund, 0.05, 0.08)))
     for name, klass, daily, desc, caveat in books:
-        bt["sleeves"][name] = {"class": klass, "desc": desc, "caveat": caveat,
-                               "stats": st(daily), "daily": daily}
+        key = name.split(" ")[0]
+        bt["sleeves"][name] = {"class": klass, "key": key, "desc": desc, "caveat": caveat,
+                               "legs": LEGS.get(key, []), "stats": st(daily), "daily": daily}
         if name.startswith("CR2"):
             bt["sleeves"][name]["sensitivity"] = {
                 "rule": "enter 21d avg >= 5% APR and today >= 8%", "stats": sens}

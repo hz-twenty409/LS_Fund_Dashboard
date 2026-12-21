@@ -540,6 +540,49 @@ def outlook_stats_table(klass):
             + rows + '</tbody></table></div>')
 
 
+def outlook_sleeve_cards(klass):
+    """One card per 2027 sleeve: legs/instruments, backtest stats, chart, paper book."""
+    bt = load(WS / "memory" / "outlook_2027" / "backtest.json") or {}
+    pb = load(WS / "memory" / "outlook_2027" / "paper.json") or {}
+    out = []
+    items = sorted((bt.get("sleeves") or {}).items(), key=lambda kv: (kv[1].get("key") or kv[0].split(" ")[0]))
+    for name, v in items:
+        if v.get("class") != klass:
+            continue
+        key = v.get("key") or name.split(" ")[0]
+        title = name
+        st_ = v.get("stats") or {}
+        legs = v.get("legs") or []
+        lr = ""
+        for side, inst, wt, role in legs:
+            lr += ('<tr><td onclick="this.closest(\'table\').querySelectorAll(\'td.tin\').forEach(function(e){e.style.background=\'\'})" style="cursor:pointer">'
+                   + '<span class="' + ("neg" if side.lower().startswith("short") else "pos") + '">' + html.escape(side) + '</span></td>'
+                   + '<td class="tin"><b>' + html.escape(inst) + '</b></td><td class="num">' + html.escape(wt) + '</td>'
+                   + '<td class="note">' + html.escape(role) + '</td></tr>')
+        daily = v.get("daily") or []
+        pts = [(d, round(val - 100, 2)) for d, val in daily]
+        chart = svg_lines([{"name": title, "color": ROYAL, "pts": pts, "label": False}], height=190, width=940, pad_r=24)
+        p = (pb.get("sleeves") or {}).get(name) or {}
+        praw = p.get("rows") or []
+        chips = ('<div class="chips">'
+                 + chip("Backtest", format(st_.get("total_pct") or 0, "+.1f") + "%", cls(st_.get("total_pct")))
+                 + chip("Vol", format(st_.get("vol_pct") or 0, ".1f") + "%")
+                 + chip("Max DD", format(st_.get("max_dd_pct") or 0, ".1f") + "%", "neg")
+                 + chip("Sharpe", format(st_.get("sharpe") or 0, "+.2f"))
+                 + chip("Days", str(st_.get("days") or 0))
+                 + chip("Paper equity", ("$" + format(praw[-1][2], ",.0f")) if praw else "&mdash;")
+                 + '</div>')
+        out.append('<div class="card" style="border-left:6px solid '
+                   + ("#4169e1" if klass == "equity" else "#f7931a") + '">'
+                   + '<h2>2027 ' + html.escape(title) + '</h2>'
+                   + brief(v.get("desc") or "", [v.get("caveat") or "", "Marks: nightly close; paper book $10,000 start 2026-12-21."],
+                           "2027; paper-marked daily")
+                   + '<h3>Trades / instruments</h3><div class="tablewrap"><table><thead><tr><th>Side</th><th>Instrument</th>'
+                   '<th class="num">Weight</th><th>Role</th></tr></thead><tbody>' + lr + '</tbody></table></div>'
+                   + '<h3>Backtest (cumulative, %)</h3>' + chart + chips + '</div>')
+    return "".join(out)
+
+
 def outlook_2027_equity_card():
     """2027 strategy outlook + long/short equity factor spread, computed from desk prices."""
     pr = load(WS / "memory" / "desk_anchors" / "prices.json") or {}
@@ -1086,6 +1129,8 @@ def main():
     funding_card = funding_carry_card()
 
     outlook_card = outlook_2027_equity_card()
+    outlook_cards_eq = outlook_sleeve_cards("equity")
+    outlook_cards_cr = outlook_sleeve_cards("crypto")
     outlook_card_cr = outlook_2027_crypto_card()
 
     # ---- markets tab ----
@@ -1316,6 +1361,7 @@ __TBODY__
 __ANCHORS__
 __DESK__
 __OUTLOOK_2027__
+__OUTLOOK_CARDS_EQ__
 __NEUTRAL_EQ__
 </section>
 
@@ -1364,6 +1410,7 @@ __MBARS__
 __NEUTRAL_CR__
 __FUNDING_CARRY__
 __OUTLOOK_2027_CR__
+__OUTLOOK_CARDS_CR__
 </section>
 
 <section class="pane" id="pane-mk">
@@ -1453,7 +1500,7 @@ __MD_TRADES__
         "__REGCARD_EQ__": regcard_eq, "__REGCARD_CR__": regcard_cr,
         "__FG_EQ__": fg_eq_card, "__FG_CR__": fg_cr_card,
         "__NEWS_EQ__": news_eq, "__NEWS_CR__": news_cr,
-        "__NEUTRAL_EQ__": neu_eq_html, "__NEUTRAL_CR__": neu_cr_html, "__FUNDING_CARRY__": funding_card, "__OUTLOOK_2027__": outlook_card, "__OUTLOOK_2027_CR__": outlook_card_cr,
+        "__NEUTRAL_EQ__": neu_eq_html, "__NEUTRAL_CR__": neu_cr_html, "__FUNDING_CARRY__": funding_card, "__OUTLOOK_2027__": outlook_card, "__OUTLOOK_2027_CR__": outlook_card_cr, "__OUTLOOK_CARDS_EQ__": outlook_cards_eq, "__OUTLOOK_CARDS_CR__": outlook_cards_cr,
         "__MD_BREADTH__": md_breadth, "__MD_SECTORS__": md_sectors, "__MD_THEMES__": md_themes,
         "__MD_SEASON__": md_season, "__MD_CREDIT__": md_credit, "__MD_BONDS__": md_bonds, "__MD_TRADES__": trades_html,
         "__MDFETCH__": html.escape(str((md or {}).get("fetched", "unavailable"))),
