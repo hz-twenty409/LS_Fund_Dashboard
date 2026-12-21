@@ -46,7 +46,8 @@ const puppeteer = require('puppeteer');
     mkCards: tabs.mk.cards >= 6,
     hasCarry: /Funding carry/.test(body) && /CARRY/.test(body),
     hasOutlook: /2027 outlook/.test(body) && /factor spread/i.test(body) && /\+42\.0%/.test(body),
-    hasOutlookCrypto: /2027 outlook — crypto strategies/.test(body) && /CR3 Regime-scaled crypto beta/.test(body) && /Backtest &amp; paper book/.test(body)
+    hasOutlookCrypto: /2027 outlook — crypto strategies/.test(body) && /CR3 Regime-scaled crypto beta/.test(body) && /Backtest &amp; paper book/.test(body),
+    hasOutlookMore: /EQ4 Broadening/.test(body) && /EQ7 130\/30 compounders/.test(body) && /CR7 HYPE vs no-cash-flow alts/.test(body) && /CR5 Stablecoin/.test(body)
   };
   const overflow = Object.values(tabs).reduce((a, t) => a + t.overflow, 0);
   const offsvgs = Object.values(tabs).reduce((a, t) => a + t.offsvgs, 0);

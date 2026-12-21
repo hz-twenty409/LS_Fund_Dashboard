@@ -198,13 +198,95 @@ def cr3(cp):
             out.append([b, k * r])
     return out
 
+
+# ---------- new 2027 sleeves ----------
+def eq_weights(longs, shorts, prices):
+    """Daily-rebalanced long/short weights of NAV; returns [[date, ret]]."""
+    def norm(v):
+        rows = v.get("rows") if isinstance(v, dict) else v
+        return {r[0]: r[1] for r in (rows or [])}
+    closes = {s: norm(prices[s]) for s in list(longs) + list(shorts) if s in prices}
+    dates = sorted(set.intersection(*[set(closes[s]) for s in closes]))
+    out = []
+    for i in range(1, len(dates)):
+        a, b = dates[i - 1], dates[i]
+        r = sum(w * (closes[s][b] / closes[s][a] - 1) for s, w in longs.items())
+        r -= sum(w * (closes[s][b] / closes[s][a] - 1) for s, w in shorts.items())
+        out.append([b, r])
+    return out
+
+
+def alt_prices():
+    d = load(DIR / "eq_prices_extra.json", {}) or {}
+    rows = d.get("rows") or {}
+    return {s: v for s, v in rows.items()}
+
+
+def cr4(fund):
+    """Always-on BTC basis carry: long spot BTC / short perp, earn daily funding."""
+    by = {}
+    for d, r in fund["BTC"]:
+        by[d] = by.get(d, 0) + r
+    ds = sorted(by)
+    return [[ds[i], by[ds[i]]] for i in range(1, len(ds))]
+
+
+def cr5(irx):
+    """Stablecoin / tokenised T-bill yield: daily accrual at the 13-week bill yield."""
+    out = []
+    for i in range(1, len(irx)):
+        d, y = irx[i]
+        out.append([d, (float(y) / 100.0) / 365.0])
+    return out
+
+
+def cr6(meteora):
+    weeks = [w for w in (meteora.get("weeks") or []) if w.get("nav_close")]
+    weeks = sorted(weeks, key=lambda w: w.get("date") or "")
+    out = []
+    for i in range(1, len(weeks)):
+        a, b = weeks[i - 1]["nav_close"], weeks[i]["nav_close"]
+        if a:
+            out.append([weeks[i]["date"], b / a - 1])
+    return out
+
+
+def cr7(cp):
+    """Long HYPE (venue) vs equal-weight short of no-cash-flow alts."""
+    shorts = ["DOGE", "kPEPE", "kBONK", "WIF", "FARTCOIN"]
+    cl = {s: {r[0]: r[1] for r in cp[s]} for s in ["HYPE"] + shorts if cp.get(s)}
+    dates = sorted(set.intersection(*[set(cl[s]) for s in cl]))
+    out = []
+    for i in range(1, len(dates)):
+        a, b = dates[i - 1], dates[i]
+        rh = cl["HYPE"][b] / cl["HYPE"][a] - 1
+        rs = sum(cl[s][b] / cl[s][a] - 1 for s in shorts if s in cl) / max(len([s for s in shorts if s in cl]), 1)
+        out.append([b, rh - 0.5 * rs])
+    return out
+
 def main():
     px = load(WS / "memory" / "neutral" / "prices.json", {}) or {}
     px.update(load(WS / "memory" / "desk_anchors" / "prices.json", {}) or {})
     fund = load(WS / "memory" / "neutral" / "funding.json", {}) or {}
     cp = crypto_prices()
     d2, spreads = eq2(px)
+    xp = alt_prices()
+    xo = dict(px); xo.update(xp)
+    irx = load(DIR / "irx.json", []) or []
+    meteor = load(WS / "strategies" / "meteora-dlmm" / "pnl_state.json", {}) or {}
     books = [
+        ("EQ4 Broadening vs mega-tech", "equity", series(eq_weights({"LLY": .25, "GE": .25, "MSI": .25, "JPM": .25}, {"QQQ": .25, "IGV": .25}, xo)),
+         "Long LLY/GE/MSI/JPM 100% (25% each), short QQQ/IGV 50% (25% each); net long 50% of NAV.",
+         "Yahoo daily closes; price-only, gross of costs and borrow."),
+        ("EQ5 Market-neutral portable alpha", "equity", series(eq_weights({"V": 1/3, "MCO": 1/3, "SPGI": 1/3}, {"PYPL": 1/3, "FIS": 1/3, "GPN": 1/3}, xo)),
+         "Long V/MCO/SPGI 100%, short PYPL/FIS/GPN 100%; net 0, gross 200%.",
+         "Price-only: dividends excluded; equal-weighted legs, daily rebalanced."),
+        ("EQ6 Credit RV safe vs junk", "equity", series(eq_weights({"JAAA": .5, "LQD": .5}, {"HYG": .5}, xo)),
+         "Long JAAA/LQD 50/50 (100%), short HYG 50%; profits from the quality spread.",
+         "Price-only: coupons and credit carry excluded, which is most of a credit RV return. Treat as a spread-direction proxy."),
+        ("EQ7 130/30 compounders", "equity", series(eq_weights({"LLY": .26, "COST": .26, "V": .26, "MA": .26, "SPGI": .26}, {"KSS": .10, "M": .10, "BBWI": .10}, xo)),
+         "Long compounders LLY/COST/V/MA/SPGI at 130%, short junk KSS/M/BBWI at 30%.",
+         "Price-only, gross of costs and borrow."),
         ("EQ1 AI make-or-break 130/30", "equity", series(eq1(px)),
          "Long self-funded AI capex (NVDA/TSM/AVGO/ASML, 130%) vs debt-funded neoclouds (CRWV/BRUN/NBIS/APLD, 30%).",
          "Price-only, daily-rebalanced weights, gross of costs and borrow."),
@@ -220,13 +302,25 @@ def main():
         ("CR2 Funding-spike harvest", "crypto", series(cr2(fund)),
          "Spot long / perp short BTC/ETH when 21d avg funding >= 10% APR and today >= 15%; exit when 21d avg < 5%.",
          "Funding accrual only (Binance daily funding); basis and fees ignored; 50% sleeve deployed."),
+        ("CR4 BTC basis carry (always-on)", "crypto", series(cr4(fund)),
+         "Long spot BTC / short perp, earn funding every day regardless of level.",
+         "Funding accrual only (Binance daily funding); basis, fees and liquidation risk ignored."),
+        ("CR5 Stablecoin / tokenised T-bill", "crypto", series(cr5(irx)),
+         "Stablecoin or tokenised T-bill holding: daily accrual at the 13-week bill yield.",
+         "Yield series: 13-week T-bill index (^IRX). Assumes 1:1 redemption, no issuer or smart-contract risk."),
+        ("CR6 Meteora DLMM LP fees", "crypto", series(cr6(meteor)),
+         "DLMM LP fees net of divergence loss, weekly paper NAV from the live Meteora sleeve.",
+         "Weekly marks, net of divergence; impermanent loss and rebalance slippage already in the series."),
+        ("CR7 HYPE vs no-cash-flow alts", "crypto", series(cr7(cp)),
+         "Long HYPE (venue/cash-flow token) vs equal-weight short DOGE/kPEPE/kBONK/WIF/FARTCOIN 50% notional.",
+         "Hyperliquid daily closes; gross of funding and fees on the short leg."),
         ("CR3 Regime-scaled crypto beta", "crypto", series(cr3(cp)),
          "BTC/ETH 50/50; 1.0x above the 200d MA with vol <85th pct, 0.5x below, 0.2x in crisis.",
          "Daily closes; whipsaw and costs excluded."),
     ]
     prev = load(DIR / "paper.json", {}) or {}
     start = prev.get("start") or TODAY
-    bt, paper = {"as_of": TODAY, "sleeves": {}}, {"start": start, "capital": 60000.0,
+    bt, paper = {"as_of": TODAY, "sleeves": {}}, {"start": start, "capital": 10000.0 * len(books),
               "allocations": {}, "sleeves": {}}
     sens = st(series(cr2(fund, 0.05, 0.08)))
     for name, klass, daily, desc, caveat in books:

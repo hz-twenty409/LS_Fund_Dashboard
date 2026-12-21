@@ -563,6 +563,10 @@ def outlook_2027_equity_card():
               ["EQ1 AI make-or-break 130/30 — long self-funded AI capex (NVDA/TSM/AVGO/ASML), short debt-funded neoclouds (CRWV/BRUN/NBIS/APLD); 130% long / 30% short, monthly rebalance.",
                "EQ2 Dispersion with a vol cap — long single-stock straddles on 8 AI names, short SPX/NDX straddle; premium cap 1% of NAV; no options data on this host, so the sleeve is proxy-marked (see note).",
                "EQ3 Rates & credit carry — 5-7y Treasuries plus short-dated quality IG/HY; carry harvested, duration capped at 5y.",
+               "EQ4 Broadening — long LLY/GE/MSI/JPM (100%, 25% each) vs short QQQ/IGV mega-tech concentration (50%, 25% each); net long 50%.",
+               "EQ5 Market-neutral portable alpha — long V/MCO/SPGI quality tolls 100%, short PYPL/FIS/GPN weaker payments 100%; net 0, gross 200%.",
+               "EQ6 Credit RV — long JAAA/LQD safe bonds 100%, short HYG junk 50%; profits from the quality spread (price-only on this page).",
+               "EQ7 130/30 compounders — long LLY/COST/V/MA/SPGI at 130%, short junk KSS/M/BBWI at 30%.",
                "Falsifier: Fed cuts hard or real yields fall and AI capex keeps beating -> the 2026 low-correlation, cheap-vol regime persists and only the dispersion leg pays."],
               "2027 calendar year; rebalance monthly")
     return ('<div class="card" style="border-left:6px solid #4169e1"><h2>2027 outlook — equity strategies &amp; long/short factor spread</h2>'
@@ -581,6 +585,10 @@ def outlook_2027_crypto_card():
               ["CR1 Real-cash-flow / tokenization long vs BTC beta short — long tokens with fee revenue and real usage (LINK, ONDO, plus the funding-carry candidates screened daily), short BTC or SOL to neutralise beta; rebalance monthly.",
                "CR2 Funding-spike harvest — spot long / perp short only when funding >= 15% APR, 21-day average >= 10%, OI >= $50M and 24h volume >= $20M; hold 2-8 weeks; exit funding < 5% or basis > 1%.",
                "CR3 Regime-scaled crypto beta — BTC/ETH only; 1.0x above the 200-day MA with vol below the 85th percentile, 0.5x below, 0.2x in crisis, cash otherwise; whipsaw is the cost.",
+               "CR4 BTC basis carry (always-on) — long spot BTC / short perp, earn funding every day regardless of level.",
+               "CR5 Stablecoin / tokenised T-bill — hold stablecoin or tokenised T-bill; daily accrual at the 13-week bill yield (4.29% on 2026-12-18).",
+               "CR6 Meteora DLMM LP fees — DLMM LP fees net of divergence loss, weekly paper NAV from the live Meteora sleeve.",
+               "CR7 HYPE vs no-cash-flow alts — long HYPE (venue token) vs equal-weight short DOGE/kPEPE/kBONK/WIF/FARTCOIN at 50% notional.",
                "Falsifier: hard Fed cuts / falling real yields and persistent AI capex strength keep the 2026 low-correlation regime alive -> carry compresses and the tokenization pair lags BTC beta."],
               "2027 calendar year; rebalance monthly, funding sleeve weekly")
     fc = load(FUNDING_CARRY) or {}
