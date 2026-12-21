@@ -1270,7 +1270,7 @@ h1{margin:6px 0 4px;font-size:26px;letter-spacing:-.01em;font-weight:700;color:#
 .trow{display:flex;gap:8px;align-items:baseline;font-size:13px;font-weight:600}
 .tmuted{color:var(--muted);font-weight:500;font-size:12px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px 14px;margin-top:16px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
-.card.sub{background:#fbfcff}
+.card.sub{background:#fbfcff;color:#0b1220}.card.sub h2{color:#0b1220}.card.sub .brief .what,.card.sub .brief li,.card.sub ol li,.card.sub td{color:#0b1220}
 .card h2{font-size:18px;margin:0;letter-spacing:-.01em}
 .card h3{font-size:12px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin:18px 0 6px;font-weight:700}
 .card p.desc{margin:4px 0 10px;color:var(--muted);font-size:13px}\n.brief{background:#f8fafc;border-left:3px solid #94a3b8;border-radius:8px;padding:9px 12px;margin:8px 0 10px;font-size:13px;line-height:1.45}\n.brief .what{color:#1f2937}
