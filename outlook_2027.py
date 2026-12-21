@@ -10,7 +10,7 @@ Read-only: writes memory/outlook_2027/{backtest.json,paper.json,crypto_prices.js
 Caveats are recorded per sleeve: gross of costs/borrow, daily-rebalanced weights,
 no options/IV data (EQ2 proxy), coupons/credit spreads excluded (EQ3), basis ignored (CR2).
 """
-import json, math, pathlib, statistics, time, urllib.request
+import json, math, pathlib, statistics, sys, time, urllib.request
 from datetime import datetime
 
 WS = pathlib.Path("/home/hanzhong/.openclaw/workspace")
@@ -344,15 +344,15 @@ def cr7(cp):
         out.append([b, rh - 0.5 * rs])
     return out
 
-def main():
+def main(cls=None):
     px = load(WS / "memory" / "neutral" / "prices.json", {}) or {}
     px.update(load(WS / "memory" / "desk_anchors" / "prices.json", {}) or {})
     fund = load(WS / "memory" / "neutral" / "funding.json", {}) or {}
-    cp = crypto_prices()
-    d2, spreads = eq2(px)
-    xp = refresh_equity_extra()
+    cp = crypto_prices() if cls in (None, "crypto") else (load(DIR / "crypto_prices.json", {}) or {})
+    d2, spreads = eq2(px) if cls in (None, "equity") else ([], [])
+    xp = refresh_equity_extra() if cls in (None, "equity") else ((load(DIR / "eq_prices_extra.json", {}) or {}).get("rows") or {})
     xo = dict(px); xo.update(xp)
-    irx = refresh_irx()
+    irx = refresh_irx() if cls in (None, "crypto") else (load(DIR / "irx.json", []) or [])
     meteor = load(WS / "strategies" / "meteora-dlmm" / "pnl_state.json", {}) or {}
     books = [
         ("EQ4 Broadening vs mega-tech", "equity", series(eq_weights({"LLY": .25, "GE": .25, "MSI": .25, "JPM": .25}, {"QQQ": .25, "IGV": .25}, xo)),
@@ -398,7 +398,10 @@ def main():
          "BTC/ETH 50/50; 1.0x above the 200d MA with vol <85th pct, 0.5x below, 0.2x in crisis.",
          "Daily closes; whipsaw and costs excluded."),
     ]
-    prev = load(DIR / "paper.json", {}) or {}
+    if cls:
+        books = [b for b in books if b[1] == cls]
+    suffix = ("_" + cls) if cls else ""
+    prev = load(DIR / ("paper" + suffix + ".json"), {}) or {}
     start = prev.get("start") or TODAY
     bt, paper = {"as_of": TODAY, "sleeves": {}}, {"start": start, "capital": 10000.0 * len(books),
               "allocations": {}, "sleeves": {}}
@@ -418,12 +421,25 @@ def main():
         base = seg[0][1]
         paper["sleeves"][name] = {"class": klass,
             "rows": [[d, round(alloc * (v / base - 1), 2), round(alloc * v / base, 2)] for d, v in seg]}
-    (DIR / "backtest.json").write_text(json.dumps(bt))
-    (DIR / "paper.json").write_text(json.dumps(paper))
+    (DIR / ("backtest" + suffix + ".json")).write_text(json.dumps(bt))
+    (DIR / ("paper" + suffix + ".json")).write_text(json.dumps(paper))
+    if cls:
+        # refresh the combined view from both class files so other readers stay valid
+        cbt = {"as_of": TODAY, "sleeves": {}}
+        cpp = {"start": start, "capital": 0.0, "allocations": {}, "sleeves": {}}
+        for c in ("equity", "crypto"):
+            b = load(DIR / ("backtest_" + c + ".json"), {}) or {}
+            q = load(DIR / ("paper_" + c + ".json"), {}) or {}
+            cbt["sleeves"].update(b.get("sleeves") or {})
+            cpp["sleeves"].update(q.get("sleeves") or {})
+            cpp["allocations"].update(q.get("allocations") or {})
+            cpp["capital"] += q.get("capital") or 0.0
+        (DIR / "backtest.json").write_text(json.dumps(cbt))
+        (DIR / "paper.json").write_text(json.dumps(cpp))
     for name, v in bt["sleeves"].items():
         s = v["stats"]
         print(f"{name:34s} {v['class']:6s} tot {s['total_pct']:+7.2f}%  vol {s['vol_pct']:5.1f}%  dd {s['max_dd_pct']:6.2f}%  sharpe {s['sharpe']:+5.2f}  days {s['days']}")
     print("wrote", DIR / "backtest.json", "and", DIR / "paper.json")
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1] if len(sys.argv) > 1 else None)

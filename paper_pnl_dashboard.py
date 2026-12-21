@@ -519,14 +519,29 @@ def _legret(prices, sym, a, b):
     return (pts[-1][1] / pts[0][1] - 1) * 100
 
 
+def outlook_data():
+    """Merged 2027 backtest/paper data from the per-class worker files (fallback: combined)."""
+    bt, pb = {"sleeves": {}}, {"sleeves": {}, "start": None}
+    base = WS / "memory" / "outlook_2027"
+    for c in ("equity", "crypto"):
+        b = load(base / ("backtest_" + c + ".json")) or {}
+        bt["sleeves"].update(b.get("sleeves") or {})
+        q = load(base / ("paper_" + c + ".json")) or {}
+        pb["sleeves"].update(q.get("sleeves") or {})
+        pb["start"] = pb.get("start") or q.get("start")
+    if not bt["sleeves"]:
+        bt = load(base / "backtest.json") or {"sleeves": {}}
+        pb = load(base / "paper.json") or {"sleeves": {}}
+    return bt, pb
+
+
 def _pl(stats_total_pct, alloc=10000.0):
     amt = alloc * (stats_total_pct or 0) / 100.0
     return amt
 
 
 def outlook_stats_table(klass):
-    bt = load(WS / "memory" / "outlook_2027" / "backtest.json") or {}
-    pb = load(WS / "memory" / "outlook_2027" / "paper.json") or {}
+    bt, pb = outlook_data()
     sl = bt.get("sleeves") or {}
     rows = ""
     for name, v in sorted(sl.items(), key=lambda kv: (kv[1].get("key") or kv[0].split(" ")[0])):
@@ -559,8 +574,7 @@ def outlook_stats_table(klass):
 
 def outlook_sleeve_cards(klass):
     """One card per 2027 sleeve: P&L ($ and %), legs/instruments, backtest stats, chart."""
-    bt = load(WS / "memory" / "outlook_2027" / "backtest.json") or {}
-    pb = load(WS / "memory" / "outlook_2027" / "paper.json") or {}
+    bt, pb = outlook_data()
     out = []
     items = sorted((bt.get("sleeves") or {}).items(), key=lambda kv: (kv[1].get("key") or kv[0].split(" ")[0]))
     for name, v in items:
