@@ -344,7 +344,28 @@ def cr7(cp):
         out.append([b, rh - 0.5 * rs])
     return out
 
+def merge_combined():
+    """Rebuild combined backtest.json / paper.json from the two per-class worker files (run after both workers finish)."""
+    cbt = {"as_of": TODAY, "sleeves": {}}
+    cpp = {"start": TODAY, "capital": 0.0, "allocations": {}, "sleeves": {}}
+    for c in ("equity", "crypto"):
+        b = load(DIR / ("backtest_" + c + ".json"), {}) or {}
+        q = load(DIR / ("paper_" + c + ".json"), {}) or {}
+        cbt["sleeves"].update(b.get("sleeves") or {})
+        cpp["sleeves"].update(q.get("sleeves") or {})
+        cpp["allocations"].update(q.get("allocations") or {})
+        cpp["capital"] += q.get("capital") or 0.0
+        if q.get("start"):
+            cpp["start"] = min(cpp["start"], q["start"])
+    (DIR / "backtest.json").write_text(json.dumps(cbt))
+    (DIR / "paper.json").write_text(json.dumps(cpp))
+    print("merged combined backtest.json/paper.json: %d sleeves, capital %.0f" % (len(cbt["sleeves"]), cpp["capital"]))
+
+
 def main(cls=None):
+    if cls == "merge":
+        merge_combined()
+        return
     px = load(WS / "memory" / "neutral" / "prices.json", {}) or {}
     px.update(load(WS / "memory" / "desk_anchors" / "prices.json", {}) or {})
     fund = load(WS / "memory" / "neutral" / "funding.json", {}) or {}
@@ -423,19 +444,6 @@ def main(cls=None):
             "rows": [[d, round(alloc * (v / base - 1), 2), round(alloc * v / base, 2)] for d, v in seg]}
     (DIR / ("backtest" + suffix + ".json")).write_text(json.dumps(bt))
     (DIR / ("paper" + suffix + ".json")).write_text(json.dumps(paper))
-    if cls:
-        # refresh the combined view from both class files so other readers stay valid
-        cbt = {"as_of": TODAY, "sleeves": {}}
-        cpp = {"start": start, "capital": 0.0, "allocations": {}, "sleeves": {}}
-        for c in ("equity", "crypto"):
-            b = load(DIR / ("backtest_" + c + ".json"), {}) or {}
-            q = load(DIR / ("paper_" + c + ".json"), {}) or {}
-            cbt["sleeves"].update(b.get("sleeves") or {})
-            cpp["sleeves"].update(q.get("sleeves") or {})
-            cpp["allocations"].update(q.get("allocations") or {})
-            cpp["capital"] += q.get("capital") or 0.0
-        (DIR / "backtest.json").write_text(json.dumps(cbt))
-        (DIR / "paper.json").write_text(json.dumps(cpp))
     for name, v in bt["sleeves"].items():
         s = v["stats"]
         print(f"{name:34s} {v['class']:6s} tot {s['total_pct']:+7.2f}%  vol {s['vol_pct']:5.1f}%  dd {s['max_dd_pct']:6.2f}%  sharpe {s['sharpe']:+5.2f}  days {s['days']}")

@@ -19,6 +19,7 @@ while :; do
   sleep 5
 done
 if [ "$eq" = 1 ] && [ "$cr" = 1 ]; then WAITED=no; else WAITED=yes; fi
+python3 outlook_2027.py merge || exit 1
 python3 paper_pnl_dashboard.py || exit 1
 mkdir -p "$VAULT/Reports"
 cp "$WS/paper-pnl.html" "$VAULT/Reports/paper-pnl.html"
