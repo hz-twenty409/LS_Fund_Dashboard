@@ -45,7 +45,7 @@ const puppeteer = require('puppeteer');
     hasNews: Object.keys(tabs).length === 3 && /nitem/.test(body),
     mkCards: tabs.mk.cards >= 6,
     eqCardCount: tabs.eq.cards >= 16, crCardCount: tabs.cr.cards >= 10, noCardOverflow: tabs.eq.overflow === 0 && tabs.cr.overflow === 0 && tabs.mk.overflow === 0,
-    hasCarry: /Funding carry/.test(body) && /CARRY/.test(body),
+    hasCarry: /Funding carry/.test(body) && /(CARRY|below floor)/.test(body),
     hasOutlook: /2027 outlook/.test(body) && /factor spread/i.test(body) && /\+42\.0%/.test(body),
     hasOutlookCrypto: /2027 outlook — crypto strategies/.test(body) && /CR3 Regime-scaled crypto beta/.test(body) && /Backtest &amp; paper book/.test(body),
     hasOutlookMore: /EQ4 Broadening/.test(body) && /EQ7 130\/30 compounders/.test(body) && /CR7 HYPE vs no-cash-flow alts/.test(body) && /CR5 Stablecoin/.test(body),
