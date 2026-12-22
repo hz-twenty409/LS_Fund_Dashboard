@@ -15,6 +15,20 @@
     "Crypto ETH/BTC pair": 0.0,
     "S5 lowvol+mom equity": 0.0
    }
+  },
+  {
+   "date": "2026-12-22",
+   "pnl": -84.99,
+   "equity": 69915.01,
+   "sleeves": {
+    "S1 BTC carry": -0.09,
+    "S1 ETH carry": 0.18,
+    "S2 MSI/NVDA pair": 0.0,
+    "S3 quality neutral": 0.0,
+    "S4 SMH/QQQ beta": 0.0,
+    "Crypto ETH/BTC pair": -85.08,
+    "S5 lowvol+mom equity": 0.0
+   }
   }
  ],
  "allocations": {
