@@ -1281,6 +1281,7 @@ header.band{background:var(--band,linear-gradient(118deg,#2f3fa8 0%,#4169e1 100%
 body.th-eq{--accent:#4169e1;--band:linear-gradient(118deg,#2432a0 0%,#4169e1 100%)}
 body.th-cr{--accent:#12306b;--band:linear-gradient(118deg,#07142e 0%,#12306b 58%,#1b4b8f 100%)}
 body.th-mk{--accent:#0f766e;--band:linear-gradient(118deg,#0b2f2e 0%,#0f766e 100%)}
+body.th-rp{--accent:#a63a2b;--band:linear-gradient(118deg,#3d120e 0%,#a63a2b 100%)}
 header.band .kicker{color:#c3d0ff}
 .tabs{display:flex;gap:6px;margin-top:14px;flex-wrap:wrap}
 .tab{background:rgba(255,255,255,.13);color:#e6ecff;border:1px solid rgba(255,255,255,.28);border-bottom:0;border-radius:9px 9px 0 0;padding:8px 15px;font:600 13px Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;cursor:pointer}
