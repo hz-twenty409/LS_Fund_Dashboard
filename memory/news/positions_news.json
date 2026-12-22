@@ -1,14 +1,30 @@
 {
- "fetched": "2026-12-22 12:36 SGT",
+ "fetched": "2026-12-22 19:04 SGT",
  "kind": "regime",
  "items": [
   {
+   "category": "Volatility",
+   "ticker": "Volatility",
+   "title": "Stock Market Volatility: Why SocGen Sees a Late Peak - Memeburn",
+   "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5IdG90Vm9Ia3NLU0x4TXhBcnh6a2JTRWNDSGFQazVlMEdJOFFWU2pfUHNnczBVd2NmcTZoSElrN1QtdlFuNXhDeHoxNVl4OFh0QXEzOG9EWElLaUppS21n?oc=5",
+   "source": "news.google.com",
+   "published": "2026-12-22 17:33"
+  },
+  {
    "category": "Equities",
    "ticker": "Equities",
-   "title": "Stock Market News, Dec. 21, 2026: Stocks Extend Winning Streak to Four Days - WSJ",
-   "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNT0JpSlladzV4UGpzYnV1ZndPV1kzUHRYZEpJbGl1aEFCMk4wRlYzQ2Nlc1Z3ODZuSldxdF9iaHNnZUVTNTdkaWxHUVFkUy1FSWp5eW42WFBHSkVraW5iWG4zUmpkcnJBS1RBZVdKZ3JrZElaVVVPSFhnRDJKLXdBXzZfVExJRzg?oc=5",
+   "title": "Stock market today: Dow futures rise, S&P 500 and Nasdaq slip as chip stock rally pauses - Yahoo Finance",
+   "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPb25WeWRqVV9yWjlCWERUVy1YRUlrWk5VOTZSWnpSRnE1eHRfM195Ti0tNl9OTHJLcE5Vd3hCd1B5cFE1NTRRVFowR3NQVTN1d0dFU1FjWDF6bkxkWDVRVUs4bmpCRXM2YnJXTGtkOXdpU2d0aGdTVmFQaWNwSkg4SUV6c3dDbHRMQ29TcXI5WjZpWDA0WGtaN0FmRXlNdlNSQ1ZZeC1uTDRMRlhzd1l1R0FuUlE1eVRhMmpUb0g4QQ?oc=5",
    "source": "news.google.com",
-   "published": "2026-12-22 08:33"
+   "published": "2026-12-22 17:04"
+  },
+  {
+   "category": "Crypto",
+   "ticker": "Crypto",
+   "title": "Japan\u2019s No. 2 brokerage Daiwa eyes crypto trading in 2027 ahead of ETF approval - Crypto News",
+   "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1xN2VENFZhdHZqdUtZQW83M1JOeDhIWFd0OWFjUm5OX2EtcjZYT2VmVXVqOHlMeTN3T3pkR192eklfNEw4aGJGVzdBd21yYUIwUUp1MUNVOUJwbllfNEhYNXotZjFJRjF2QU5RQV9pNVFkN041?oc=5",
+   "source": "news.google.com",
+   "published": "2026-12-22 15:03"
   },
   {
    "category": "Rates",
@@ -19,14 +35,6 @@
    "published": "2026-12-22 06:58"
   },
   {
-   "category": "Equities",
-   "ticker": "Equities",
-   "title": "Stock market today: Dow, S&P 500, Nasdaq rise for 4th straight day to kick off shortened Christmas week - Yahoo Finance",
-   "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNSDJpYnM0LS0td05xeEYyTnlZWUtISUV4SzhPNmI3ZUVaMnBER1VmOFhaOFA5R1hUV2U2czJHX1FHN3ZpUUxrbExxRmlhNEgyX3pRbGlRMHp3cVlSUWNXU3B1TENibEtpc2ZidHZOSGw2ZmgzT05zaGtJN3pOeXJ4bmdYNHFOdGNIMVMxNXExaHNPcndKOEFselEtakduM2lTQWNoQnpzejFFY1VEZno5LWZTbGxHSWRJLUJqTVhETFJtRl82YVdwMlluWmVENHJPZ2tkZTg5eF8tMmc?oc=5",
-   "source": "news.google.com",
-   "published": "2026-12-22 06:16"
-  },
-  {
    "category": "Commodities",
    "ticker": "Commodities",
    "title": "Oil settles higher as Middle East attacks outweigh concerns about oversupply - Reuters",
@@ -35,12 +43,12 @@
    "published": "2026-12-22 04:26"
   },
   {
-   "category": "Crypto",
-   "ticker": "Crypto",
-   "title": "Solana Plans a Quantum-Safe Upgrade for February. How Far Behind Is Ethereum? - 24/7 Wall St.",
-   "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNZXBfMFN0TWJ6RUFLUkhtZWVSSVVlWHUtLWh5YTh6VVJkZFFCSVdMUHdCcDN1RUwtM2JXUFZ6aG0tTzBCZEVWZHIwNlNqU0FDOEZOSVN5UXJuUEMtM0RDbWpOVmxvRmkwTFBzN0xhNTFnN3g2dy0tc1FOVHY1YWx3bkg1Y1ppc09tZHoyZlI0U2VJLU13QU1MMVdPQTlRYy1lYVlTdHJRNnFWMlU0ZW8xOU85bXFpb3lWWml3SExSNVJaV1ZBeEJFLWhlSzE1MnM?oc=5",
+   "category": "Equities",
+   "ticker": "Equities",
+   "title": "S&P 500 rises for a fourth session as tech stocks extend rally - CNBC",
+   "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTFB3YnF4aldFRUQ3RzB6V25WQllKckpLclc1RWpxaVFPVEZHVjhueWpWbE45YWpsVjMxTWNpUG5NQjNsZVJtOEV3VVRXVkxPUWxTQWhLWGhoLXAxaVVPaVM5dTBtVWZVb0tWVzVEQ29BYlZUNWF5c3Q00gF8QVVfeXFMT3I0X1dLcUNnN1pRWWkyc3dvakRmMmlCWUd2MjhBY3hyb1hqcVk1d2lveTc0RThybVFkZXFXc1N2US1xczFINWhhQWZZX2ZyazR5SUxlVVV0a1BybzRjVHZjX2p2Z29ialhRTXlPdUNUeXdfMk5JaHdpejVzRg?oc=5",
    "source": "news.google.com",
-   "published": "2026-12-22 02:32"
+   "published": "2026-12-22 04:11"
   },
   {
    "category": "Rates",
@@ -49,14 +57,6 @@
    "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQVVRRR1BuMkZETXh5Zk83Qk14VzFHdmFzT001QWNhTHRsUVJ1cV9Ia2ZER1Q4WG9QQTNvX2g5RnZNZGFfcnkzTk95MWtQNGE1dTBmaVFaLTNYVVpMTFV4dnpxejZuS3dBeXd6a21sclkyMW9UR2ZnaGRDeU1SYm1zdV82Qk1wYUMxYlJ1clh0RzBfbmxrQlVqSGdHVWVWcHM0NXpqRQ?oc=5",
    "source": "news.google.com",
    "published": "2026-12-21 17:40"
-  },
-  {
-   "category": "Volatility",
-   "ticker": "Volatility",
-   "title": "AI boom masks rising stock market volatility, with peak expected in late 2027: SocGen (VIX) - Seeking Alpha",
-   "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQb2ZSUEJ4aXdMVU9LUjh1X2lHcGNhRktKZ2Z4SjBodG40ODAzV3RiNGUxZU5jUEJUNnc5bDF1OFpFR2hLbndqeENDaUN1ck5ndTdQR29XMVVEM1M0c0JIcUR2SWgzVzM3SHp6emNjQ2tnZTF5Sy1JNmxTbDdYUDM0bllvLTRvT05iRk1kRWxwTWt0WHM1RFRjelRfekFDYnl2M2VkRWFtWFpOQnNHRVcxd203ZFA1NC04amw0a1Vn?oc=5",
-   "source": "news.google.com",
-   "published": "2026-12-21 04:47"
   },
   {
    "category": "Crypto",
@@ -77,10 +77,10 @@
   {
    "category": "Crypto",
    "ticker": "Crypto",
-   "title": "Bitcoin tops $47,000 after 6% jump as crypto rally wipes out $313 millon in BTC, ETH shorts - CoinDesk",
-   "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPdFFKNTBxUFlqWGdKdjI5cC1Ld3l1UmRYSzZZbkxsWU9wZ0VXVFVCVzNsUzdYYmdrVk9zY1N6RFJDNUNFME4zVDBxZ2Q4MUgwaVIzMjBtS2tFX0pkcl8wZ1VwMFNOR2w2SUxyNC1vdWF2UWdsaWpHeGJRSWlfQ3pOaWczU1hvM0l0czZTOWJMY0hsU2ZJSHEwNFFoclEzbTQ3MGtSMFphdFpvSHhVeXZ4aHk1U3pmUWVfNkdQMlY0QUZTamlxZjRv?oc=5",
+   "title": "How Long Have Bitcoin, Ethereum, XRP, and Solana Taken to Recover From Past Crashes? - 24/7 Wall St.",
+   "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNYVBUaGtiVmxWcGdzRGlaMkRGLW5uWjYxcEY5RmhKZHQxQ1EtMnVoSUdzeW1IZnNwMVl0Ym96MVpVcXBNbkpzdUhmTEpRT2pJZHJmbnBFQk1rc3dGeV82cmVXbXI1UHdTLWhVZ19hcUdDczlPNW1rNEVPeWY1cHZJVF9tckppemJrVE93ZnFJT3lLdm9NLU5fclF0ejdEbzVHRHE4S2dnbUxqWUVDNUFDZ0ZKaUtQcjB0ZVZJRzVBTkY4VEpQOE9FdkFVdVhjZDFMc1laU05R?oc=5",
    "source": "news.google.com",
-   "published": "2026-12-20 01:08"
+   "published": "2026-12-20 07:19"
   }
  ]
 }

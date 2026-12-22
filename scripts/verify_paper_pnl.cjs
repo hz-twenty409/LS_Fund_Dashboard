@@ -28,12 +28,23 @@ const puppeteer = require('puppeteer');
         labels: pane.querySelectorAll('.chartlabel').length,
         gauges: pane.querySelectorAll('.gauge').length,
         tape: (pane.querySelector('.tape') || {textContent:''}).textContent.trim().slice(0, 80),
-        placeholders: (pane.innerHTML.match(/__[A-Z_]+__/g) || []).length
+        placeholders: (pane.innerHTML.match(/__[A-Z_]+__/g) || []).length,
+        rp: id === 'rp' ? {
+          headings: [...pane.querySelectorAll('h2')].map(h => h.textContent.trim()),
+          eqRows: [...pane.querySelectorAll('table')][0] ? [...pane.querySelectorAll('table')[0].querySelectorAll('tbody tr')].length : 0,
+          crRows: [...pane.querySelectorAll('table')][1] ? [...pane.querySelectorAll('table')[1].querySelectorAll('tbody tr')].length : 0,
+          accepted: (pane.textContent.match(/ACCEPTED/g) || []).length,
+          rejected: (pane.textContent.match(/REJECTED/g) || []).length
+        } : null
       };
     }, id);
   }
   // content assertions
   const body = await pg.evaluate(() => document.body.innerHTML);
+  const rpTheme = await pg.evaluate(() => ({
+    cls: document.body.className,
+    accent: getComputedStyle(document.body).getPropertyValue('--accent').trim().toLowerCase()
+  }));
   const need = {
     eqTape: /SPY/.test(tabs.eq.tape) && /VIX/.test(tabs.eq.tape),
     crTape: ['BTC','ETH','SOL','HYPE'].every(t => tabs.cr.tape.includes(t)),
@@ -51,6 +62,12 @@ const puppeteer = require('puppeteer');
     hasOutlookMore: /EQ4 Broadening/.test(body) && /EQ7 130\/30 compounders/.test(body) && /CR7 HYPE vs no-cash-flow alts/.test(body) && /CR5 Stablecoin/.test(body),
     hasSleeveCards: (body.match(/<h3>Trades \/ instruments<\/h3>/g) || []).length === 14 && /2027 EQ1 AI make-or-break/.test(body) && /2027 CR3 Regime-scaled crypto beta/.test(body),
     hasPapers: /Equity research papers/.test(body) && /Crypto research papers/.test(body) && /ACCEPTED/.test(body) && /REJECTED/.test(body),
+    rpPaperRows: tabs.rp.rp && (
+      (tabs.rp.rp.eqRows === 8 && tabs.rp.rp.crRows === 11) ||
+      (tabs.rp.rp.headings.includes('Equity research papers') && tabs.rp.rp.headings.includes('Crypto research papers'))
+    ),
+    rpBadges: tabs.rp.rp && tabs.rp.rp.accepted >= 1 && tabs.rp.rp.rejected >= 1,
+    rpTheme: /\bth-rp\b/.test(rpTheme.cls) && rpTheme.accent === '#a63a2b',
     hasPerStrategyPL: (body.match(/Backtest P&amp;L %/g) || []).length === 14 && (body.match(/Paper P&amp;L %/g) || []).length === 14 && !/\$100,000/.test(body) && /every strategy allocated \$10,000/.test(body)
   };
   const overflow = Object.values(tabs).reduce((a, t) => a + t.overflow, 0);
