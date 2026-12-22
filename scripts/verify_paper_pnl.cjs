@@ -11,7 +11,7 @@ const puppeteer = require('puppeteer');
   await pg.goto('http://127.0.0.1:8899/paper-pnl.html', {waitUntil:'networkidle0'});
   const docW = await pg.evaluate(() => document.documentElement.clientWidth);
   const tabs = {};
-  for (const id of ['eq','cr','mk']) {
+  for (const id of ['eq','cr','mk','rp']) {
     await pg.click('.tab[data-tab="' + id + '"]');
     await new Promise(r => setTimeout(r, 250));
     tabs[id] = await pg.evaluate((id) => {
@@ -42,7 +42,7 @@ const puppeteer = require('puppeteer');
     tabsOk: tabs.eq.h1 === 'Strategy Dashboard - Equity' && tabs.cr.h1 === 'Strategy Dashboard - Crypto',
     noPh: Object.values(tabs).every(t => t.placeholders === 0),
     noOldTitle: !/OrphanCrawl|Paper trading performance/i.test(body),
-    hasNews: Object.keys(tabs).length === 3 && /nitem/.test(body),
+    hasNews: Object.keys(tabs).length === 4 && /nitem/.test(body),
     mkCards: tabs.mk.cards >= 6,
     eqCardCount: tabs.eq.cards >= 16, crCardCount: tabs.cr.cards >= 10, noCardOverflow: tabs.eq.overflow === 0 && tabs.cr.overflow === 0 && tabs.mk.overflow === 0,
     hasCarry: /Funding carry/.test(body) && /(CARRY|below floor)/.test(body),
@@ -50,6 +50,7 @@ const puppeteer = require('puppeteer');
     hasOutlookCrypto: /2027 outlook — crypto strategies/.test(body) && /CR3 Regime-scaled crypto beta/.test(body) && /Backtest &amp; paper book/.test(body),
     hasOutlookMore: /EQ4 Broadening/.test(body) && /EQ7 130\/30 compounders/.test(body) && /CR7 HYPE vs no-cash-flow alts/.test(body) && /CR5 Stablecoin/.test(body),
     hasSleeveCards: (body.match(/<h3>Trades \/ instruments<\/h3>/g) || []).length === 14 && /2027 EQ1 AI make-or-break/.test(body) && /2027 CR3 Regime-scaled crypto beta/.test(body),
+    hasPapers: /Equity research papers/.test(body) && /Crypto research papers/.test(body) && /ACCEPTED/.test(body) && /REJECTED/.test(body),
     hasPerStrategyPL: (body.match(/Backtest P&amp;L %/g) || []).length === 14 && (body.match(/Paper P&amp;L %/g) || []).length === 14 && !/\$100,000/.test(body) && /every strategy allocated \$10,000/.test(body)
   };
   const overflow = Object.values(tabs).reduce((a, t) => a + t.overflow, 0);

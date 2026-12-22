@@ -686,6 +686,38 @@ def outlook_2027_crypto_card():
             '<div class="note">Crypto sleeve is marked in USD, unhedged funding accrual, gross of fees and slippage except where stated. Paper only. Not investment advice.</div></div>')
 
 
+
+PAPERS_JSON = WS / "memory" / "quant" / "papers_research.json"
+
+
+def papers_pane():
+    d = load(PAPERS_JSON) or {}
+    def block(title, key, sub):
+        items = d.get(key) or []
+        out = ['<div class="card"><h2>' + html.escape(title) + '</h2>',
+               '<p class="desc">' + html.escape(sub) + '</p>']
+        if not items:
+            out.append('<p class="desc">No papers recorded yet.</p></div>')
+            return ''.join(out)
+        out.append('<div class="tablewrap"><table><thead><tr><th>Paper</th><th>Venue / Year</th><th>Brief</th><th>Strategy</th><th>Instrument</th><th>Status</th></tr></thead><tbody>')
+        for it in items:
+            acc = str(it.get('status', '')).upper() == 'ACCEPTED'
+            badge = ('<span style="background:#0b7a3b;color:#fff;border-radius:5px;padding:1px 6px;font-size:11px;font-weight:700">ACCEPTED</span>' if acc
+                     else '<span style="background:#e2e8f0;color:#0b1220;border-radius:5px;padding:1px 6px;font-size:11px">' + html.escape(str(it.get('status', 'REVIEW'))) + '</span>')
+            note = it.get('accepted_note') or ''
+            out.append('<tr><td><b>' + html.escape(str(it.get('title', ''))) + '</b></td>' +
+                       '<td>' + html.escape(str(it.get('venue', ''))) + ' · ' + html.escape(str(it.get('year', ''))) + '</td>' +
+                       '<td>' + html.escape(str(it.get('brief', ''))) + '</td>' +
+                       '<td>' + html.escape(str(it.get('strategy', ''))) + '</td>' +
+                       '<td>' + html.escape(str(it.get('instrument', ''))) + '</td>' +
+                       '<td>' + badge + (('<br><span class="tmuted">' + html.escape(note) + '</span>') if note else '') + '</td></tr>')
+        out.append('</tbody></table></div></div>')
+        return ''.join(out)
+    eq = block('Equity research papers', 'equity', 'Equity quant papers reviewed in the Quant Research ledger and venue scans. ACCEPTED = the strategy is implemented in a live or paper sleeve.')
+    cr = block('Crypto research papers', 'crypto', 'Crypto papers reviewed in the weekly crypto strategy reviews. ACCEPTED = the strategy is implemented in the 2027 crypto paper book.')
+    return eq + cr
+
+
 def main():
     bm = get_benchmarks()
     cmeta, crows = rows_crypto()
@@ -1357,6 +1389,7 @@ code{background:#f1f4f9;border:1px solid var(--line);border-radius:5px;padding:0
 <button class="tab on" data-tab="eq" data-title="Strategy Dashboard - Equity">Equity</button>
 <button class="tab" data-tab="cr" data-title="Strategy Dashboard - Crypto">Crypto</button>
 <button class="tab" data-tab="mk" data-title="Strategy Dashboard - Markets &amp; Macro">Markets &amp; Macro</button>
+<button class="tab" data-tab="rp" data-title="Strategy Dashboard - Research Papers">Research Papers</button>
 </nav>
 </div></header>
 <div class="wrap">
@@ -1506,6 +1539,7 @@ __MD_TRADES__
 </div>
 </section>
 
+<section class="pane" id="pane-rp">__PAPERS_PANE__</section>
 </div>
 <script>
 (function(){
@@ -1523,7 +1557,7 @@ __MD_TRADES__
   }
   tabs.forEach(function(t){t.addEventListener('click',function(){go(t.dataset.tab);});});
   var h=(location.hash||'#eq').slice(1);
-  if(['eq','cr','mk'].indexOf(h)<0){h='eq';}
+  if(['eq','cr','mk','rp'].indexOf(h)<0){h='eq';}
   go(h);
 })();
 </script>
@@ -1559,6 +1593,7 @@ __MD_TRADES__
         "__TBODY__": t_body,
         "__ANCHORS__": anc_html,
         "__DESK__": desk_html,
+        "__PAPERS_PANE__": papers_pane(),
         "__MDESC__": "Weekly marks from " + m_start + " to " + (m_eq[-1][0] if m_eq else "—") + " · benchmark BTC and SOL.",
         "__MCHART__": m_chart, "__MBARS__": m_bars,
         "__MSTATS__": stat_chips(mst, "BTC " + pct(m_btc) + " · SOL " + pct(m_sol)),
