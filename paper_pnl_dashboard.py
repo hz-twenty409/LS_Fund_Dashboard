@@ -689,6 +689,72 @@ def outlook_2027_crypto_card():
 
 PAPERS_JSON = WS / "memory" / "quant" / "papers_research.json"
 
+def crypto_report_card():
+    """Latest CryptoTrade daily report (vault md) as a card: stance, book, actions, rejects, audit."""
+    import re as _re
+    d = VAULT / "Memory/CryptoTrade"
+    files = sorted(d.glob("20[0-9][0-9]-[0-9][0-9]-[0-9][0-9].md"))
+    if not files:
+        return ""
+    f = files[-1]
+    txt = f.read_text(errors="replace")
+
+    def md(x):
+        x = html.escape(x)
+        return _re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", x)
+
+    def sect(num):
+        m = _re.search(r"^## " + str(num) + r"\. ([^\n]+)\n(.*?)(?=^## |\Z)", txt, _re.M | _re.S)
+        return (m.group(1).strip(), m.group(2).strip()) if m else ("", "")
+
+    s1_title, s1_body = sect(1)
+    s3_title, s3_body = sect(3)
+    s4_title, s4_body = sect(4)
+    s5_title, s5_body = sect(5)
+    s6_title, s6_body = sect(6)
+    s7_title, s7_body = sect(7)
+
+    stance_line = ""
+    for ln in s1_body.splitlines():
+        if ln.startswith("**") and ln.endswith("**"):
+            stance_line = ln.strip("*")
+            break
+    mirror = [ln.strip().lstrip("- ").strip() for ln in s3_body.splitlines() if ln.strip().startswith("- ")]
+    recs = _re.findall(r"^### 4\.\d+ [^\n]*?— \*\*(.+?)\*\*(.*)$", txt, _re.M)
+    book_line = ""
+    for ln in s6_body.splitlines():
+        if "Equity" in ln and "base" not in ln:
+            book_line = ln.strip().strip("*")
+            break
+    audit = [ln.strip().lstrip("- ").strip() for ln in s7_body.splitlines() if ln.strip().startswith("- ")]
+    rej_li = [ln.strip().lstrip("- ").strip() for ln in s5_body.splitlines() if ln.strip().startswith("- ")]
+
+    stance_clean = _re.sub(r"\*\*", "", s1_title.split("—", 1)[1].strip()) if "—" in s1_title else _re.sub(r"\*\*", "", s1_title)
+    st_word = "neg" if "BEAR" in stance_clean.upper() else ("pos" if "BULL" in stance_clean.upper() else "")
+    recs_clean = _re.sub(r"\*\*", "", s4_title)
+    rej_clean = _re.sub(r"\*\*", "", s5_title).replace("Rejections ", "")
+    title_clean = _re.sub(r"\*\*", "", s4_title)
+
+    chips = ('<div class="chips">' + chip("Stance", stance_clean, st_word)
+             + chip("Recommendations", recs_clean.replace("Recommendations — ", ""))
+             + chip("Rejections", rej_clean) + '</div>')
+    out = ['<div class="card"><h2>Crypto trade — latest run (' + html.escape(f.stem) + ', 22:00 SGT)</h2>']
+    out.append(chips)
+    if stance_line:
+        out.append('<p class="desc">' + md(stance_line) + '</p>')
+    if book_line:
+        out.append('<p class="desc">' + md(book_line) + '</p>')
+    if recs:
+        out.append('<ul>' + "".join('<li><b>' + md(r[0]) + '</b> — ' + md(_re.sub(r"^\s*—\s*", "", r[1]).strip()) + '</li>' for r in recs) + '</ul>')
+    if rej_li:
+        out.append('<p class="desc"><b>Rejected:</b> ' + md("; ".join(rej_li)) + '</p>')
+    if mirror:
+        out.append('<p class="desc"><b>HF mirror:</b> ' + md(" ".join(mirror)) + '</p>')
+    if audit:
+        out.append('<p class="desc"><b>Audit:</b> ' + md(" ".join(audit)) + '</p>')
+    out.append('</div>')
+    return "".join(out)
+
 
 def papers_pane():
     d = load(PAPERS_JSON) or {}
@@ -967,15 +1033,15 @@ def main():
             if nm.startswith("S1 ETH"):
                 return "avg funding %.2f%%/yr" % st.get("avg_annual", 0)
             if nm.startswith("S2"):
-                return str(st.get("trades", 0)) + " round trips, z>1.5 in / <0.5 out"
+                return str(st.get("trades", 0)) + " round trips, z>1.5 in / <0.5 out (best of 3 pairs). Hedge strength differs: MSI/NVDA beta 0.03 = no hedge (single-stock), AVGO/NVDA 0.36, TSM/NVDA 0.58"
             if nm.startswith("S4"):
-                return "60d rolling beta"
+                return "long SMH, short beta x QQQ (60d rolling beta)"
             if nm.startswith("S3"):
-                return "A2 baskets hedged with SPY, 60d beta"
+                return "long V/MA/COST/MSFT vs M/KSS/BBWI, SPY beta hedged (60d)"
             if nm.startswith("C-"):
                 return str(st.get("trades", 0)) + " round trips, z>1.5 in / <0.5 out"
             if nm.startswith("S5"):
-                return "49-name universe, 10 long / 10 short, 21d rebalance"
+                return "49-name universe, 10 long / 10 short, 21d rebalance (factor-neutral, not market-neutral)"
             return ""
 
         def neutral_card(items, accent, title, brief_html, bench_key, bench_lbl):
@@ -1008,8 +1074,11 @@ def main():
                     + rows_html + '</tbody></table></div></div>')
 
         brief_eq_neu = brief('market-neutral equity sleeves — pairs and beta-hedged factor (each $10k in the paper book).',
-                             ['S2 pairs: z > 1.5 in, z < 0.5 out. S3 quality vs junk, SPY-beta hedged. S4 SMH vs QQQ beta-matched.',
-                              'S5 low-vol + momentum: 49 names, 21d rebalance. Kill: 2% book drawdown in 30 days pauses the book.'],
+                             ['S2 pairs (catch-up within AI hardware): spread = log A - beta*log B, 60d rolling beta; z vs its 30d mean/sd; enter |z|>1.5, exit |z|<0.5. Cheap = z < -1.5 (long A), expensive = z > +1.5 (short A). Card shows the best of AVGO/NVDA, TSM/NVDA, MSI/NVDA — the other two lost money, and MSI/NVDA has beta 0.03 so it is a single-stock trade, not a hedge.',
+                              'S3 quality vs junk (own good companies, borrow bad, cancel the market): long V/MA/COST/MSFT, short M/KSS/BBWI, 50/50, then hedge the SPY beta (60d).',
+                              'S4 SMH/QQQ (bet semis beat the index): long SMH, short beta x QQQ — beta-matched, not dollar-matched (60d rolling beta, adjusted daily). Still directional, not low risk.',
+                              'S5 low-vol + momentum: 49 names, 10 long / 10 short, 21d rebalance. Kill: 2% book drawdown in 30 days pauses the book.',
+                              'Neutral = net exposure ~0, NOT low risk: drawdowns run -21% to -33%.'],
                              'S2 days · S3 months · S4 weeks-months · S5 months')
         brief_cr_neu = brief('market-neutral crypto sleeves — funding carry and ETH/BTC pairs (each $10k in the paper book).',
                              ['S1 carry: long spot / short perp, exit if funding < 0 or basis > 1%.',
@@ -1444,6 +1513,7 @@ __TAPE_CR__
 __FG_CR__
 <div class="tiles">__TILES_CR__</div>
 __NEWS_CR__
+__CRYPTO_REPORT__
 
 <div class="card">
 <h2>Crypto books — combined vs benchmarks</h2>
@@ -1573,7 +1643,7 @@ __MD_TRADES__
         "__REGCARD_EQ__": regcard_eq, "__REGCARD_CR__": regcard_cr,
         "__FG_EQ__": fg_eq_card, "__FG_CR__": fg_cr_card,
         "__NEWS_EQ__": news_eq, "__NEWS_CR__": news_cr,
-        "__NEUTRAL_EQ__": neu_eq_html, "__NEUTRAL_CR__": neu_cr_html, "__FUNDING_CARRY__": funding_card, "__OUTLOOK_2027__": outlook_card, "__OUTLOOK_2027_CR__": outlook_card_cr, "__OUTLOOK_CARDS_EQ__": outlook_cards_eq, "__OUTLOOK_CARDS_CR__": outlook_cards_cr,
+        "__NEUTRAL_EQ__": neu_eq_html, "__NEUTRAL_CR__": neu_cr_html, "__FUNDING_CARRY__": funding_card, "__OUTLOOK_2027__": outlook_card, "__OUTLOOK_2027_CR__": outlook_card_cr, "__OUTLOOK_CARDS_EQ__": outlook_cards_eq, "__OUTLOOK_CARDS_CR__": outlook_cards_cr, "__CRYPTO_REPORT__": crypto_report_card(),
         "__MD_BREADTH__": md_breadth, "__MD_SECTORS__": md_sectors, "__MD_THEMES__": md_themes,
         "__MD_SEASON__": md_season, "__MD_CREDIT__": md_credit, "__MD_BONDS__": md_bonds, "__MD_TRADES__": trades_html,
         "__MDFETCH__": html.escape(str((md or {}).get("fetched", "unavailable"))),
