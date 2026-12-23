@@ -1173,7 +1173,8 @@ def main():
                     + rows_html + '</tbody></table></div></div>')
 
         brief_eq_neu = brief('market-neutral equity sleeves — pairs and beta-hedged factor (each $10k in the paper book).',
-                             ['S2 pairs (catch-up within AI hardware): spread = log A - beta*log B, 60d rolling beta; z vs its 30d mean/sd; enter |z|>1.5, exit |z|<0.5. Cheap = z < -1.5 (long A), expensive = z > +1.5 (short A). Card shows the best of AVGO/NVDA, TSM/NVDA, MSI/NVDA — the other two lost money, and MSI/NVDA has beta 0.03 so it is a single-stock trade, not a hedge.',
+                             ['In plain English — S2: relative-value pairs on AI hardware (days) · S3: quality vs junk, market-hedged (months) · S4: semis vs index, beta-matched, still directional (weeks-months) · S5: low-vol + momentum long/short on 49 large caps (months).',
+                              'S2 pairs (catch-up within AI hardware): spread = log A - beta*log B, 60d rolling beta; z vs its 30d mean/sd; enter |z|>1.5, exit |z|<0.5. Cheap = z < -1.5 (long A), expensive = z > +1.5 (short A). Card shows the best of AVGO/NVDA, TSM/NVDA, MSI/NVDA — the other two lost money, and MSI/NVDA has beta 0.03 so it is a single-stock trade, not a hedge.',
                               'S3 quality vs junk (own good companies, borrow bad, cancel the market): long V/MA/COST/MSFT, short M/KSS/BBWI, 50/50, then hedge the SPY beta (60d).',
                               'S4 SMH/QQQ (bet semis beat the index): long SMH, short beta x QQQ — beta-matched, not dollar-matched (60d rolling beta, adjusted daily). Still directional, not low risk.',
                               'S5 low-vol + momentum: 49 names, 10 long / 10 short, 21d rebalance. Kill: 2% book drawdown in 30 days pauses the book.',
