@@ -784,7 +784,7 @@ def leverage_stress_card():
                '<th>Status</th></tr></thead><tbody>' + "".join(rows) + '</tbody></table>')
     out.append('<div class="note">Data as of ' + html.escape(str(g("asof") or "n/a"))
                + ' &middot; source: spy0dte lev_tripwire (HYG/LQD/SPY, ^VIX, ^VIX3M daily closes)'
-               ' &middot; not advice</div>')
+               ' &middot; For Hz\'s reference</div>')
     out.append('</div>')
     return "".join(out)
 
@@ -1553,7 +1553,7 @@ code{background:#f1f4f9;border:1px solid var(--line);border-radius:5px;padding:0
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Strategy Dashboard - Equity</title><style>__CSS__</style></head><body class="th-eq">
 <header class="band"><div class="wrap">
-<div class="kicker">Paper books · simulated · not advice</div>
+<div class="kicker">Paper books · simulated · For Hz's reference</div>
 <h1 id="dash-title">Strategy Dashboard - Equity</h1>
 <nav class="tabs" role="tablist">
 <button class="tab on" data-tab="eq" data-title="Strategy Dashboard - Equity">Equity</button>
