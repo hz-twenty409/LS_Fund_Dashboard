@@ -892,16 +892,16 @@ def _op_svg_strike(chain, spot, mp, which, title, sub):
             k = float(r0.get("strike") or 0)
         except Exception:
             continue
-        if not k or (spot and abs(k / spot - 1) > 0.025):
+        if not k or (spot and abs(k / spot - 1) > 0.02):
             continue
         rows.append((k, float(r0.get("call_" + which) or 0), float(r0.get("put_" + which) or 0)))
     if not rows:
-        return '<div class="opt-chart"><h4>' + title + '</h4><div class="opt-note">no chain rows in &plusmn;2.5% of spot</div></div>'
+        return '<div class="opt-chart"><h4>' + title + '</h4><div class="opt-note">no chain rows in &plusmn;2% of spot</div></div>'
     rows.sort(key=lambda t: t[0])
-    if len(rows) > 36:
-        rows = sorted(sorted(rows, key=lambda t: abs(t[0] - (spot or t[0])))[:36], key=lambda t: t[0])
+    if len(rows) > 26:
+        rows = sorted(sorted(rows, key=lambda t: abs(t[0] - (spot or t[0])))[:26], key=lambda t: t[0])
     M = max([max(c, pv) for _, c, pv in rows] + [1.0])
-    rowH, padT, padB, left, right, W = 10.0, 26, 10, 44, 8, 320
+    rowH, padT, padB, left, right, W = 12.0, 36, 18, 74, 16, 820
     H = padT + rowH * len(rows) + padB
     cx = left + (W - left - right) / 2.0
     half = (W - left - right) / 2.0 - 3
@@ -914,27 +914,27 @@ def _op_svg_strike(chain, spot, mp, which, title, sub):
     if spot:
         ys, _ = yrow(spot)
         out.append('<line x1="' + str(left) + '" y1="' + ("%.1f" % ys) + '" x2="' + str(W - right) + '" y2="' + ("%.1f" % ys) + '" stroke="#d97706" stroke-width="1" stroke-dasharray="3 2"/>')
-        out.append('<text x="' + str(W - right) + '" y="' + ("%.1f" % (ys - 3)) + '" font-size="10" fill="#b45309" text-anchor="end">spot ' + ("%.2f" % spot) + '</text>')
+        out.append('<text x="' + str(W - right) + '" y="' + ("%.1f" % (ys - 3)) + '" font-size="13" fill="#b45309" text-anchor="end">spot ' + ("%.2f" % spot) + '</text>')
     if mp:
         ym, _ = yrow(float(mp))
         out.append('<line x1="' + str(left) + '" y1="' + ("%.1f" % ym) + '" x2="' + str(W - right) + '" y2="' + ("%.1f" % ym) + '" stroke="#be185d" stroke-width="1" stroke-dasharray="4 2"/>')
-        out.append('<text x="' + str(left) + '" y="' + ("%.1f" % (ym + 9)) + '" font-size="10" fill="#9d174d" text-anchor="start">max pain ' + ("%.0f" % float(mp)) + '</text>')
+        out.append('<text x="' + str(left) + '" y="' + ("%.1f" % (ym + 9)) + '" font-size="13" fill="#9d174d" text-anchor="start">max pain ' + ("%.0f" % float(mp)) + '</text>')
     out.append('<line x1="' + str(cx) + '" y1="' + str(padT - 4) + '" x2="' + str(cx) + '" y2="' + str(int(H - padB)) + '" stroke="#cbd5e1" stroke-width="1"/>')
     for i, (k, c, pv) in enumerate(rows):
         y = padT + i * rowH
         if i % 3 == 0 or (spot and abs(k - spot) < 0.02):
-            out.append('<text x="' + str(left - 4) + '" y="' + ("%.1f" % (y + rowH - 1)) + '" font-size="9.5" fill="#334155" text-anchor="end">' + ("%.0f" % k) + '</text>')
+            out.append('<text x="' + str(left - 4) + '" y="' + ("%.1f" % (y + rowH - 1)) + '" font-size="13" fill="#334155" text-anchor="end">' + ("%.0f" % k) + '</text>')
         if c > 0:
             w = max(0.8, c / M * half)
             out.append('<rect x="' + str(cx) + '" y="' + ("%.1f" % (y + 0.8)) + '" width="' + ("%.1f" % w) + '" height="' + ("%.1f" % (rowH - 1.6)) + '" fill="#7c3aed" opacity="0.9"/>')
         if pv > 0:
             w = max(0.8, pv / M * half)
             out.append('<rect x="' + ("%.1f" % (cx - w)) + '" y="' + ("%.1f" % (y + 0.8)) + '" width="' + ("%.1f" % w) + '" height="' + ("%.1f" % (rowH - 1.6)) + '" fill="#0ea5e9" opacity="0.85"/>')
-    out.append('<text x="' + str(cx - 4) + '" y="13" font-size="10.5" fill="#0369a1" text-anchor="end">&#9668; puts ' + ('OI' if which == 'oi' else 'vol') + '</text>')
-    out.append('<text x="' + str(cx + 4) + '" y="13" font-size="10.5" fill="#6d28d9" text-anchor="start">calls ' + ('OI' if which == 'oi' else 'vol') + ' &#9658;</text>')
+    out.append('<text x="' + str(cx - 4) + '" y="20" font-size="14" fill="#0369a1" text-anchor="end">&#9668; puts ' + ('OI' if which == 'oi' else 'vol') + '</text>')
+    out.append('<text x="' + str(cx + 4) + '" y="20" font-size="14" fill="#6d28d9" text-anchor="start">calls ' + ('OI' if which == 'oi' else 'vol') + ' &#9658;</text>')
     if which == "vol" and sum(c + pv for _, c, pv in rows) <= 0:
-        out.append('<text x="' + str(W / 2) + '" y="' + ("%.1f" % (padT + rowH * len(rows) / 2.0)) + '" font-size="10.5" fill="#9f1239" text-anchor="middle" font-weight="600">no volume printed yet &mdash; feed is pre-open / closed</text>')
-    out.append('<text x="' + str(W / 2) + '" y="' + str(int(H - 1)) + '" font-size="9" fill="#64748b" text-anchor="middle">strike &plusmn;2.5% of spot &middot; max bar ' + format(int(round(M)), ",") + '</text>')
+        out.append('<text x="' + str(W / 2) + '" y="' + ("%.1f" % (padT + rowH * len(rows) / 2.0)) + '" font-size="14" fill="#9f1239" text-anchor="middle" font-weight="600">no volume printed yet &mdash; feed is pre-open / closed</text>')
+    out.append('<text x="' + str(W / 2) + '" y="' + str(int(H - 1)) + '" font-size="12" fill="#64748b" text-anchor="middle">strike &plusmn;2% of spot &middot; max bar ' + format(int(round(M)), ",") + '</text>')
     out.append('</svg></div>')
     return "".join(out)
 
@@ -945,7 +945,7 @@ def _op_svg_expiry(exps, focus_expiry, limit=10):
     if not rows:
         return ''
     M = max([max(e.get("call_oi") or 0, e.get("put_oi") or 0) for e in rows] + [1])
-    rowH, padT, padB, left, right, W = 24, 22, 10, 62, 10, 320
+    rowH, padT, padB, left, right, W = 30, 26, 14, 128, 110, 820
     H = padT + rowH * len(rows) + padB
     half = W - left - right - 2
     def kf(v):
@@ -959,14 +959,14 @@ def _op_svg_expiry(exps, focus_expiry, limit=10):
         y = padT + i * rowH
         lab = str(e.get("expiry"))[5:] + " " + str(e.get("dte")) + "d"
         on = e.get("expiry") == focus_expiry
-        out.append('<text x="' + str(left - 5) + '" y="' + ("%.1f" % (y + 13)) + '" font-size="10" fill="' + ("#4c1d95" if on else "#334155") + '" font-weight="' + ("700" if on else "400") + '" text-anchor="end">' + html.escape(lab) + '</text>')
+        out.append('<text x="' + str(left - 5) + '" y="' + ("%.1f" % (y + 13)) + '" font-size="13" fill="' + ("#4c1d95" if on else "#334155") + '" font-weight="' + ("700" if on else "400") + '" text-anchor="end">' + html.escape(lab) + '</text>')
         c = e.get("call_oi") or 0
         pv = e.get("put_oi") or 0
         wc = max(0.8, c / M * (half - 42))
         wp = max(0.8, pv / M * (half - 42))
         out.append('<rect x="' + str(left) + '" y="' + ("%.1f" % (y + 2)) + '" width="' + ("%.1f" % wc) + '" height="9" fill="#7c3aed" opacity="0.9"/>')
         out.append('<rect x="' + str(left) + '" y="' + ("%.1f" % (y + 13)) + '" width="' + ("%.1f" % wp) + '" height="9" fill="#0ea5e9" opacity="0.85"/>')
-        out.append('<text x="' + str(W - right) + '" y="' + ("%.1f" % (y + 12)) + '" font-size="9.5" fill="#475569" text-anchor="end">' + kf(c) + ' / ' + kf(pv) + '</text>')
+        out.append('<text x="' + str(W - right) + '" y="' + ("%.1f" % (y + 12)) + '" font-size="12" fill="#475569" text-anchor="end">' + kf(c) + ' / ' + kf(pv) + '</text>')
     out.append('</svg></div>')
     return "".join(out)
 
@@ -1012,14 +1012,40 @@ def spy_options_pane():
     out.append('<div class="opt-card"><div class="opt-head"><h2>SPY Option Chain &mdash; max pain, open interest &amp; where the bets are</h2>'
                '<p>Feed: maximum-pain.com option chain (Schwab-sourced) &middot; chain as of ' + html.escape(str(d.get("chain_as_of") or d.get("fetched") or "n/a")) + '</p></div><div class="body">')
     # tiles
-    out.append('<div class="tiles">')
-    out.append('<div class="tile"><div class="tname">SPY spot</div><div class="tval">$' + one(spot) + '</div><div class="tmuted">close / last quote in feed</div></div>')
-    out.append('<div class="tile"><div class="tname">Focus expiry</div><div class="tval">' + html.escape(str(f.get("expiry") or "&mdash;")) + '</div><div class="tmuted">' + str(f.get("dte")) + ' DTE &middot; ' + str(f.get("strikes_n")) + ' strikes</div></div>')
-    out.append('<div class="tile"><div class="tname">Max-pain pin</div><div class="tval">$' + (one(mp, 0) if mp is not None else "&mdash;") + '</div><div class="tmuted">' + (sgn(mpd, "%") + " vs spot") if mpd is not None else "n/a" + '</div></div>')
-    out.append('<div class="tile"><div class="tname">Expected move (ATM straddle)</div><div class="tval">&plusmn;$' + one(em) + '</div><div class="tmuted">&plusmn;' + one(emp) + '% &middot; $' + one(spot - (em or 0)) + '&ndash;$' + one(spot + (em or 0)) + '</div></div>')
-    out.append('<div class="tile"><div class="tname">Put/Call OI</div><div class="tval">' + (one(pcr) if pcr is not None else "&mdash;") + '</div><div class="tmuted">' + fi(f.get("put_oi")) + ' puts vs ' + fi(f.get("call_oi")) + ' calls</div></div>')
-    out.append('<div class="tile"><div class="tname">Net-gamma proxy (per 1% move)</div><div class="tval">$' + fi(gex) + '</div><div class="tmuted">call gamma minus put gamma &middot; sign proxy only</div></div>')
+    out.append('<div class="opt-tiles">')
+    out.append('<div class="opt-tile"><div class="tname">SPY spot</div><div class="tval">$' + one(spot) + '</div><div class="tmuted">close / last quote in feed</div></div>')
+    out.append('<div class="opt-tile"><div class="tname">Focus expiry</div><div class="tval">' + html.escape(str(f.get("expiry") or "&mdash;")) + '</div><div class="tmuted">' + str(f.get("dte")) + ' DTE &middot; ' + str(f.get("strikes_n")) + ' strikes</div></div>')
+    out.append('<div class="opt-tile"><div class="tname">Max-pain pin</div><div class="tval">$' + (one(mp, 0) if mp is not None else "&mdash;") + '</div><div class="tmuted">' + ((sgn(mpd, "%") + " vs spot") if mpd is not None else "n/a") + '</div></div>')
+    out.append('<div class="opt-tile"><div class="tname">Expected move (ATM straddle)</div><div class="tval">&plusmn;$' + one(em) + '</div><div class="tmuted">&plusmn;' + one(emp) + '% &middot; $' + one(spot - (em or 0)) + '&ndash;$' + one(spot + (em or 0)) + '</div></div>')
+    out.append('<div class="opt-tile"><div class="tname">Put/Call OI</div><div class="tval">' + (one(pcr) if pcr is not None else "&mdash;") + '</div><div class="tmuted">' + fi(f.get("put_oi")) + ' puts vs ' + fi(f.get("call_oi")) + ' calls</div></div>')
+    out.append('<div class="opt-tile"><div class="tname">Net-gamma proxy (per 1% move)</div><div class="tval">$' + fi(gex) + '</div><div class="tmuted">call gamma minus put gamma &middot; sign proxy only</div></div>')
     out.append('</div>')
+    # charts: OI + volume by strike (focus expiry), OI by expiry
+    out.append('<h3>Charts &mdash; open interest &amp; volume by strike (focus expiry ' + html.escape(str(f.get("expiry"))) + ')</h3>')
+    out.append('<div class="opt-charts">')
+    out.append(_op_svg_strike(f.get("chain"), spot, mp, "oi", "Open interest by strike", "calls vs puts &middot; dashed = spot &amp; max-pain pin"))
+    out.append(_op_svg_strike(f.get("chain"), spot, mp, "vol", "Volume by strike", "calls vs puts &middot; 0 while the US market is closed"))
+    out.append(_op_svg_expiry(exps, f.get("expiry")))
+    out.append('</div>')
+    # chain table near spot
+    out.append('<h3>Strike ladder around spot &mdash; ' + html.escape(str(f.get("expiry"))) + ' expiry</h3>')
+    out.append('<div class="tablewrap"><table><thead><tr><th class="num">Strike</th><th class="num">Call OI</th><th class="num">Call vol</th><th class="num">Call IV</th><th class="num">Put IV</th><th class="num">Put OI</th><th class="num">Put vol</th><th class="num">Net gamma $/1%</th></tr></thead><tbody>')
+    rows = f.get("chain") or []
+    shown = 0
+    for r0 in rows:
+        k = float(r0.get("strike") or 0)
+        if spot and abs(k / spot - 1) > 0.10:
+            continue
+        shown += 1
+        cls = ' class="opt-spot"' if spot and abs(k - spot) < 0.01 else ''
+        out.append('<tr' + cls + '><td class="num"><b>' + one(k, 0) + '</b></td><td class="num">' + fi(r0.get("call_oi")) + '</td><td class="num">' + fi(r0.get("call_vol")) + '</td><td class="num">' + one(r0.get("civ"), 1) + '</td><td class="num">' + one(r0.get("piv"), 1) + '</td><td class="num">' + fi(r0.get("put_oi")) + '</td><td class="num">' + fi(r0.get("put_vol")) + '</td><td class="num">' + fi(r0.get("gex")) + '</td></tr>')
+    out.append('</tbody></table></div>')
+    # expiry ladder
+    out.append('<h3>Expiry ladder &mdash; where the pin sits</h3><div class="tablewrap"><table><thead><tr><th>Expiry</th><th class="num">DTE</th><th class="num">Call OI</th><th class="num">Put OI</th><th class="num">Call vol</th><th class="num">Put vol</th><th class="num">P/C OI</th><th class="num">Max pain</th><th class="num">Pin vs spot</th><th class="num">Exp. move &plusmn;$</th><th class="num">Exp. move &plusmn;%</th></tr></thead><tbody>')
+    for e in exps:
+        cls = ' class="opt-row"' if e.get("expiry") == f.get("expiry") else ''
+        out.append('<tr' + cls + '><td>' + html.escape(str(e.get("expiry"))) + '</td><td class="num">' + str(e.get("dte")) + '</td><td class="num">' + fi(e.get("call_oi")) + '</td><td class="num">' + fi(e.get("put_oi")) + '</td><td class="num">' + fi(e.get("call_vol")) + '</td><td class="num">' + fi(e.get("put_vol")) + '</td><td class="num">' + (one(e.get("pcr_oi")) if e.get("pcr_oi") is not None else "&mdash;") + '</td><td class="num">$' + (one(e.get("max_pain"), 0) if e.get("max_pain") else "&mdash;") + '</td><td class="num">' + (sgn(e.get("max_pain_dist_pct"), "%") if e.get("max_pain_dist_pct") is not None else "&mdash;") + '</td><td class="num">' + one(e.get("expected_move")) + '</td><td class="num">' + one(e.get("expected_move_pct")) + '%</td></tr>')
+    out.append('</tbody></table></div>')
     # reading bullets
     out.append('<p class="desc"><b>What this means:</b> the nearest expiry (' + html.escape(str(f.get("expiry"))) + ', ' + str(f.get("dte")) + ' DTE) has its <b>max-pain pin at $' + (one(mp, 0) if mp is not None else "&mdash;") + '</b>'
                + (', ' + sgn(mpd, '%') + ' from spot' if mpd is not None else '')
@@ -1044,32 +1070,6 @@ def spy_options_pane():
     out.append(box('Largest put OI strikes', (f.get("top_put_oi") or [])[:5], "p"))
     out.append(box('Busiest strikes by volume', (f.get("top_volume") or [])[:5], "v"))
     out.append('</div>')
-    # charts: OI + volume by strike (focus expiry), OI by expiry
-    out.append('<h3>Charts &mdash; open interest &amp; volume by strike (focus expiry ' + html.escape(str(f.get("expiry"))) + ')</h3>')
-    out.append('<div class="opt-charts">')
-    out.append(_op_svg_strike(f.get("chain"), spot, mp, "oi", "Open interest by strike", "calls vs puts &middot; dashed = spot &amp; max-pain pin"))
-    out.append(_op_svg_strike(f.get("chain"), spot, mp, "vol", "Volume by strike", "calls vs puts &middot; 0 while the US market is closed"))
-    out.append(_op_svg_expiry(exps, f.get("expiry")))
-    out.append('</div>')
-    # expiry ladder
-    out.append('<h3>Expiry ladder &mdash; where the pin sits</h3><div class="tablewrap"><table><thead><tr><th>Expiry</th><th class="num">DTE</th><th class="num">Call OI</th><th class="num">Put OI</th><th class="num">Call vol</th><th class="num">Put vol</th><th class="num">P/C OI</th><th class="num">Max pain</th><th class="num">Pin vs spot</th><th class="num">Exp. move &plusmn;$</th><th class="num">Exp. move &plusmn;%</th></tr></thead><tbody>')
-    for e in exps:
-        cls = ' class="opt-row"' if e.get("expiry") == f.get("expiry") else ''
-        out.append('<tr' + cls + '><td>' + html.escape(str(e.get("expiry"))) + '</td><td class="num">' + str(e.get("dte")) + '</td><td class="num">' + fi(e.get("call_oi")) + '</td><td class="num">' + fi(e.get("put_oi")) + '</td><td class="num">' + fi(e.get("call_vol")) + '</td><td class="num">' + fi(e.get("put_vol")) + '</td><td class="num">' + (one(e.get("pcr_oi")) if e.get("pcr_oi") is not None else "&mdash;") + '</td><td class="num">$' + (one(e.get("max_pain"), 0) if e.get("max_pain") else "&mdash;") + '</td><td class="num">' + (sgn(e.get("max_pain_dist_pct"), "%") if e.get("max_pain_dist_pct") is not None else "&mdash;") + '</td><td class="num">' + one(e.get("expected_move")) + '</td><td class="num">' + one(e.get("expected_move_pct")) + '%</td></tr>')
-    out.append('</tbody></table></div>')
-    # chain table near spot
-    out.append('<h3>Strike ladder around spot &mdash; ' + html.escape(str(f.get("expiry"))) + ' expiry</h3>')
-    out.append('<div class="tablewrap"><table><thead><tr><th class="num">Strike</th><th class="num">Call OI</th><th class="num">Call vol</th><th class="num">Call IV</th><th class="num">Put IV</th><th class="num">Put OI</th><th class="num">Put vol</th><th class="num">Net gamma $/1%</th></tr></thead><tbody>')
-    rows = f.get("chain") or []
-    shown = 0
-    for r0 in rows:
-        k = float(r0.get("strike") or 0)
-        if spot and abs(k / spot - 1) > 0.10:
-            continue
-        shown += 1
-        cls = ' class="opt-spot"' if spot and abs(k - spot) < 0.01 else ''
-        out.append('<tr' + cls + '><td class="num"><b>' + one(k, 0) + '</b></td><td class="num">' + fi(r0.get("call_oi")) + '</td><td class="num">' + fi(r0.get("call_vol")) + '</td><td class="num">' + one(r0.get("civ"), 1) + '</td><td class="num">' + one(r0.get("piv"), 1) + '</td><td class="num">' + fi(r0.get("put_oi")) + '</td><td class="num">' + fi(r0.get("put_vol")) + '</td><td class="num">' + fi(r0.get("gex")) + '</td></tr>')
-    out.append('</tbody></table></div>')
     out.append('<p class="opt-note">Strikes within &plusmn;10% of spot (' + str(shown) + ' shown). Volume is 0 while the US market is closed / before the daily print; OI is updated each morning by the OCC feed behind maximum-pain.com. Max pain = strike minimising total option payout at expiry (writers&rsquo; max gain). Expected move = ATM call+put mid. Net gamma proxy = &Sigma;(call &gamma;&middot;OI &minus; put &gamma;&middot;OI)&middot;100&middot;S&sup2;&middot;0.01; sign is a positioning proxy, not a dealer book.</p>')
     out.append('</div></div>')
     return "".join(out)
@@ -1648,13 +1648,18 @@ body.th-op{--accent:#7c3aed;--band:linear-gradient(118deg,#2e1065 0%,#5b21b6 45%
 .opt-head{background:linear-gradient(90deg,#2e1065 0%,#6d28d9 55%,#a78bfa 100%);color:#fff;padding:14px 20px}
 .opt-head h2{color:#fff;margin:0;font-size:20px;letter-spacing:-.01em}
 .opt-head p{color:#ede9fe;margin:4px 0 0;font-size:12px}
-.opt-card>.body{padding:14px 20px 16px}
-.opt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:10px 0 4px}
+.opt-card>.body{padding:14px 20px 16px;max-width:980px}
+.opt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0 4px;max-width:760px}
 .opt-box{border:1px solid #e6dcfb;border-radius:10px;padding:10px 12px;background:#faf7ff}
 .opt-box h4{margin:0 0 6px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#5b21b6}
 .opt-chip{display:inline-block;margin:2px 4px 2px 0;padding:3px 8px;border-radius:999px;background:#f1eaff;color:#4c1d95;font-size:12px;font-weight:600}
 .opt-note{color:#5b6675;font-size:12px;margin-top:8px}
-.opt-charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin:8px 0 4px}
+.opt-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0 6px;max-width:760px}
+.opt-tile{background:#fff;border:1px solid #e6dcfb;border-radius:12px;padding:12px 14px;border-top:3px solid #7c3aed;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.opt-tile .tname{font-size:12px;color:#6b7280;margin-bottom:4px}
+.opt-tile .tval{font-size:22px;font-weight:700;color:#2e1065;line-height:1.15}
+.opt-tile .tmuted{font-size:11.5px;color:#6b7280;margin-top:4px}
+.opt-charts{display:grid;grid-template-columns:1fr;gap:14px;margin:8px 0 4px;max-width:920px}
 .opt-chart{border:1px solid #e6dcfb;border-radius:10px;padding:10px 12px;background:#fff;overflow:hidden}
 .opt-chart h4{margin:0 0 2px;font-size:13px;color:#3b1d80}
 .opt-chart .opt-sub{font-size:11px;color:#6b7280;margin-bottom:4px}
