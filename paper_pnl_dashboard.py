@@ -936,6 +936,9 @@ def spy_options_pane():
     out.append('<p class="desc"><b>What this means:</b> the nearest expiry (' + html.escape(str(f.get("expiry"))) + ', ' + str(f.get("dte")) + ' DTE) has its <b>max-pain pin at $' + (one(mp, 0) if mp is not None else "&mdash;") + '</b>'
                + (', ' + sgn(mpd, '%') + ' from spot' if mpd is not None else '')
                + '. That is the strike where total option value paid out is smallest &mdash; expiry tends to gravitate there. The ATM straddle prices a &plusmn;$' + one(em) + ' (' + one(emp) + '%) move by expiry; the pin sits inside that band.</p>')
+    _nxt = next((e for e in exps if e.get("expiry") != f.get("expiry") and (e.get("call_oi",0) + e.get("put_oi",0)) > 1000), None)
+    if _nxt:
+        out.append('<p class="desc"><b>Expiry suggestion:</b> for same-day/next-day positioning the focus is <b>' + html.escape(str(f.get("expiry"))) + '</b> (pin $' + (one(mp, 0) if mp is not None else "&mdash;") + ', expected move &plusmn;$' + one(em) + '). For a non-0DTE view the next liquid expiry is <b>' + html.escape(str(_nxt.get("expiry"))) + '</b> (' + str(_nxt.get("dte")) + ' DTE) with max pain $' + one(_nxt.get("max_pain"), 0) + ', P/C OI ' + one(_nxt.get("pcr_oi")) + ' and expected move &plusmn;$' + one(_nxt.get("expected_move")) + '.</p>')
     out.append('<p class="desc"><b>Where the bets are placed (nearest expiry, by open interest):</b> '
                + 'call OI is concentrated at ' + ', '.join('$' + one(k, 0) + ' (' + fi(v) + ')' for k, v in (f.get("top_call_oi") or [])[:3])
                + '; put OI at ' + ', '.join('$' + one(k, 0) + ' (' + fi(v) + ')' for k, v in (f.get("top_put_oi") or [])[:3]) + '. '
