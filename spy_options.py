@@ -12,6 +12,7 @@ import datetime, json, pathlib, re, urllib.request
 WS = pathlib.Path("/home/hanzhong/.openclaw/workspace")
 CACHE = WS / "memory/market/spy_options.json"
 API = "https://z2xrl3wuz3wox3ufkdnyzcocai0eglhd.lambda-url.us-east-1.on.aws/api/options/straddle/SPY"
+CBOE = "https://cdn-api.cboe.com/api/global/delayed_quotes/options/SPY.json"
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36"
 TZ = datetime.timezone(datetime.timedelta(hours=8))
 
@@ -42,7 +43,67 @@ def fetch_raw():
         return json.loads(r.read().decode())
 
 
-def compute(raw, today=None):
+
+
+def fetch_cboe():
+    """CBOE delayed chain: real traded volume per strike (maximum-pain leaves cv/pv at 0)."""
+    req = urllib.request.Request(CBOE, headers={
+        "User-Agent": UA, "Accept": "application/json",
+        "Referer": "https://www.cboe.com/", "Origin": "https://www.cboe.com"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        raw = json.loads(r.read().decode())
+    data = (raw or {}).get("data") or {}
+    out = {}
+    for o in data.get("options") or []:
+        sym = o.get("option") or ""
+        if sym.startswith("B1"):
+            sym = sym[2:]
+        p = _parse_ot(sym)
+        if not p:
+            continue
+        d, cp, k = p
+        rec = out.setdefault((d, k), {"call_vol": 0.0, "put_vol": 0.0, "call_oi": 0.0, "put_oi": 0.0,
+                                      "civ": 0.0, "piv": 0.0})
+        if cp == "C":
+            rec["call_vol"] = max(rec["call_vol"], _num(o.get("volume")))
+            rec["call_oi"] = max(rec["call_oi"], _num(o.get("open_interest")))
+            rec["civ"] = max(rec["civ"], _num(o.get("iv")) * 100.0)
+        else:
+            rec["put_vol"] = max(rec["put_vol"], _num(o.get("volume")))
+            rec["put_oi"] = max(rec["put_oi"], _num(o.get("open_interest")))
+            rec["piv"] = max(rec["piv"], _num(o.get("iv")) * 100.0)
+    return out, (raw or {}).get("timestamp")
+
+
+def _merge_cboe(by_exp, cboe):
+    """Fill zero volumes (and add strikes missing from maximum-pain) from the CBOE chain."""
+    filled = 0
+    for (d, k), rec in (cboe or {}).items():
+        e = by_exp.setdefault(d, {})
+        st = e.get(k)
+        if st is None:
+            if (rec.get("call_oi") or 0) + (rec.get("put_oi") or 0) <= 0 and (rec.get("call_vol") or 0) + (rec.get("put_vol") or 0) <= 0:
+                continue
+            st = {"call_oi": 0.0, "put_oi": 0.0, "call_vol": 0.0, "put_vol": 0.0,
+                  "civ": 0.0, "piv": 0.0, "cde": 0.0, "pde": 0.0, "cga": 0.0, "pga": 0.0,
+                  "c_mid": 0.0, "p_mid": 0.0}
+            e[k] = st
+        if not st["call_vol"] and rec.get("call_vol"):
+            st["call_vol"] = rec["call_vol"]; filled += 1
+        if not st["put_vol"] and rec.get("put_vol"):
+            st["put_vol"] = rec["put_vol"]; filled += 1
+        if not st["call_oi"] and rec.get("call_oi"):
+            st["call_oi"] = rec["call_oi"]
+        if not st["put_oi"] and rec.get("put_oi"):
+            st["put_oi"] = rec["put_oi"]
+        if not st.get("civ") and rec.get("civ"):
+            st["civ"] = rec["civ"]
+        if not st.get("piv") and rec.get("piv"):
+            st["piv"] = rec["piv"]
+    return filled
+
+
+def compute(raw, today=None, cboe=None):
     today = today or datetime.datetime.now(TZ).date()
     spot = _num(raw.get("stockPrice"))
     rows = raw.get("straddles") or []
@@ -74,8 +135,12 @@ def compute(raw, today=None):
         if pa > 0 and pb > 0:
             st["p_mid"] = (pa + pb) / 2.0
 
+    vol_filled = _merge_cboe(by_exp, cboe) if cboe else 0
+
     expiries = []
     for d, chain in sorted(by_exp.items()):
+        if (d - today).days < 0:
+            continue  # expired (CBOE chain also lists yesterday's expiry)
         ks = sorted(chain)
         if not ks:
             continue
@@ -148,7 +213,7 @@ def compute(raw, today=None):
     return {
         "ok": True,
         "fetched": datetime.datetime.now(TZ).isoformat(timespec="seconds"),
-        "source": "maximum-pain.com option chain (Schwab data)",
+        "source": "maximum-pain.com option chain (Schwab data) + CBOE delayed quotes for volume",
         "spot": spot,
         "chain_as_of": raw.get("createdOn"),
         "expiry_count": len(expiries),
@@ -159,11 +224,19 @@ def compute(raw, today=None):
 
 
 def refresh(save=True):
+    cboe = None
+    cboe_ts = None
+    try:
+        cboe, cboe_ts = fetch_cboe()
+    except Exception as e:
+        print("WARN cboe fetch", str(e)[:120])
     try:
         raw = fetch_raw()
-        out = compute(raw)
+        out = compute(raw, cboe=cboe)
+        out["cboe_ts"] = cboe_ts
+        out["cboe_strikes"] = len(cboe or {})
     except Exception as e:
-        out = {"ok": False, "error": str(e)[:200], "fetched": datetime.datetime.now(TZ).isoformat(timespec="seconds"), "source": "maximum-pain.com option chain (Schwab data)"}
+        out = {"ok": False, "error": str(e)[:200], "fetched": datetime.datetime.now(TZ).isoformat(timespec="seconds"), "source": "maximum-pain.com option chain (Schwab data) + CBOE delayed quotes for volume"}
     if save:
         try:
             CACHE.parent.mkdir(parents=True, exist_ok=True)

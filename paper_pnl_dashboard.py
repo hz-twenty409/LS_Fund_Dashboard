@@ -926,12 +926,12 @@ def _op_svg_strike(chain, spot, mp, which, title, sub):
             out.append('<text x="' + str(left - 4) + '" y="' + ("%.1f" % (y + rowH - 1)) + '" font-size="13" fill="#334155" text-anchor="end">' + ("%.0f" % k) + '</text>')
         if c > 0:
             w = max(0.8, c / M * half)
-            out.append('<rect x="' + str(cx) + '" y="' + ("%.1f" % (y + 0.8)) + '" width="' + ("%.1f" % w) + '" height="' + ("%.1f" % (rowH - 1.6)) + '" fill="#7c3aed" opacity="0.9"/>')
+            out.append('<rect x="' + str(cx) + '" y="' + ("%.1f" % (y + 0.8)) + '" width="' + ("%.1f" % w) + '" height="' + ("%.1f" % (rowH - 1.6)) + '" fill="#16a34a" opacity="0.92"/>')
         if pv > 0:
             w = max(0.8, pv / M * half)
-            out.append('<rect x="' + ("%.1f" % (cx - w)) + '" y="' + ("%.1f" % (y + 0.8)) + '" width="' + ("%.1f" % w) + '" height="' + ("%.1f" % (rowH - 1.6)) + '" fill="#0ea5e9" opacity="0.85"/>')
-    out.append('<text x="' + str(cx - 4) + '" y="20" font-size="14" fill="#0369a1" text-anchor="end">&#9668; puts ' + ('OI' if which == 'oi' else 'vol') + '</text>')
-    out.append('<text x="' + str(cx + 4) + '" y="20" font-size="14" fill="#6d28d9" text-anchor="start">calls ' + ('OI' if which == 'oi' else 'vol') + ' &#9658;</text>')
+            out.append('<rect x="' + ("%.1f" % (cx - w)) + '" y="' + ("%.1f" % (y + 0.8)) + '" width="' + ("%.1f" % w) + '" height="' + ("%.1f" % (rowH - 1.6)) + '" fill="#dc2626" opacity="0.88"/>')
+    out.append('<text x="' + str(cx - 4) + '" y="20" font-size="14" fill="#b91c1c" text-anchor="end">&#9668; puts ' + ('OI' if which == 'oi' else 'vol') + '</text>')
+    out.append('<text x="' + str(cx + 4) + '" y="20" font-size="14" fill="#15803d" text-anchor="start">calls ' + ('OI' if which == 'oi' else 'vol') + ' &#9658;</text>')
     if which == "vol" and sum(c + pv for _, c, pv in rows) <= 0:
         out.append('<text x="' + str(W / 2) + '" y="' + ("%.1f" % (padT + rowH * len(rows) / 2.0)) + '" font-size="14" fill="#9f1239" text-anchor="middle" font-weight="600">no volume printed yet &mdash; feed is pre-open / closed</text>')
     out.append('<text x="' + str(W / 2) + '" y="' + str(int(H - 1)) + '" font-size="12" fill="#64748b" text-anchor="middle">strike &plusmn;2% of spot &middot; max bar ' + format(int(round(M)), ",") + '</text>')
@@ -945,14 +945,14 @@ def _op_svg_expiry(exps, focus_expiry, limit=10):
     if not rows:
         return ''
     M = max([max(e.get("call_oi") or 0, e.get("put_oi") or 0) for e in rows] + [1])
-    rowH, padT, padB, left, right, W = 30, 26, 14, 128, 110, 820
+    rowH, padT, padB, left, right, W = 30, 30, 14, 128, 96, 820
     H = padT + rowH * len(rows) + padB
     half = W - left - right - 2
     def kf(v):
         v = float(v or 0)
         return ("%.1fk" % (v / 1000.0)) if v >= 1000 else ("%.0f" % v)
     out = ['<div class="opt-chart"><h4>Open interest by expiry &mdash; where the bets sit across dates</h4>'
-           '<div class="opt-sub">top ' + str(len(rows)) + ' expiries by total OI &middot; call (purple) / put (blue)</div>',
+           '<div class="opt-sub">top ' + str(len(rows)) + ' expiries by total OI &middot; green = calls &middot; red = puts</div>',
            '<svg viewBox="0 0 ' + str(W) + ' ' + str(int(H)) + '" role="img" aria-label="Open interest by expiry" xmlns="http://www.w3.org/2000/svg">',
            '<rect x="0" y="0" width="' + str(W) + '" height="' + str(int(H)) + '" fill="#ffffff"/>']
     for i, e in enumerate(rows):
@@ -964,9 +964,10 @@ def _op_svg_expiry(exps, focus_expiry, limit=10):
         pv = e.get("put_oi") or 0
         wc = max(0.8, c / M * (half - 42))
         wp = max(0.8, pv / M * (half - 42))
-        out.append('<rect x="' + str(left) + '" y="' + ("%.1f" % (y + 2)) + '" width="' + ("%.1f" % wc) + '" height="9" fill="#7c3aed" opacity="0.9"/>')
-        out.append('<rect x="' + str(left) + '" y="' + ("%.1f" % (y + 13)) + '" width="' + ("%.1f" % wp) + '" height="9" fill="#0ea5e9" opacity="0.85"/>')
-        out.append('<text x="' + str(W - right) + '" y="' + ("%.1f" % (y + 12)) + '" font-size="12" fill="#475569" text-anchor="end">' + kf(c) + ' / ' + kf(pv) + '</text>')
+        out.append('<rect x="' + str(left) + '" y="' + ("%.1f" % (y + 2)) + '" width="' + ("%.1f" % wc) + '" height="9" fill="#16a34a" opacity="0.92"/>')
+        out.append('<rect x="' + str(left) + '" y="' + ("%.1f" % (y + 13)) + '" width="' + ("%.1f" % wp) + '" height="9" fill="#dc2626" opacity="0.88"/>')
+        out.append('<text x="' + ("%.1f" % (left + wc + 5)) + '" y="' + ("%.1f" % (y + 12)) + '" font-size="12" fill="#15803d" font-weight="600">call ' + kf(c) + '</text>')
+        out.append('<text x="' + ("%.1f" % (left + wp + 5)) + '" y="' + ("%.1f" % (y + 23)) + '" font-size="12" fill="#b91c1c" font-weight="600">put ' + kf(pv) + '</text>')
     out.append('</svg></div>')
     return "".join(out)
 
@@ -1010,7 +1011,7 @@ def spy_options_pane():
     gex = f.get("net_gex_1pct")
     out = []
     out.append('<div class="opt-card"><div class="opt-head"><h2>SPY Option Chain &mdash; max pain, open interest &amp; where the bets are</h2>'
-               '<p>Feed: maximum-pain.com option chain (Schwab-sourced) &middot; chain as of ' + html.escape(str(d.get("chain_as_of") or d.get("fetched") or "n/a")) + '</p></div><div class="body">')
+               '<p>Feed: maximum-pain.com option chain (Schwab-sourced) + CBOE delayed quotes for volume &middot; chain as of ' + html.escape(str(d.get("chain_as_of") or d.get("fetched") or "n/a")) + ((' &middot; CBOE as of ' + html.escape(str(d.get("cboe_ts")))) if d.get("cboe_ts") else '') + '</p></div><div class="body">')
     # tiles
     out.append('<div class="opt-tiles">')
     out.append('<div class="opt-tile"><div class="tname">SPY spot</div><div class="tval">$' + one(spot) + '</div><div class="tmuted">close / last quote in feed</div></div>')
@@ -1023,13 +1024,13 @@ def spy_options_pane():
     # charts: OI + volume by strike (focus expiry), OI by expiry
     out.append('<h3>Charts &mdash; open interest &amp; volume by strike (focus expiry ' + html.escape(str(f.get("expiry"))) + ')</h3>')
     out.append('<div class="opt-charts">')
-    out.append(_op_svg_strike(f.get("chain"), spot, mp, "oi", "Open interest by strike", "calls vs puts &middot; dashed = spot &amp; max-pain pin"))
-    out.append(_op_svg_strike(f.get("chain"), spot, mp, "vol", "Volume by strike", "calls vs puts &middot; 0 while the US market is closed"))
+    out.append(_op_svg_strike(f.get("chain"), spot, mp, "oi", "Open interest by strike", "green = calls &middot; red = puts &middot; dashed = spot &amp; max-pain pin"))
+    out.append(_op_svg_strike(f.get("chain"), spot, mp, "vol", "Volume by strike", "green = calls &middot; red = puts &middot; CBOE delayed consolidated volume"))
     out.append(_op_svg_expiry(exps, f.get("expiry")))
     out.append('</div>')
     # chain table near spot
     out.append('<h3>Strike ladder around spot &mdash; ' + html.escape(str(f.get("expiry"))) + ' expiry</h3>')
-    out.append('<div class="tablewrap"><table><thead><tr><th class="num">Strike</th><th class="num">Call OI</th><th class="num">Call vol</th><th class="num">Call IV</th><th class="num">Put IV</th><th class="num">Put OI</th><th class="num">Put vol</th><th class="num">Net gamma $/1%</th></tr></thead><tbody>')
+    out.append('<div class="tablewrap"><table><thead><tr><th class="num">Strike</th><th class="num c-call">Call OI</th><th class="num c-call">Call vol</th><th class="num c-call">Call IV</th><th class="num c-put">Put IV</th><th class="num c-put">Put OI</th><th class="num c-put">Put vol</th><th class="num">Net gamma $/1%</th></tr></thead><tbody>')
     rows = f.get("chain") or []
     shown = 0
     for r0 in rows:
@@ -1041,7 +1042,7 @@ def spy_options_pane():
         out.append('<tr' + cls + '><td class="num"><b>' + one(k, 0) + '</b></td><td class="num">' + fi(r0.get("call_oi")) + '</td><td class="num">' + fi(r0.get("call_vol")) + '</td><td class="num">' + one(r0.get("civ"), 1) + '</td><td class="num">' + one(r0.get("piv"), 1) + '</td><td class="num">' + fi(r0.get("put_oi")) + '</td><td class="num">' + fi(r0.get("put_vol")) + '</td><td class="num">' + fi(r0.get("gex")) + '</td></tr>')
     out.append('</tbody></table></div>')
     # expiry ladder
-    out.append('<h3>Expiry ladder &mdash; where the pin sits</h3><div class="tablewrap"><table><thead><tr><th>Expiry</th><th class="num">DTE</th><th class="num">Call OI</th><th class="num">Put OI</th><th class="num">Call vol</th><th class="num">Put vol</th><th class="num">P/C OI</th><th class="num">Max pain</th><th class="num">Pin vs spot</th><th class="num">Exp. move &plusmn;$</th><th class="num">Exp. move &plusmn;%</th></tr></thead><tbody>')
+    out.append('<h3>Expiry ladder &mdash; where the pin sits</h3><div class="tablewrap"><table><thead><tr><th>Expiry</th><th class="num">DTE</th><th class="num c-call">Call OI</th><th class="num c-put">Put OI</th><th class="num c-call">Call vol</th><th class="num c-put">Put vol</th><th class="num">P/C OI</th><th class="num">Max pain</th><th class="num">Pin vs spot</th><th class="num">Exp. move &plusmn;$</th><th class="num">Exp. move &plusmn;%</th></tr></thead><tbody>')
     for e in exps:
         cls = ' class="opt-row"' if e.get("expiry") == f.get("expiry") else ''
         out.append('<tr' + cls + '><td>' + html.escape(str(e.get("expiry"))) + '</td><td class="num">' + str(e.get("dte")) + '</td><td class="num">' + fi(e.get("call_oi")) + '</td><td class="num">' + fi(e.get("put_oi")) + '</td><td class="num">' + fi(e.get("call_vol")) + '</td><td class="num">' + fi(e.get("put_vol")) + '</td><td class="num">' + (one(e.get("pcr_oi")) if e.get("pcr_oi") is not None else "&mdash;") + '</td><td class="num">$' + (one(e.get("max_pain"), 0) if e.get("max_pain") else "&mdash;") + '</td><td class="num">' + (sgn(e.get("max_pain_dist_pct"), "%") if e.get("max_pain_dist_pct") is not None else "&mdash;") + '</td><td class="num">' + one(e.get("expected_move")) + '</td><td class="num">' + one(e.get("expected_move_pct")) + '%</td></tr>')
@@ -1070,7 +1071,7 @@ def spy_options_pane():
     out.append(box('Largest put OI strikes', (f.get("top_put_oi") or [])[:5], "p"))
     out.append(box('Busiest strikes by volume', (f.get("top_volume") or [])[:5], "v"))
     out.append('</div>')
-    out.append('<p class="opt-note">Strikes within &plusmn;10% of spot (' + str(shown) + ' shown). Volume is 0 while the US market is closed / before the daily print; OI is updated each morning by the OCC feed behind maximum-pain.com. Max pain = strike minimising total option payout at expiry (writers&rsquo; max gain). Expected move = ATM call+put mid. Net gamma proxy = &Sigma;(call &gamma;&middot;OI &minus; put &gamma;&middot;OI)&middot;100&middot;S&sup2;&middot;0.01; sign is a positioning proxy, not a dealer book.</p>')
+    out.append('<p class="opt-note">Strikes within &plusmn;10% of spot (' + str(shown) + ' shown). Volume is CBOE delayed consolidated volume (fills even before the open; intraday lags ~15 min); OI is updated each morning by the OCC feed behind maximum-pain.com and matches CBOE OI strike-for-strike. Max pain = strike minimising total option payout at expiry (writers&rsquo; max gain). Expected move = ATM call+put mid. Net gamma proxy = &Sigma;(call &gamma;&middot;OI &minus; put &gamma;&middot;OI)&middot;100&middot;S&sup2;&middot;0.01; sign is a positioning proxy, not a dealer book.</p>')
     out.append('</div></div>')
     return "".join(out)
 
@@ -1653,7 +1654,7 @@ body.th-op{--accent:#7c3aed;--band:linear-gradient(118deg,#2e1065 0%,#5b21b6 45%
 .opt-box{border:1px solid #e6dcfb;border-radius:10px;padding:10px 12px;background:#faf7ff}
 .opt-box h4{margin:0 0 6px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#5b21b6}
 .opt-chip{display:inline-block;margin:2px 4px 2px 0;padding:3px 8px;border-radius:999px;background:#f1eaff;color:#4c1d95;font-size:12px;font-weight:600}
-.opt-note{color:#5b6675;font-size:12px;margin-top:8px}
+.opt-card th.c-call{color:#15803d}.opt-card th.c-put{color:#b91c1c}.opt-note{color:#5b6675;font-size:12px;margin-top:8px}
 .opt-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0 6px;max-width:760px}
 .opt-tile{background:#fff;border:1px solid #e6dcfb;border-radius:12px;padding:12px 14px;border-top:3px solid #7c3aed;box-shadow:0 1px 2px rgba(15,23,42,.04)}
 .opt-tile .tname{font-size:12px;color:#6b7280;margin-bottom:4px}
