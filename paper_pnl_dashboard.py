@@ -1371,7 +1371,21 @@ def main():
                 return ""
             common = max(x[1]["weekly"][0][0] for x in items)
             series, rows_html = [], ""
+            pv = {}
+            for pr in ((pap or {}).get("rows") or []):
+                for k, v in (pr.get("sleeves") or {}).items():
+                    pv.setdefault(k, []).append((pr.get("date"), v))
+
+            def pkey(nm):
+                for pre, k in (("S2", "S2 MSI/NVDA pair"), ("S4", "S4 SMH/QQQ beta"), ("S3", "S3 quality neutral"),
+                               ("S5", "S5 lowvol+mom equity"), ("C-", "Crypto ETH/BTC pair"), ("S1", nm)):
+                    if nm.startswith(pre):
+                        return k
+                return nm
+
             for nm, st, col in items:
+                ps = pv.get(pkey(nm)) or []
+                ppct = (ps[-1][1] / 10000.0 * 100) if ps else None
                 wk = [(d, v) for d, v in st["weekly"] if d >= common]
                 if not wk:
                     continue
@@ -1380,6 +1394,7 @@ def main():
                 rows_html += ('<tr><td>' + html.escape(nm) + '</td><td class="note">' + st.get("start", "") + ' → ' + st.get("end", "") + '</td>'
                               '<td class="num ' + cls(st.get("total")) + '">' + pct(st.get("total")) + '</td>'
                               '<td class="num ' + cls(st.get("total")) + '">' + (("+" if (st.get("total") or 0) >= 0 else "-") + "$" + format(abs(10000 * (st.get("total") or 0) / 100), ",.0f")) + '</td>'
+                              '<td class="num ' + cls(ppct) + '">' + pct(ppct) + '</td>'
                               '<td class="num ' + cls(st.get("cagr")) + '">' + pct(st.get("cagr")) + '</td>'
                               '<td class="num neg">' + pct(st.get("mdd")) + '</td>'
                               '<td class="num">' + pct(st.get("vol"), 1) + '</td>'
@@ -1390,9 +1405,9 @@ def main():
             absx = [dict(name=x["name"], color=x["color"], pts=abs_from_pct(x["pts"], 100), dash=x.get("dash")) for x in series]
             return ('<div class="card" style="border-left:6px solid ' + accent + '"><h2>' + title + '</h2>'
                     + brief_html +
-                    '<p class="desc">Paper-only candidates from the neutral playbook. Daily closes; pair sleeve gross of costs and borrow. All curves rebased at ' + str(common) + '.</p>'
+                    '<p class="desc">Backtest stats plus the forward paper book from ' + str((pap or {}).get("start", "—")) + ' ($10k per sleeve, daily closing marks; Paper P&amp;L = latest mark, — if no mark yet). Daily closes; pair sleeve gross of costs and borrow. All curves rebased at ' + str(common) + '.</p>'
                     + pair_charts(series, absx, 100)
-                    + '<div class="tablewrap"><table><thead><tr><th>Sleeve</th><th>Window</th><th class="num">Total</th><th class="num">P&amp;L on $10k</th><th class="num">CAGR</th><th class="num">Max DD</th><th class="num">Vol</th><th class="num">Sharpe</th><th>Note</th></tr></thead><tbody>'
+                    + '<div class="tablewrap"><table><thead><tr><th>Sleeve</th><th>Window</th><th class="num">Total</th><th class="num">P&amp;L on $10k</th><th class="num">Paper P&amp;L</th><th class="num">CAGR</th><th class="num">Max DD</th><th class="num">Vol</th><th class="num">Sharpe</th><th>Note</th></tr></thead><tbody>'
                     + rows_html + '</tbody></table></div></div>')
 
         brief_eq_neu = brief('market-neutral equity sleeves — pairs and beta-hedged factor (each $10k in the paper book).',
@@ -1450,10 +1465,10 @@ def main():
                     chip("Switched max DD", pct(csw.get("mdd"), 1), "neg") + chip("BTC max DD", pct(cstt.get("mdd"), 1), "neg") + '</div>'
                     '<div class="note">' + html.escape(crg.get("rule", "")) + ' · as of ' + str(crg.get("last_date", "")) + '</div></div>')
         neu_eq_html = ('<div class="sectitle eq">Neutral sleeves — equity</div>' + pnote
-                       + neutral_card(eq_items, ROYAL, "Delta-neutral / market-neutral equity sleeves — backtest", brief_eq_neu, "spy", "SPY")
+                       + neutral_card(eq_items, ROYAL, "Delta-neutral / market-neutral equity sleeves — backtest + forward paper", brief_eq_neu, "spy", "SPY")
                        + rgh)
         neu_cr_html = ('<div class="sectitle cr">Neutral sleeves — crypto</div>'
-                       + neutral_card(cr_items, "#12306b", "Delta-neutral crypto sleeves — backtest", brief_cr_neu, "btc", "BTC")
+                       + neutral_card(cr_items, "#12306b", "Delta-neutral crypto sleeves — backtest + forward paper", brief_cr_neu, "btc", "BTC")
                        + crgh)
 
     # ---- headline regimes + news ----
