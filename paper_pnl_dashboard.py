@@ -367,19 +367,43 @@ def svg_lines(series, height=300, width=940, pad_r=142, fmt="pct"):
         x = X(iso)
         out.append('<line x1="%.1f" y1="%d" x2="%.1f" y2="%d" class="tick"/>' % (x, T, x, H - B))
         out.append('<text x="%.1f" y="%d" class="ax" text-anchor="middle">%s</text>' % (x, H - 8, datetime.date.fromisoformat(iso).strftime("%d %b")))
+    def _pline(points, color, w, dash, op):
+        pts = " ".join("%.1f,%.1f" % (X(d), Y(v)) for d, v in points)
+        out.append('<polyline points="%s" fill="none" stroke="%s" stroke-width="%s"%s stroke-linejoin="round" stroke-linecap="round"%s/>' %
+                   (pts, color, w, dash, (' stroke-opacity="%s"' % op) if op else ""))
+    pfs = [s.get("paper_from") for s in series if s.get("paper_from")]
+    paper_all = None
+    if pfs:
+        paper_all = min(pfs)
+        if dates[0] < paper_all <= dates[-1]:
+            xp = X(paper_all)
+            out.append('<rect x="%.1f" y="%d" width="%.1f" height="%d" fill="#f59e0b" opacity="0.10"/>' % (xp, T, max(0.0, W - R - xp), ph))
+            out.append('<line x1="%.1f" y1="%d" x2="%.1f" y2="%d" stroke="#f59e0b" stroke-width="1.4" stroke-dasharray="4 3"/>' % (xp, T, xp, H - B))
+            out.append('<text x="%.1f" y="%d" class="ax" text-anchor="end" fill="#b45309">paper from %s &#9654;</text>' % (xp - 4, T + 11, paper_all))
     ends = []
     for s in series:
         p = [(d, v) for d, v in s["pts"] if v is not None]
         if not p:
             continue
-        pts = " ".join("%.1f,%.1f" % (X(d), Y(v)) for d, v in p)
         dash = ' stroke-dasharray="5 4"' if s.get("dash") else ""
-        out.append('<polyline points="%s" fill="none" stroke="%s" stroke-width="%s"%s stroke-linejoin="round" stroke-linecap="round"/>' %
-                   (pts, s["color"], s.get("w", 2.2), dash))
+        pf = s.get("paper_from")
+        bt = [(d, v) for d, v in p if pf and d < pf]
+        pp = [(d, v) for d, v in p if pf and d >= pf]
+        if pf and bt and pp:
+            _pline(bt, s["color"], s.get("w", 2.2), dash, 0.45)
+            seg = [bt[-1]] + pp
+            _pline(seg, "#f59e0b", 3.2, "", None)
+            out.append('<circle cx="%.1f" cy="%.1f" r="3.4" fill="#f59e0b" stroke="#fff" stroke-width="1.2"><title>paper starts %s</title></circle>' % (X(pf), Y(bt[-1][1]), paper_all or pf))
+            out.append('<circle cx="%.1f" cy="%.1f" r="3.4" fill="#f59e0b"/>' % (X(pp[-1][0]), Y(pp[-1][1])))
+            endcol = "#f59e0b"
+        else:
+            _pline(p, s["color"], s.get("w", 2.2), dash, None)
+            lx, ly = X(p[-1][0]), Y(p[-1][1])
+            out.append('<circle cx="%.1f" cy="%.1f" r="3.2" fill="%s"/>' % (lx, ly, s["color"]))
+            endcol = s["color"]
         lx, ly = X(p[-1][0]), Y(p[-1][1])
-        out.append('<circle cx="%.1f" cy="%.1f" r="3.2" fill="%s"/>' % (lx, ly, s["color"]))
         if s.get("label", True):
-            ends.append([ly, s["color"], html.escape(s["name"]) + " " + FMT(p[-1][1], 1)])
+            ends.append([ly, endcol, html.escape(s["name"]) + " " + FMT(p[-1][1], 1) + (" (paper)" if (pf and bt and pp) else "")])
         for d, v in p[::max(1, len(p) // 40)]:
             out.append('<circle cx="%.1f" cy="%.1f" r="4" fill="transparent"><title>%s %s: %s</title></circle>' % (X(d), Y(v), html.escape(s["name"]), d, FMT(v, 2)))
     ends.sort(key=lambda e: e[0])
@@ -600,9 +624,18 @@ def outlook_sleeve_cards(klass):
                    '<td class="note">' + html.escape(role) + '</td></tr>')
         daily = v.get("daily") or []
         pts = [(d, round(val - 100, 2)) for d, val in daily]
-        chart = svg_lines([{"name": name, "color": ROYAL, "pts": pts, "label": False}], height=190, width=940, pad_r=24)
         p = (pb.get("sleeves") or {}).get(name) or {}
         praw = p.get("rows") or []
+        pf_ = None
+        _pp = [(r[0], round(r[1] or 0.0, 2)) for r in praw if r and r[0]]
+        if _pp and pts:
+            anch = str(_pp[0][0] or pb.get("start") or "2026-12-21")
+            bt_ = [x for x in pts if x[0] < anch]
+            base_lvl = bt_[-1][1] if bt_ else 0.0
+            ex_ = [(d, base_lvl + pv_) for d, pv_ in _pp if d >= anch]
+            if ex_:
+                pts, pf_ = bt_ + ex_, anch
+        chart = svg_lines([{"name": name, "color": ROYAL, "pts": pts, "label": False, "paper_from": pf_}], height=190, width=940, pad_r=24)
         peq = praw[-1][2] if praw else None
         pamt = (peq - 10000.0) if peq is not None else None
         ppct = ((peq / 10000.0 - 1) * 100) if peq is not None else None
@@ -1206,11 +1239,23 @@ def main():
                 continue
             base = wk[0][1]
             short = a["name"].replace("anchor", "A").split("_")[0]
-            series.append(dict(name=short, color=cols[i % len(cols)], pts=[(d, (v / base - 1) * 100) for d, v in wk]))
+            pts_ = [(d, (v / base - 1) * 100) for d, v in wk]
+            pf_ = None
+            _ap = (load(ANCHORS_PAPER) or {}).get("anchors") or {}
+            _pa = _ap.get(a.get("name")) or {}
+            _arows = _pa.get("rows") or []
+            if _arows:
+                anch = str(_arows[0].get("date") or (load(ANCHORS_PAPER) or {}).get("start") or "2026-12-23")
+                bt_ = [x for x in pts_ if x[0] < anch]
+                base_lvl = bt_[-1][1] if bt_ else 0.0
+                ex_ = [(r["date"], base_lvl + (r.get("ret_pct") or 0)) for r in _arows if r.get("date", "") >= anch]
+                if ex_:
+                    pts_, pf_ = bt_ + ex_, anch
+            series.append(dict(name=short, color=cols[i % len(cols)], pts=pts_, paper_from=pf_))
         all_dates = sorted(set(d for s in series for d, _ in s["pts"]))
         series.append(dict(name="SPY", color=SPY_C, dash=True, pts=norm_bench(bm.get("spy", []), common, all_dates)))
         series.append(dict(name="QQQ", color=QQQ_C, dash=True, pts=norm_bench(bm.get("qqq", []), common, all_dates)))
-        series_abs = [dict(name=x["name"], color=x["color"], pts=abs_from_pct(x["pts"], 100), dash=x.get("dash")) for x in series]
+        series_abs = [dict(name=x["name"], color=x["color"], pts=abs_from_pct(x["pts"], 100), dash=x.get("dash"), paper_from=x.get("paper_from")) for x in series]
         anc_chart = pair_charts(series, series_abs, 100)
         rows_html = ""
         for a in A:
@@ -1390,7 +1435,16 @@ def main():
                 if not wk:
                     continue
                 base = wk[0][1]
-                series.append(dict(name=nm, color=col, pts=[(d, (v / base - 1) * 100) for d, v in wk]))
+                pts_ = [(d, (v / base - 1) * 100) for d, v in wk]
+                pf_ = None
+                if ps:
+                    anch = str((pap or {}).get("start") or "2026-12-21")
+                    al = (((pap or {}).get("allocations") or {}).get(pkey(nm))) or 10000.0
+                    bt_ = [x for x in pts_ if x[0] <= anch]
+                    ex_ = [(d, bt_[-1][1] + v / al * 100) for d, v in ps if d > anch] if bt_ else []
+                    if ex_:
+                        pts_, pf_ = bt_ + ex_, anch
+                series.append(dict(name=nm, color=col, pts=pts_, paper_from=pf_))
                 rows_html += ('<tr><td>' + html.escape(nm) + '</td><td class="note">' + st.get("start", "") + ' → ' + st.get("end", "") + '</td>'
                               '<td class="num ' + cls(st.get("total")) + '">' + pct(st.get("total")) + '</td>'
                               '<td class="num ' + cls(st.get("total")) + '">' + (("+" if (st.get("total") or 0) >= 0 else "-") + "$" + format(abs(10000 * (st.get("total") or 0) / 100), ",.0f")) + '</td>'
@@ -1402,10 +1456,10 @@ def main():
             all_dates = sorted(set(d for x in series for d, _ in x["pts"]))
             series.append(dict(name=bench_lbl, color=BTC_C if bench_key == "btc" else SPY_C, dash=True,
                                pts=norm_bench(bm.get(bench_key, []), common, all_dates)))
-            absx = [dict(name=x["name"], color=x["color"], pts=abs_from_pct(x["pts"], 100), dash=x.get("dash")) for x in series]
+            absx = [dict(name=x["name"], color=x["color"], pts=abs_from_pct(x["pts"], 100), dash=x.get("dash"), paper_from=x.get("paper_from")) for x in series]
             return ('<div class="card" style="border-left:6px solid ' + accent + '"><h2>' + title + '</h2>'
                     + brief_html +
-                    '<p class="desc">Backtest stats plus the forward paper book from ' + str((pap or {}).get("start", "—")) + ' ($10k per sleeve, daily closing marks; Paper P&amp;L = latest mark, — if no mark yet). Daily closes; pair sleeve gross of costs and borrow. All curves rebased at ' + str(common) + '.</p>'
+                    '<p class="desc">Backtest stats plus the forward paper book from ' + str((pap or {}).get("start", "—")) + ' ($10k per sleeve, daily closing marks; Paper P&amp;L = latest mark, — if no mark yet). Charts: dim line = backtest, <b style="color:#b45309">amber = forward paper</b> (simulated $10k per sleeve, from the paper start marked by the dashed line). Daily closes; pair sleeve gross of costs and borrow. All curves rebased at ' + str(common) + '.</p>'
                     + pair_charts(series, absx, 100)
                     + '<div class="tablewrap"><table><thead><tr><th>Sleeve</th><th>Window</th><th class="num">Total</th><th class="num">P&amp;L on $10k</th><th class="num">Paper P&amp;L</th><th class="num">CAGR</th><th class="num">Max DD</th><th class="num">Vol</th><th class="num">Sharpe</th><th>Note</th></tr></thead><tbody>'
                     + rows_html + '</tbody></table></div></div>')
@@ -1978,6 +2032,7 @@ __MD_TRADES__
 <h2>Method &amp; notes</h2>
 <div class="foot">
 <b>Groups:</b> equity books and crypto books are reported separately — no combined cross-asset total.<br>
+<b>Chart colours:</b> dim line = backtest, <b style="color:#b45309">amber line + dashed vertical = forward paper</b> (simulated per-strategy allocation from the paper anchor — 2026-12-21 for the neutral sleeves, 2027 sleeves and anchors, each marked on daily closes; books that were already running before the anchor — 0DTE, CryptoTrade, Meteora — show their full paper curve as-is).<br>
 <b>Crypto:</b> day PnL = change in marked equity (includes unrealized); realized is cumulative over closed trades. Benchmark: BTC and SOL from the first mark date.<br>
 <b>0DTE:</b> contract marks are Black-Scholes on the replayed session (VIX close as vol), not a real fill. Equity is a step series — flat on days with no trade. Benchmark: SPY and QQQ from the first trade date.<br>
 <b>Meteora:</b> weekly marks (Sunday), net = fees − divergence (IL) net of costs; NAV stepped daily for charting only. Benchmark: BTC and SOL from the first week.<br>
