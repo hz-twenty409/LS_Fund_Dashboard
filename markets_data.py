@@ -51,6 +51,24 @@ def yahoo(sym, rng="1y", interval="1d"):
         except Exception as e:
             last = e
             time.sleep(6 + 4 * attempt)
+    # backup: Stooq daily CSV (plain US tickers only)
+    try:
+        if sym.isalpha():
+            req = urllib.request.Request("https://stooq.com/q/d/l/?s=" + sym.lower() + ".us&i=d",
+                                         headers={"User-Agent": UA})
+            txt = urllib.request.urlopen(req, timeout=30).read().decode("utf-8", "ignore")
+            rows = []
+            for line in txt.strip().splitlines()[1:]:
+                parts = line.split(",")
+                if len(parts) >= 5 and parts[4] not in ("", "N/A"):
+                    try:
+                        rows.append([parts[0], float(parts[4])])
+                    except Exception:
+                        pass
+            if len(rows) > 20:
+                return rows[-260:]
+    except Exception as e:
+        last = e
     raise last
 
 

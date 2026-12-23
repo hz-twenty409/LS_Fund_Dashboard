@@ -64,9 +64,17 @@ def get_benchmarks():
             ts = r["timestamp"]
             cl = r["indicators"]["quote"][0]["close"]
             out[sym] = [[datetime.datetime.fromtimestamp(t, tz=TZ).date().isoformat(), c] for t, c in zip(ts, cl) if c is not None]
-        for sym, cid in (("btc", "bitcoin"), ("sol", "solana")):
-            j = fetch_json("https://api.coingecko.com/api/v3/coins/" + cid + "/market_chart?vs_currency=usd&days=365&interval=daily")
-            out[sym] = [[datetime.datetime.fromtimestamp(p[0] / 1000, tz=TZ).date().isoformat(), p[1]] for p in j["prices"]]
+        for sym, cid, bsym in (("btc", "bitcoin", "BTCUSDT"), ("sol", "solana", "SOLUSDT")):
+            try:
+                j = fetch_json("https://api.coingecko.com/api/v3/coins/" + cid + "/market_chart?vs_currency=usd&days=365&interval=daily")
+                out[sym] = [[datetime.datetime.fromtimestamp(p[0] / 1000, tz=TZ).date().isoformat(), p[1]] for p in j["prices"]]
+            except Exception as e1:
+                try:
+                    kl = fetch_json("https://api.binance.com/api/v3/klines?symbol=" + bsym + "&interval=1d&limit=365")
+                    out[sym] = [[datetime.datetime.fromtimestamp(k[0] / 1000, tz=TZ).date().isoformat(), float(k[4])] for k in kl]
+                    print("benchmark backup (binance)", sym)
+                except Exception as e2:
+                    print("WARN benchmark crypto", sym, str(e1)[:60], str(e2)[:60])
         out["fetched"] = TODAY
         BENCH_CACHE.parent.mkdir(parents=True, exist_ok=True)
         BENCH_CACHE.write_text(json.dumps(out))
@@ -1437,9 +1445,29 @@ def main():
     sent = get_sentiment()
     md = load(MD_CACHE)
 
+    iq = load(WS / "memory/market/intraday.json")
+    iq_ts = None
+    try:
+        iq_ts = datetime.datetime.fromisoformat(str(iq.get("ts")))
+        if iq_ts.tzinfo is None:
+            iq_ts = iq_ts.replace(tzinfo=TZ)
+        if abs((datetime.datetime.now(TZ) - iq_ts).total_seconds()) > 4 * 3600:
+            iq = {}
+    except Exception:
+        iq = {}
+
     def mk_tape(pairs):
         parts = []
         for nm, pts in pairs:
+            q = (iq.get("quotes") or {}).get(nm)
+            if q and q.get("price"):
+                last = q.get("price")
+                chg = q.get("pct")
+                cc = "pos" if (chg or 0) > 0 else ("neg" if (chg or 0) < 0 else "")
+                ch = (' <span class="' + cc + '">' + ('+' if (chg or 0) > 0 else '') + format(chg, '.2f') + '%</span>') if chg is not None else ''
+                val = format(last, ',.2f') if last >= 1000 else format(last, '.2f')
+                parts.append('<span>' + nm + ' <b>' + val + '</b>' + ch + ' <span class="tmuted">live</span></span>')
+                continue
             if not pts:
                 continue
             last = pts[-1][1]

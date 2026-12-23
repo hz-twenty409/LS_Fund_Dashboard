@@ -63,15 +63,18 @@ def fetch_cboe():
             continue
         d, cp, k = p
         rec = out.setdefault((d, k), {"call_vol": 0.0, "put_vol": 0.0, "call_oi": 0.0, "put_oi": 0.0,
-                                      "civ": 0.0, "piv": 0.0})
+                                      "civ": 0.0, "piv": 0.0, "cde": 0.0, "pde": 0.0,
+                                      "cga": 0.0, "pga": 0.0})
         if cp == "C":
             rec["call_vol"] = max(rec["call_vol"], _num(o.get("volume")))
             rec["call_oi"] = max(rec["call_oi"], _num(o.get("open_interest")))
             rec["civ"] = max(rec["civ"], _num(o.get("iv")) * 100.0)
+            rec["cde"] = _num(o.get("delta")); rec["cga"] = _num(o.get("gamma"))
         else:
             rec["put_vol"] = max(rec["put_vol"], _num(o.get("volume")))
             rec["put_oi"] = max(rec["put_oi"], _num(o.get("open_interest")))
             rec["piv"] = max(rec["piv"], _num(o.get("iv")) * 100.0)
+            rec["pde"] = _num(o.get("delta")); rec["pga"] = _num(o.get("gamma"))
     return out, (raw or {}).get("timestamp")
 
 
@@ -223,6 +226,28 @@ def compute(raw, today=None, cboe=None):
     }
 
 
+
+
+def raw_from_cboe(cboe, spot):
+    """Fallback payload when maximum-pain is unreachable: build the same straddle row shape from CBOE."""
+    if not cboe or not spot:
+        return None
+    rows = []
+    for (d, k), rec in cboe.items():
+        if (rec.get("call_oi") or 0) + (rec.get("put_oi") or 0) <= 0 and (rec.get("call_vol") or 0) + (rec.get("put_vol") or 0) <= 0:
+            continue
+        ot = "SPY" + d.strftime("%y%m%d") + "C" + ("%08d" % int(round(k * 1000)))
+        rows.append({"ot": ot,
+                     "coi": rec.get("call_oi") or 0, "poi": rec.get("put_oi") or 0,
+                     "cv": rec.get("call_vol") or 0, "pv": rec.get("put_vol") or 0,
+                     "civ": rec.get("civ") or 0, "piv": rec.get("piv") or 0,
+                     "cde": rec.get("cde") or 0, "pde": rec.get("pde") or 0,
+                     "cga": rec.get("cga") or 0, "pga": rec.get("pga") or 0})
+    if not rows:
+        return None
+    return {"source": "CBOE delayed (fallback)", "stock": "SPY", "stockPrice": spot,
+            "createdOn": datetime.datetime.now(TZ).isoformat(timespec="seconds"), "straddles": rows}
+
 def refresh(save=True):
     cboe = None
     cboe_ts = None
@@ -237,6 +262,20 @@ def refresh(save=True):
         out["cboe_strikes"] = len(cboe or {})
     except Exception as e:
         out = {"ok": False, "error": str(e)[:200], "fetched": datetime.datetime.now(TZ).isoformat(timespec="seconds"), "source": "maximum-pain.com option chain (Schwab data) + CBOE delayed quotes for volume"}
+        # backup: build the chain from CBOE alone (spot from the intraday quotes file)
+        try:
+            iq = json.loads((WS / "memory/market/intraday.json").read_text())
+            spot_fb = float((iq.get("quotes") or {}).get("SPY", {}).get("price") or 0)
+            raw_fb = raw_from_cboe(cboe, spot_fb)
+            if raw_fb:
+                out2 = compute(raw_fb, cboe=cboe)
+                out2["cboe_ts"] = cboe_ts
+                out2["cboe_strikes"] = len(cboe or {})
+                out2["source"] = "CBOE delayed quotes (backup: maximum-pain unreachable)"
+                out2["fallback"] = True
+                out = out2
+        except Exception as e2:
+            print("WARN cboe fallback", str(e2)[:120])
     if save:
         try:
             CACHE.parent.mkdir(parents=True, exist_ok=True)

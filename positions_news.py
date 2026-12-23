@@ -78,12 +78,17 @@ def main():
     seen = set()
     out = []
     for cat, q, cap in QUERIES:
-        url = ("https://news.google.com/rss/search?q=" + urllib.parse.quote(q)
-               + "&hl=en-US&gl=US&ceid=US:en")
-        try:
-            x = get(url)
-        except Exception as e:
-            print("WARN", cat, str(e)[:60])
+        qq = urllib.parse.quote(q)
+        urls = ["https://news.google.com/rss/search?q=" + qq + "&hl=en-US&gl=US&ceid=US:en",
+                "https://www.bing.com/news/search?q=" + qq + "&format=rss&mkt=en-US"]
+        x = None
+        for u in urls:
+            try:
+                x = get(u)
+                break
+            except Exception as e:
+                print("WARN", cat, str(e)[:60])
+        if not x:
             continue
         got = 0
         for it in parse_items(x):
