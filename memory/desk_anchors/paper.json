@@ -1,0 +1,91 @@
+{
+ "start": "2026-12-23",
+ "capital": 10000.0,
+ "updated": "2026-12-23",
+ "anchors": {
+  "anchor1_theme": {
+   "label": "A1 Thematic AI capex L/S",
+   "long_gross": 1,
+   "short_gross": 0.5,
+   "longs": {
+    "NVDA": 0.25,
+    "TSM": 0.25,
+    "AVGO": 0.25,
+    "ASML": 0.25
+   },
+   "shorts": {
+    "CRWV": 0.15,
+    "BRUN": 0.15,
+    "NBIS": 0.1,
+    "APLD": 0.1
+   },
+   "rows": [
+    {
+     "date": "2026-12-22",
+     "ret_pct": 0.0,
+     "equity": 10000.0
+    }
+   ],
+   "equity": 10000.0,
+   "ret_pct": 0.0
+  },
+  "anchor2_quality": {
+   "label": "A2 Quality long / junk short",
+   "long_gross": 1,
+   "short_gross": 0.5,
+   "longs": {
+    "V": 0.25,
+    "MA": 0.25,
+    "COST": 0.25,
+    "MSFT": 0.25
+   },
+   "shorts": {
+    "M": 0.34,
+    "KSS": 0.33,
+    "BBWI": 0.33
+   },
+   "rows": [
+    {
+     "date": "2026-12-22",
+     "ret_pct": 0.0,
+     "equity": 10000.0
+    }
+   ],
+   "equity": 10000.0,
+   "ret_pct": 0.0
+  },
+  "anchor3_130_30": {
+   "label": "A3 130/30 core",
+   "long_gross": 1.3,
+   "short_gross": 0.3,
+   "longs": {
+    "NVDA": 0.3,
+    "MSFT": 0.3,
+    "COST": 0.25,
+    "V": 0.25,
+    "MA": 0.2
+   },
+   "shorts": {
+    "F": 0.4,
+    "CCL": 0.3,
+    "KSS": 0.3
+   },
+   "rows": [
+    {
+     "date": "2026-12-22",
+     "ret_pct": 0.0,
+     "equity": 10000.0
+    }
+   ],
+   "equity": 10000.0,
+   "ret_pct": 0.0
+  }
+ },
+ "spy": [
+  {
+   "date": "2026-12-22",
+   "equity": 10000.0
+  }
+ ],
+ "spy_ret_pct": 0.0
+}

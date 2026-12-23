@@ -171,4 +171,5 @@ def main():
     for s in out["anchors"]:
         print(s["name"], s["start"], "->", s["end"], "tot %.1f%%" % s["total"], "mdd %.1f%%" % s["mdd"], "sharpe %.2f" % s["sharpe"], "SPY %.1f%%" % s.get("ret_SPY", 0))
 
-main()
+if __name__ == "__main__":
+    main()

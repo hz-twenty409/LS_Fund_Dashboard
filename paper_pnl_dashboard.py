@@ -22,6 +22,7 @@ THEME_DIR = WS / "memory/theme_paper"
 THEME_CFG = THEME_DIR / "config.json"
 THEME_LEDGER = THEME_DIR / "ledger.jsonl"
 ANCHORS = WS / "memory/desk_anchors/backtest.json"
+ANCHORS_PAPER = WS / "memory/desk_anchors/paper.json"
 DESK_LS = WS / "memory/desk_ls/paper.json"
 NEUTRAL = WS / "memory/neutral/backtest.json"
 NEUTRAL_PAPER = WS / "memory/neutral/paper.json"
@@ -1236,6 +1237,22 @@ def main():
                     '<div class="note">A1 is short the neocloud/leveraged-capex basket — this is where the design risk lives (short squeeze/crowding); A2/A3 carry market beta, not market-neutral.</div></div>')
     else:
         anc_html = '<div class="card sub"><h2>Long/short desk anchors</h2><div class="empty">backtest not built yet</div></div>'
+    ancp = load(ANCHORS_PAPER)
+    if ancp and ancp.get("anchors"):
+        pr = ""
+        for nm, a in ancp["anchors"].items():
+            rows = a.get("rows") or []
+            last = rows[-1] if rows else {}
+            pr += ('<tr><td>' + html.escape(str(a.get("label") or nm)) + '</td><td class="note">' + html.escape(str(ancp.get("start"))) + ' &rarr; '
+                   + html.escape(str(last.get("date", ""))) + '</td>'
+                   + '<td class="num">' + format(a.get("equity", 0), ",.2f") + '</td>'
+                   + '<td class="num ' + cls(a.get("ret_pct")) + '">' + pct(a.get("ret_pct")) + '</td>'
+                   + '<td class="num ' + cls(ancp.get("spy_ret_pct")) + '">' + pct(ancp.get("spy_ret_pct")) + '</td>'
+                   + '<td class="num">' + str(len(rows)) + '</td></tr>')
+        anc_html += ('<div class="card sub"><h2>Long/short desk anchors &mdash; paper book (forward, 10k each)</h2>'
+                     '<p class="desc">Forward paper from ' + html.escape(str(ancp.get("start"))) + ': same baskets and daily rebalance as the backtest above, marked on daily closes (memory/desk_anchors/paper.json, updated each refresh). No costs or borrow, same as the backtest.</p>'
+                     '<div class="tablewrap"><table><thead><tr><th>Anchor</th><th>Window</th><th class="num">Equity</th><th class="num">Paper P&amp;L</th><th class="num">SPY same window</th><th class="num">Marks</th></tr></thead><tbody>'
+                     + pr + '</tbody></table></div></div>')
 
     # ---- theme block
     if t_eq:
@@ -1950,7 +1967,7 @@ __MD_TRADES__
 <b>0DTE:</b> contract marks are Black-Scholes on the replayed session (VIX close as vol), not a real fill. Equity is a step series — flat on days with no trade. Benchmark: SPY and QQQ from the first trade date.<br>
 <b>Meteora:</b> weekly marks (Sunday), net = fees − divergence (IL) net of costs; NAV stepped daily for charting only. Benchmark: BTC and SOL from the first week.<br>
 <b>Theme paper:</b> long AI/semi sleeve hedged with a 40% QQQ short notional, 100k base, daily marks from Yahoo closes, benchmark SMH.<br>
-<b>Desk anchors:</b> illustrative backtest with stated baskets (see <code>memory/desk_anchors/config.json</code>), daily rebalanced, gross of costs and borrow. Not a paper trade yet.<br>
+<b>Desk anchors:</b> illustrative backtest with stated baskets (see <code>memory/desk_anchors/config.json</code>), daily rebalanced, gross of costs and borrow; forward paper book from 2026-12-23 (10k each, daily marks).<br>
 <b>Regime headlines:</b> equity = SPY vs 200d MA + 20d vol percentile; crypto = BTC vs 200d MA + vol percentile; exposure scalar 1.0/0.5/0.2 (R1/R2/R3).<br>
 <b>Sentiment:</b> CNN Fear &amp; Greed (equities) and alternative.me (crypto), cached daily; VIX from Yahoo (^VIX) close.<br>
 <b>News:</b> Google News RSS by category (equities, Fed/rates, inflation, volatility, commodities, crypto), 3-day window, deduped; refreshed each build.<br>
