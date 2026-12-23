@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
 # serve_dashboard.sh — ensure the strategy dashboard is served and publicly reachable.
-# Durable path: systemd user units paper-dash.service (http.server :8899) and paper-dash-tunnel.service.
+# Durable path: systemd user units paper-dash.service (http.server :8899), paper-dash-tunnel.service,
+# and paper-dash-local.service (http.server :8901, 127.0.0.1 only - the laptop-boot localhost URL).
 # Quick-tunnel hostnames change on restart; the current URL is in memory/market/dashboard_url.txt.
 set -uo pipefail
 WS=/home/hanzhong/.openclaw/workspace
 URLFILE="$WS/memory/market/dashboard_url.txt"
-systemctl --user enable --now paper-dash.service paper-dash-tunnel.service >/dev/null 2>&1 || true
+systemctl --user enable --now paper-dash.service paper-dash-tunnel.service paper-dash-local.service >/dev/null 2>&1 || true
 for i in $(seq 1 40); do
   U=$(head -1 "$URLFILE" 2>/dev/null || true)
   if [ -n "$U" ]; then

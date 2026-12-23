@@ -11,7 +11,7 @@ Caveats are recorded per sleeve: gross of costs/borrow, daily-rebalanced weights
 no options/IV data (EQ2 proxy), coupons/credit spreads excluded (EQ3), basis ignored (CR2).
 """
 import json, math, pathlib, statistics, sys, time, urllib.request
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 
 WS = pathlib.Path("/home/hanzhong/.openclaw/workspace")
 DIR = WS / "memory" / "outlook_2027"
@@ -58,19 +58,44 @@ UA_YAHOO = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Apple
 
 
 def yahoo_daily(sym, rng="3y"):
-    u = "https://query1.finance.yahoo.com/v8/finance/chart/" + sym + "?range=" + rng + "&interval=1d"
-    req = urllib.request.Request(u, headers=UA_YAHOO)
-    j = json.loads(urllib.request.urlopen(req, timeout=20).read())
+    last_err = None
+    j = None
+    for host in ("query1.finance.yahoo.com", "query2.finance.yahoo.com"):
+        u = "https://" + host + "/v8/finance/chart/" + sym + "?range=" + rng + "&interval=1d"
+        try:
+            j = json.loads(urllib.request.urlopen(urllib.request.Request(u, headers=UA_YAHOO), timeout=20).read())
+            break
+        except Exception as e:
+            last_err = e
+    if j is None:
+        raise last_err
     res = j["chart"]["result"][0]
     ts, cl = res["timestamp"], res["indicators"]["quote"][0]["close"]
-    return [[time.strftime("%Y-%m-%d", time.gmtime(t)), round(float(c), 4)] for t, c in zip(ts, cl) if c is not None]
+    rows = [[time.strftime("%Y-%m-%d", time.gmtime(t)), round(float(c), 4)] for t, c in zip(ts, cl) if c is not None]
+    # Yahoo sometimes returns the newest daily bar with a null close while meta still
+    # carries the settled session price (seen 2026-12-22: bar null, meta 76.12 @ 16:00 ET).
+    meta = res.get("meta") or {}
+    mts, mpx = meta.get("regularMarketTime"), meta.get("regularMarketPrice")
+    if mts and mpx and ts:
+        mday = time.strftime("%Y-%m-%d", time.gmtime(mts))
+        if time.strftime("%Y-%m-%d", time.gmtime(ts[-1])) == mday and (not rows or rows[-1][0] < mday):
+            rows.append([mday, round(float(mpx), 4)])
+    return rows
 
 
 def refresh_equity_extra():
     """Nightly refresh of the extra equity tickers (Yahoo). Keeps old rows on failure."""
     f = DIR / "eq_prices_extra.json"
     cache = load(f, {}) or {}
-    if cache.get("as_of") == TODAY and cache.get("rows"):
+    # Refresh whenever the cache lacks the latest completed US close. A bare
+    # "as_of == TODAY" guard froze stale rows all day when the first run of the
+    # day happened before that evening's close landed (EQ4-EQ7 stuck at 12-21).
+    def _last_date(rows_):
+        ds = [r[0] for v in rows_.values() for r in v if r and r[0]]
+        return max(ds) if ds else ""
+    _now_us = datetime.now(timezone(timedelta(hours=-5)))
+    _want = ((_now_us.date() if _now_us.hour >= 18 else _now_us.date() - timedelta(days=1))).isoformat()
+    if cache.get("rows") and _last_date(cache["rows"]) >= _want:
         return cache["rows"]
     rows = dict(cache.get("rows") or {})
     syms = ["HYG", "LQD", "JAAA", "IGV", "MCO", "SPGI", "PYPL", "FIS", "GPN", "LLY", "GE", "MSI", "JPM", "V", "QQQ"]
