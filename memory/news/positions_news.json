@@ -1,7 +1,63 @@
 {
- "fetched": "2026-12-22 23:30 SGT",
+ "fetched": "2026-12-23 08:48 SGT",
  "kind": "regime",
  "items": [
+  {
+   "category": "Crypto",
+   "ticker": "Crypto",
+   "title": "Crypto Market Today, Dec. 22: Bitcoin Climbs 10%, Zcash Surges Nearly 20% as Anthropic Releases New Crypto Security Research - Nasdaq",
+   "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOUDJnN09lbzQybjJiT0poZ1BtR0F1c3gwc25pX0xEVUh1dW9VU0IwdVVLTHQxbDdvSTZZTURXaFdDQnVBQ0ZkREpKLXBncE9qZG5rZFFfTTBvWnZ4RkJDTWNFMjIwbmxvWjljVFlYd3d5RjV4ejNWbEpZWTdvZDAtREpLemhoVGk4aThlMzRXMzdPMmtCejVzZVpjRnhCc3V0TU9uV1hibTdEM2VTWThPOTdlbWFpRnpvd2RMLW1rOA?oc=5",
+   "source": "news.google.com",
+   "published": "2026-12-23 07:09"
+  },
+  {
+   "category": "Crypto",
+   "ticker": "Crypto",
+   "title": "ADX Lists Its First Bitcoin and Ethereum ETFs Through Grayscale Cross-Listings - Arageek",
+   "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOSVpjYXVxQXNjalNLVy1ra0l0a2M5ME9ZcE50aDRTWWdZUVNsVWhXcjZHWndzYnNsWW5neDhRZUdja0VyaHktRzV6M19NRlEtTDlkV0oyZXJHNTU4RWdPTE4wY25Vd0FwVk9HV25IUGFCbVIySnFEN3E4UnZGUUpqSVVMd1ZRWFBFdVVPNzRUUDlLT2ZBSXE1a2FnLWNlR0MtN0pacEFwRmo?oc=5",
+   "source": "news.google.com",
+   "published": "2026-12-23 06:59"
+  },
+  {
+   "category": "Commodities",
+   "ticker": "Commodities",
+   "title": "\"One disruption away\": Oil is plentiful, but the refined market could tighten again - Marketplace.org",
+   "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQRVkwR3QtUF9VZkxSU2lmdV90UHJSaHUxMS00TUVmQ2pibEwzVzI1b3dXSlQwcEZFTkozOU1ZUzhBSjBwd0RlbXI2WFNXMDJZRzZpbEhCUTdGUWJ1OUZhWm44ZGdtYWpUU29Pa1NWb3c4YnhaM2FHMkFhVk5uYVJrS1lFUzI2UFRXbm5KUWpkazQwUjlOU3N5bUNnQ0E3VEVUNFNEY21Ba2NzUQ?oc=5",
+   "source": "news.google.com",
+   "published": "2026-12-23 06:05"
+  },
+  {
+   "category": "Equities",
+   "ticker": "Equities",
+   "title": "Stock market today: Dow, S&P 500, Nasdaq slip as Nvidia leads chip stocks lower - Yahoo Finance",
+   "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPb25WeWRqVV9yWjlCWERUVy1YRUlrWk5VOTZSWnpSRnE1eHRfM195Ti0tNl9OTHJLcE5Vd3hCd1B5cFE1NTRRVFowR3NQVTN1d0dFU1FjWDF6bkxkWDVRVUs4bmpCRXM2YnJXTGtkOXdpU2d0aGdTVmFQaWNwSkg4SUV6c3dDbHRMQ29TcXI5WjZpWDA0WGtaN0FmRXlNdlNSQ1ZZeC1uTDRMRlhzd1l1R0FuUlE1eVRhMmpUb0g4QQ?oc=5",
+   "source": "news.google.com",
+   "published": "2026-12-23 05:45"
+  },
+  {
+   "category": "Crypto",
+   "ticker": "Crypto",
+   "title": "Coinbase Accelerates Quantum Defense Plans for Bitcoin, Ethereum and Solana - TradingView",
+   "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNWUhFOFd5MW1ib2JYTXlvNFdka1ZvY0pEZWxVVndWazJraWZyazVyX1U5Y0Y0WVBEb2VyMjZRMVBnNlFUV1NpT0MyVEhpRG5KR1J4VFJIWm5nNjB1WGZIRk5PWUExZ0dMTnlEcGFZT0lfeTRjZ3o3SFBtWUppcFprbFZiM1RsTC1oemNVSXdUTkJZRUJVUzhvWkhpV050UU5NYzlwXzIzTWdqUHo0VlV0cFVjbFpUU3lqekJVV2hDSVN3ejNnLVUyWU80b3U?oc=5",
+   "source": "news.google.com",
+   "published": "2026-12-23 04:46"
+  },
+  {
+   "category": "Crypto",
+   "ticker": "Crypto",
+   "title": "Crypto Analysis: Is Selling Pressure Back in Control? - www.stonex.com",
+   "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQWktUSTA2QWd3T2I3c0pnanRabEVPbTBDTVBCOFZWOHFyb21yNWZ4RzhUc2NiUjdRR3lKUjNYRURtXzdWdlVHZ2hKNDBuVGt0TUEyYk1mT3M5UmljcXQ2ekJNWFZab2xQamxidXpVcmFuUGEwRTdpZjhIZE1Pa0N1Q2VUMkItLWZqdHNJZDItZmljRUFMbFdwbzc4WlRJUWYx?oc=5",
+   "source": "news.google.com",
+   "published": "2026-12-23 04:32"
+  },
+  {
+   "category": "Rates",
+   "ticker": "Rates",
+   "title": "Trump urges Federal Reserve to lower interest rates to boost economy - Fox Business",
+   "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5aN1ZkMTRvQS1fNXh4b0c1SkNCT0ZhZUxFdUtySkI0ejZCUEZkTW5abGJ5OTBqOXVNczdvZ0RsMmg0a2tSQWE2ZHhZZWdaMmpyUEZWQ2Q5RkFYRDA?oc=5",
+   "source": "news.google.com",
+   "published": "2026-12-23 02:52"
+  },
   {
    "category": "Crypto",
    "ticker": "Crypto",
@@ -9,22 +65,6 @@
    "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQZlNNeWUyaksyZnpMVVBONzAzOUlWVlJVRS1vRXBPNGxhZTQtWnMtc0Rtb2xpMzVqSE1kWTNXZ1hGVno1WGs4UnBXUjdVOTBuRnFrckpnelpIZmw3SkplYUtudFNkdmFFbDZxWXpkWk5CeU9EMy00Y2dCX3VMLTRVUVFHT2pFZDF4SzlvbExVVWtJVFpxTHFMTEVuclVtZG5uVTZhLUo1Mk1tNURuM1A0?oc=5",
    "source": "news.google.com",
    "published": "2026-12-22 23:19"
-  },
-  {
-   "category": "Crypto",
-   "ticker": "Crypto",
-   "title": "Daiwa Securities to launch institutional crypto trading in 2027, eyes spot ETF wave - Cryptonews.net",
-   "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBQalNpZU1DYkdVTUxoY190ZUVoWDZMMFVqV1VCTHEyVmFvRGtOeXhmRFpmaXlHd24zcnU0cVpidXRJZnpZNU1MSER4Q2JBN21ZbGYyU3ZERQ?oc=5",
-   "source": "news.google.com",
-   "published": "2026-12-22 21:57"
-  },
-  {
-   "category": "Equities",
-   "ticker": "Equities",
-   "title": "Stock Market Today: Nasdaq, S&P 500 Futures Slide as Chip Stocks Plunge After Congress Approves Bills to Curb Exports - Investopedia",
-   "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPQnFURTNVSkx6MzBmTGktNl9wZ2FRc0VGbldBa0hab29aQUlWajRkdl9FVnpFM3hMakMwYXE2Q1hvaFY1cG5nMTNUZlRmM2hVRDIySkJ5NkRtQmhSaVlrck1RdHpMVWNaNzZGNHNXY3g2OEdtYjdMWWV6eTNfNlJVOGdXZ1M5SHc5cU8yUEs3d3ZxM0ZYbGlIaGFB?oc=5",
-   "source": "news.google.com",
-   "published": "2026-12-22 21:37"
   },
   {
    "category": "Volatility",
@@ -41,46 +81,6 @@
    "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOMTVrTHRHa014dG13al9odFAta1ZITGE2M3Ftd2EwZzh1TUxtNE9hS1I3a1lSWV9VLTdULXVOaU9vNnExZEwzSzJhTXRsYk5SRVo2TWh1anNPSmRiUWVhRzBRQ3hURDdaRFEyT1lBaUJaTFlUS05XOHhpYklSUHZOZnh3RWNBMndoVUdGcUlkT3FlS2tNN2JMQ2FTMF9Rd21pUjZRcGluSTMzV3VHcUNseVYzLXkzLXpVbUtUZjBpbWNwWU9veVNjZnZB?oc=5",
    "source": "news.google.com",
    "published": "2026-12-22 06:58"
-  },
-  {
-   "category": "Equities",
-   "ticker": "Equities",
-   "title": "S&P 500 rises for a fourth session as tech stocks extend rally - CNBC",
-   "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTFB3YnF4aldFRUQ3RzB6V25WQllKckpLclc1RWpxaVFPVEZHVjhueWpWbE45YWpsVjMxTWNpUG5NQjNsZVJtOEV3VVRXVkxPUWxTQWhLWGhoLXAxaVVPaVM5dTBtVWZVb0tWVzVEQ29BYlZUNWF5c3Q00gF8QVVfeXFMT3I0X1dLcUNnN1pRWWkyc3dvakRmMmlCWUd2MjhBY3hyb1hqcVk1d2lveTc0RThybVFkZXFXc1N2US1xczFINWhhQWZZX2ZyazR5SUxlVVV0a1BybzRjVHZjX2p2Z29ialhRTXlPdUNUeXdfMk5JaHdpejVzRg?oc=5",
-   "source": "news.google.com",
-   "published": "2026-12-22 04:11"
-  },
-  {
-   "category": "Crypto",
-   "ticker": "Crypto",
-   "title": "Bitcoin price above $45,000 today: Is there confirmed recovery in crypto markets? Here's what experts say\u2026 - Livemint",
-   "link": "https://news.google.com/rss/articles/CBMihAJBVV95cUxNZ29PSTJrS1plNkNxd0VzRjhhVWtVZkFUT0l6TmNBRnRvT3pHem9LOVZUbnBkQkloWk8yWmt6MXRyMVNpT3pQaXpNZUx2bVRVZXVzY3NZQlVQeWxqbElNZkc1TGEyVExfZUVYdzNLTTM5c1h4dGRBTE1xWjBhQmF5X2hLNGJUV05MaGtQaXJ3RkRqQXZQWXZlTDhCQ3g0QjROdm1EbFdJVENQdXczOVBqblRDbHhEUnJyWXJwa2JPdi1JZDFjYVk3WF9IOHc1OW1ON2NDZ294ZUVLWmdjTFR4NldrQ2oyb0RDcmYtTjBSZlNYWnBKQ291NXg2Q0xIbU9WSFhLVtIBigJBVV95cUxQcGRYSHJSSHZxNDcwekhTdHRscmFPUDNDVWR4UFh1aTFLQ3dKOUktOTVrNjRUdjhVUHFkX1V2MDJxZ2JGVWQ1U0pOTC1QVmZMRzJINkZ4RER4aWFPWXNGLTRFZ0VNcl9mZzBoQWotVV95bG9kTVo2cWNEc0pIRm15aEVHcngwSXlFcUtMazJsQlVSYUpoU19DR2NCX0VyTGc5TVV1NGNESGFUTGZtUXZPYVJUdzdhamtpeHpXNk9pTG5heDNhUEZqbnVFZXg4Q3RWb09NeUdjSlRBRjFQNHRiS3BDdFJGWHR0aTRGUm53UDMyUmVOYjJkcC1WTVBuRktYdmh0eDc2cldndw?oc=5",
-   "source": "news.google.com",
-   "published": "2026-12-21 18:15"
-  },
-  {
-   "category": "Rates",
-   "ticker": "Rates",
-   "title": "Interest Rate Hikes, Cuts, or a Pause? What to Expect from the US Fed in 2027 - Morningstar",
-   "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQVVRRR1BuMkZETXh5Zk83Qk14VzFHdmFzT001QWNhTHRsUVJ1cV9Ia2ZER1Q4WG9QQTNvX2g5RnZNZGFfcnkzTk95MWtQNGE1dTBmaVFaLTNYVVpMTFV4dnpxejZuS3dBeXd6a21sclkyMW9UR2ZnaGRDeU1SYm1zdV82Qk1wYUMxYlJ1clh0RzBfbmxrQlVqSGdHVWVWcHM0NXpqRQ?oc=5",
-   "source": "news.google.com",
-   "published": "2026-12-21 17:40"
-  },
-  {
-   "category": "Commodities",
-   "ticker": "Commodities",
-   "title": "Oil settles higher as Middle East attacks outweigh concerns about oversupply - Reuters",
-   "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQUHNlU3BuNXQ1OGE0LWNwOXEzVkR2Q210WF90RHFPaFkyOXFfM0pDZl9UMm1xeEFtczF2UWFmVHNkYUI0dDBPNURKOExSSG1BUXlXb0ZNc052WEtHV2dPYm9GWkNmclFKSURvSnBCWUVrX0lIZ0o0MXhvWFB6ZTRRX1k3WWM0SERsYXkzSi04WloydnNCc0hFRTdDdXkxdTBZZ2RCMEthdW1aX21hZFQwbC13?oc=5",
-   "source": "news.google.com",
-   "published": "2026-12-21 09:25"
-  },
-  {
-   "category": "Crypto",
-   "ticker": "Crypto",
-   "title": "How Much Ethereum or Solana Would You Need to Have $50,000 at Their Highs? - Webull",
-   "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBLM1BsbDVFT3M4am5vejl1cXdsZFVQVXJveWZUNU9oeXRhc0Y5eEJZb0VReWVTSEVoZzdxX2N1Y3JyX1ktVUVHVEZJWUxiTTgzQWdMX01JM2w?oc=5",
-   "source": "news.google.com",
-   "published": "2026-12-21 07:43"
   }
  ]
 }

@@ -689,6 +689,105 @@ def outlook_2027_crypto_card():
 
 PAPERS_JSON = WS / "memory" / "quant" / "papers_research.json"
 
+def leverage_stress_card():
+    """Leverage & margin stress — daily tripwire read (spy0dte lev_tripwire / leverage.py).
+
+    Top card of the Markets & Macro tab: explains what the 08:35 SGT leverage alert
+    is and what it tracks, and shows the live four-check reading.
+    """
+    import subprocess
+    js = None
+    try:
+        out = subprocess.run(
+            ["python3", "-c",
+             "import json, sys; sys.path.insert(0, '/home/hanzhong/spy0dte'); "
+             "import leverage as LV; m = LV.build(); sc = LV.score(m); "
+             "print(json.dumps({'m': m, 'sc': sc}, default=str))"],
+            capture_output=True, text=True, timeout=45, cwd="/home/hanzhong/spy0dte")
+        if out.returncode == 0 and out.stdout.strip():
+            js = json.loads(out.stdout.strip().splitlines()[-1])
+    except Exception as e:
+        print("WARN leverage card", e)
+
+    desc = (
+        "What this alert is: the market-leverage tripwire that pings Telegram at 08:35 SGT "
+        "(Tue-Sat) when stress breaks a threshold &mdash; otherwise it stays silent. "
+        "It asks one question: <b>is the market settling, or is forced selling starting?</b> "
+        "Margin-call volume is not published anywhere, so the gauge scores four price-based "
+        "signatures instead: <b>(1) credit vs equities</b> &mdash; high-yield bonds (HYG) lagging "
+        "shares (SPY) by &ge;3pp over 5 sessions, because in a real deleveraging high yield breaks "
+        "harder than equities; <b>(2) fear curve</b> &mdash; VIX at or above 3-month VIX "
+        "(backwardation = paying up for protection now); <b>(3) panic volume</b> &mdash; SPY down "
+        "&ge;0.5% on volume z &ge; +2; <b>(4) risky vs safe debt</b> &mdash; HYG lagging LQD by "
+        "&ge;2pp over 5 sessions (flight to quality inside credit). Tiers: 0 ORDERLY &middot; "
+        "1-2 SOFTENING &middot; 3 STRESSED &middot; 4 CASCADE."
+    )
+    out = ['<div class="card">', '<h2>Leverage &amp; margin stress &mdash; daily tripwire</h2>',
+           '<p class="desc">' + desc + '</p>']
+    if not js:
+        out.append('<p class="desc">Live reading unavailable right now (tripwire data fetch failed). '
+                   'The alert logic is unchanged; see the 08:35 SGT Telegram message.</p></div>')
+        return "".join(out)
+
+    m, sc = js.get("m") or {}, js.get("sc") or {}
+    flags = set(sc.get("flags") or [])
+    tier = sc.get("tier") or "n/a"
+    count = sc.get("count")
+    tcls = "neg" if tier in ("STRESSED", "CASCADE") else ("" if tier == "SOFTENING" else "pos")
+
+    def g(k):
+        return m.get(k)
+
+    def pct1(x):
+        return "n/a" if x is None else format(x, "+.1f") + "%"
+
+    gap = None
+    if g("hyg_5d") is not None and g("spy_5d") is not None:
+        gap = g("hyg_5d") - g("spy_5d")
+    fr = g("fear_ratio")
+    vix, v3 = g("vix"), g("vix3m")
+
+    def row(name, rule, val, tripped):
+        st = ('<b style="color:var(--neg)">TRIPPED</b>' if tripped else 'clear')
+        return ('<tr><td>' + name + '</td><td class="note">' + rule + '</td>'
+                '<td class="num">' + val + '</td><td>' + st + '</td></tr>')
+
+    rows = [
+        row("Credit vs equities", "HYG trails SPY by &ge;3pp over 5 sessions",
+            ("gap " + format(gap, "+.1f") + "pp") if gap is not None else "n/a",
+            "credit_vs_equity" in flags),
+        row("Fear curve", "VIX &ge; VIX3M (backwardation)",
+            ("%.2f (VIX %.1f / 3M %.1f)" % (fr, vix, v3)) if fr is not None and vix is not None and v3 is not None else "n/a",
+            "fear_curve" in flags),
+        row("Panic volume", "SPY down &ge;0.5% on volume z &ge; +2",
+            ("SPY %s, vol z %.1f" % (pct1(g("spy_last_ret")), g("spy_vol_z"))) if g("spy_vol_z") is not None else "n/a",
+            "panic_volume" in flags),
+        row("Risky vs safe debt", "HYG trails LQD by &ge;2pp over 5 sessions",
+            ("gap %+.1fpp" % (g("hyg_5d") - g("lqd_5d"))) if (g("hyg_5d") is not None and g("lqd_5d") is not None) else "n/a",
+            "credit_vs_safe" in flags),
+    ]
+
+    chips = ('<div class="chips">'
+             + chip("Tier", str(sc.get("emoji", "")) + " " + tier, tcls)
+             + chip("Checks tripped", ("%d of 4" % count) if count is not None else "n/a", tcls)
+             + chip("Credit vs equities (5d)", (format(gap, "+.1f") + "pp") if gap is not None else "n/a",
+                    "neg" if "credit_vs_equity" in flags else "")
+             + chip("Fear curve", ("%.2f" % fr) if fr is not None else "n/a",
+                    "neg" if "fear_curve" in flags else "")
+             + chip("5 sessions", "shares " + pct1(g("spy_5d")) + " / HY " + pct1(g("hyg_5d"))
+                    + " / safe " + pct1(g("lqd_5d")))
+             + '</div>')
+    out.append(chips)
+    if sc.get("headline"):
+        out.append('<p class="desc"><b>' + html.escape(str(sc["headline"])) + '</b></p>')
+    out.append('<table><thead><tr><th>Check</th><th>Trip threshold</th><th class="num">Now</th>'
+               '<th>Status</th></tr></thead><tbody>' + "".join(rows) + '</tbody></table>')
+    out.append('<div class="note">Data as of ' + html.escape(str(g("asof") or "n/a"))
+               + ' &middot; source: spy0dte lev_tripwire (HYG/LQD/SPY, ^VIX, ^VIX3M daily closes)'
+               ' &middot; not advice</div>')
+    out.append('</div>')
+    return "".join(out)
+
 def crypto_report_card():
     """Latest CryptoTrade daily report (vault md) as a card: stance, book, actions, rejects, audit."""
     import re as _re
@@ -1556,6 +1655,7 @@ __OUTLOOK_CARDS_CR__
 </section>
 
 <section class="pane" id="pane-mk">
+__MD_LEVERAGE__
 <div class="card">
 <h2>What this tab is</h2>
 <p class="desc">Market context for the paper books: breadth and sentiment, US sectors and themes, seasonality, credit and bonds, and the desk baskets sized as possible trades. Data is daily closes (Yahoo), Treasury yield curve (US Treasury), crypto prices (CoinGecko). Not investment advice.</p>
@@ -1644,7 +1744,7 @@ __MD_TRADES__
         "__FG_EQ__": fg_eq_card, "__FG_CR__": fg_cr_card,
         "__NEWS_EQ__": news_eq, "__NEWS_CR__": news_cr,
         "__NEUTRAL_EQ__": neu_eq_html, "__NEUTRAL_CR__": neu_cr_html, "__FUNDING_CARRY__": funding_card, "__OUTLOOK_2027__": outlook_card, "__OUTLOOK_2027_CR__": outlook_card_cr, "__OUTLOOK_CARDS_EQ__": outlook_cards_eq, "__OUTLOOK_CARDS_CR__": outlook_cards_cr, "__CRYPTO_REPORT__": crypto_report_card(),
-        "__MD_BREADTH__": md_breadth, "__MD_SECTORS__": md_sectors, "__MD_THEMES__": md_themes,
+        "__MD_LEVERAGE__": leverage_stress_card(), "__MD_BREADTH__": md_breadth, "__MD_SECTORS__": md_sectors, "__MD_THEMES__": md_themes,
         "__MD_SEASON__": md_season, "__MD_CREDIT__": md_credit, "__MD_BONDS__": md_bonds, "__MD_TRADES__": trades_html,
         "__MDFETCH__": html.escape(str((md or {}).get("fetched", "unavailable"))),
         "__EQSTART__": eq_dates[0] if eq_group else "—",
