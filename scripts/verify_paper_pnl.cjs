@@ -11,7 +11,7 @@ const puppeteer = require('puppeteer');
   await pg.goto('http://127.0.0.1:8899/paper-pnl.html', {waitUntil:'networkidle0'});
   const docW = await pg.evaluate(() => document.documentElement.clientWidth);
   const tabs = {};
-  for (const id of ['eq','cr','mk','rp']) {
+  for (const id of ['eq','cr','mk','rp','op']) {
     await pg.click('.tab[data-tab="' + id + '"]');
     await new Promise(r => setTimeout(r, 250));
     tabs[id] = await pg.evaluate((id) => {
@@ -41,6 +41,9 @@ const puppeteer = require('puppeteer');
   }
   // content assertions
   const body = await pg.evaluate(() => document.body.innerHTML);
+  await pg.click('.tab[data-tab="op"]'); await new Promise(r => setTimeout(r, 200));
+  const opTheme = await pg.evaluate(() => ({ cls: document.body.className, accent: getComputedStyle(document.body).getPropertyValue('--accent').trim().toLowerCase() }));
+  await pg.click('.tab[data-tab="rp"]'); await new Promise(r => setTimeout(r, 200));
   const rpTheme = await pg.evaluate(() => ({
     cls: document.body.className,
     accent: getComputedStyle(document.body).getPropertyValue('--accent').trim().toLowerCase()
@@ -53,7 +56,7 @@ const puppeteer = require('puppeteer');
     tabsOk: tabs.eq.h1 === 'Strategy Dashboard - Equity' && tabs.cr.h1 === 'Strategy Dashboard - Crypto',
     noPh: Object.values(tabs).every(t => t.placeholders === 0),
     noOldTitle: !/OrphanCrawl|Paper trading performance/i.test(body),
-    hasNews: Object.keys(tabs).length === 4 && /nitem/.test(body),
+    hasNews: Object.keys(tabs).length >= 4 && /nitem/.test(body),
     mkCards: tabs.mk.cards >= 6,
     eqCardCount: tabs.eq.cards >= 16, crCardCount: tabs.cr.cards >= 10, noCardOverflow: tabs.eq.overflow === 0 && tabs.cr.overflow === 0 && tabs.mk.overflow === 0,
     hasCarry: /Funding carry/.test(body) && /(CARRY|below floor)/.test(body),
@@ -68,6 +71,9 @@ const puppeteer = require('puppeteer');
     ),
     rpBadges: tabs.rp.rp && tabs.rp.rp.accepted >= 1 && tabs.rp.rp.rejected >= 1,
     rpTheme: /\bth-rp\b/.test(rpTheme.cls) && rpTheme.accent === '#a63a2b',
+    opTab: tabs.op && tabs.op.h1 === 'Strategy Dashboard - Options' && tabs.op.placeholders === 0 && tabs.op.overflow === 0,
+    opContent: /SPY Option Chain/.test(body) && /Max-pain pin/.test(body) && /Where the bets are placed/.test(body) && /Expiry ladder/.test(body) && /Strike ladder around spot/.test(body),
+    opTheme: /\bth-op\b/.test(opTheme.cls) && opTheme.accent === '#7c3aed',
     hasPerStrategyPL: (body.match(/Backtest P&amp;L %/g) || []).length === 14 && (body.match(/Paper P&amp;L %/g) || []).length === 14 && !/\$100,000/.test(body) && /every strategy allocated \$10,000/.test(body)
   };
   const overflow = Object.values(tabs).reduce((a, t) => a + t.overflow, 0);

@@ -15,7 +15,7 @@ ok()   { printf '  ok: %s\n' "$1"; }
 bad()  { printf '  FAIL: %s\n' "$1"; fail=$((fail+1)); }
 
 step 1 "py_compile generators"
-python3 -m py_compile paper_pnl_dashboard.py dashboard_markets.py markets_data.py neutral_strategies.py desk_ls_paper.py theme_paper.py positions_news.py \
+python3 -m py_compile paper_pnl_dashboard.py dashboard_markets.py spy_options.py markets_data.py neutral_strategies.py desk_ls_paper.py theme_paper.py positions_news.py \
   && ok compile || bad compile
 
 step 2 "paper pipeline (markets data -> news -> neutral -> desk -> dashboard)"
@@ -25,6 +25,7 @@ python3 neutral_strategies.py >/tmp/pp_reg_neu.out 2>&1 && ok "neutral $(tail -1
 python3 desk_ls_paper.py >/tmp/pp_reg_desk.out 2>&1 && ok "desk $(tail -1 /tmp/pp_reg_desk.out | cut -c1-80)" || bad desk
 python3 paper_pnl_dashboard.py >/tmp/pp_reg_dash.out 2>&1 && ok "$(tail -1 /tmp/pp_reg_dash.out | cut -c1-90)" || bad dashboard
 cp "$VAULT/Reports/paper-pnl.html" paper-pnl.html 2>/dev/null || true
+if grep -q "SPY Option Chain" paper-pnl.html && grep -q "Expiry ladder" paper-pnl.html && grep -q "Max-pain pin" paper-pnl.html && python3 -c 'import json;d=json.load(open("memory/market/spy_options.json"));assert d.get("ok") and d.get("expiry_count",0)>5 and d.get("focus",{}).get("max_pain")'; then ok "options tab: max-pain + expiry ladder + chain present"; else bad "options tab content"; fi
 
 step 3 "headless render (Puppeteer .cjs from workspace node_modules)"
 if [ -f scripts/verify_paper_pnl.cjs ]; then

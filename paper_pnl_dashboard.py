@@ -883,6 +883,100 @@ def papers_pane():
     return eq + cr
 
 
+def spy_options_pane():
+    """SPY option-chain tab: max-pain, expected move, where bets are placed, expiry map."""
+    try:
+        import spy_options as SO
+    except Exception as e:
+        return '<div class="opt-card"><div class="opt-head"><h2>SPY Option Chain</h2></div><div class="body"><div class="empty">spy_options module missing: ' + html.escape(str(e)) + '</div></div></div>'
+    d = SO.refresh()
+    if not d.get("ok"):
+        d = SO.load()
+    if not d.get("ok"):
+        return ('<div class="opt-card"><div class="opt-head"><h2>SPY Option Chain</h2>'
+                '<p>maximum-pain.com feed (Schwab) &middot; max pain, open interest, volume</p></div>'
+                '<div class="body"><div class="empty">feed unavailable: ' + html.escape(str(d.get("error") or "no cache")) + '</div></div></div>')
+    spot = float(d.get("spot") or 0)
+    f = d.get("focus") or {}
+    exps = d.get("expiries") or []
+    def fi(n):
+        try:
+            return format(int(round(float(n))), ",")
+        except Exception:
+            return "&mdash;"
+    def one(x, nd=2):
+        try:
+            return ("%." + str(nd) + "f") % float(x)
+        except Exception:
+            return "&mdash;"
+    def sgn(x, suffix=""):
+        try:
+            return ("%+.2f" % float(x)) + suffix
+        except Exception:
+            return "&mdash;"
+    mp = f.get("max_pain")
+    mpd = f.get("max_pain_dist_pct")
+    em = f.get("expected_move")
+    emp = f.get("expected_move_pct")
+    pcr = f.get("pcr_oi")
+    gex = f.get("net_gex_1pct")
+    out = []
+    out.append('<div class="opt-card"><div class="opt-head"><h2>SPY Option Chain &mdash; max pain, open interest &amp; where the bets are</h2>'
+               '<p>Feed: maximum-pain.com option chain (Schwab-sourced) &middot; chain as of ' + html.escape(str(d.get("chain_as_of") or d.get("fetched") or "n/a")) + '</p></div><div class="body">')
+    # tiles
+    out.append('<div class="tiles">')
+    out.append('<div class="tile"><div class="tname">SPY spot</div><div class="tval">$' + one(spot) + '</div><div class="tmuted">close / last quote in feed</div></div>')
+    out.append('<div class="tile"><div class="tname">Focus expiry</div><div class="tval">' + html.escape(str(f.get("expiry") or "&mdash;")) + '</div><div class="tmuted">' + str(f.get("dte")) + ' DTE &middot; ' + str(f.get("strikes_n")) + ' strikes</div></div>')
+    out.append('<div class="tile"><div class="tname">Max-pain pin</div><div class="tval">$' + (one(mp, 0) if mp is not None else "&mdash;") + '</div><div class="tmuted">' + (sgn(mpd, "%") + " vs spot") if mpd is not None else "n/a" + '</div></div>')
+    out.append('<div class="tile"><div class="tname">Expected move (ATM straddle)</div><div class="tval">&plusmn;$' + one(em) + '</div><div class="tmuted">&plusmn;' + one(emp) + '% &middot; $' + one(spot - (em or 0)) + '&ndash;$' + one(spot + (em or 0)) + '</div></div>')
+    out.append('<div class="tile"><div class="tname">Put/Call OI</div><div class="tval">' + (one(pcr) if pcr is not None else "&mdash;") + '</div><div class="tmuted">' + fi(f.get("put_oi")) + ' puts vs ' + fi(f.get("call_oi")) + ' calls</div></div>')
+    out.append('<div class="tile"><div class="tname">Net-gamma proxy (per 1% move)</div><div class="tval">$' + fi(gex) + '</div><div class="tmuted">call gamma minus put gamma &middot; sign proxy only</div></div>')
+    out.append('</div>')
+    # reading bullets
+    out.append('<p class="desc"><b>What this means:</b> the nearest expiry (' + html.escape(str(f.get("expiry"))) + ', ' + str(f.get("dte")) + ' DTE) has its <b>max-pain pin at $' + (one(mp, 0) if mp is not None else "&mdash;") + '</b>'
+               + (', ' + sgn(mpd, '%') + ' from spot' if mpd is not None else '')
+               + '. That is the strike where total option value paid out is smallest &mdash; expiry tends to gravitate there. The ATM straddle prices a &plusmn;$' + one(em) + ' (' + one(emp) + '%) move by expiry; the pin sits inside that band.</p>')
+    out.append('<p class="desc"><b>Where the bets are placed (nearest expiry, by open interest):</b> '
+               + 'call OI is concentrated at ' + ', '.join('$' + one(k, 0) + ' (' + fi(v) + ')' for k, v in (f.get("top_call_oi") or [])[:3])
+               + '; put OI at ' + ', '.join('$' + one(k, 0) + ' (' + fi(v) + ')' for k, v in (f.get("top_put_oi") or [])[:3]) + '. '
+               + 'Call wall $' + (one(f.get("call_wall"), 0) if f.get("call_wall") else "&mdash;") + ' &middot; put wall $' + (one(f.get("put_wall"), 0) if f.get("put_wall") else "&mdash;") + '.</p>')
+    # boxes
+    out.append('<div class="opt-grid">')
+    def box(title, pairs, kind):
+        s = '<div class="opt-box"><h4>' + title + '</h4>'
+        if not pairs:
+            s += '<div class="opt-note">no data</div>'
+        for k, v in pairs:
+            s += '<span class="opt-chip">$' + one(k, 0) + ' &middot; ' + fi(v) + '</span>'
+        return s + '</div>'
+    out.append(box('Largest call OI strikes', (f.get("top_call_oi") or [])[:5], "c"))
+    out.append(box('Largest put OI strikes', (f.get("top_put_oi") or [])[:5], "p"))
+    out.append(box('Busiest strikes by volume', (f.get("top_volume") or [])[:5], "v"))
+    out.append('</div>')
+    # expiry ladder
+    out.append('<h3>Expiry ladder &mdash; where the pin sits</h3><div class="tablewrap"><table><thead><tr><th>Expiry</th><th class="num">DTE</th><th class="num">Call OI</th><th class="num">Put OI</th><th class="num">Call vol</th><th class="num">Put vol</th><th class="num">P/C OI</th><th class="num">Max pain</th><th class="num">Pin vs spot</th><th class="num">Exp. move &plusmn;$</th><th class="num">Exp. move &plusmn;%</th></tr></thead><tbody>')
+    for e in exps:
+        cls = ' class="opt-row"' if e.get("expiry") == f.get("expiry") else ''
+        out.append('<tr' + cls + '><td>' + html.escape(str(e.get("expiry"))) + '</td><td class="num">' + str(e.get("dte")) + '</td><td class="num">' + fi(e.get("call_oi")) + '</td><td class="num">' + fi(e.get("put_oi")) + '</td><td class="num">' + fi(e.get("call_vol")) + '</td><td class="num">' + fi(e.get("put_vol")) + '</td><td class="num">' + (one(e.get("pcr_oi")) if e.get("pcr_oi") is not None else "&mdash;") + '</td><td class="num">$' + (one(e.get("max_pain"), 0) if e.get("max_pain") else "&mdash;") + '</td><td class="num">' + (sgn(e.get("max_pain_dist_pct"), "%") if e.get("max_pain_dist_pct") is not None else "&mdash;") + '</td><td class="num">' + one(e.get("expected_move")) + '</td><td class="num">' + one(e.get("expected_move_pct")) + '%</td></tr>')
+    out.append('</tbody></table></div>')
+    # chain table near spot
+    out.append('<h3>Strike ladder around spot &mdash; ' + html.escape(str(f.get("expiry"))) + ' expiry</h3>')
+    out.append('<div class="tablewrap"><table><thead><tr><th class="num">Strike</th><th class="num">Call OI</th><th class="num">Call vol</th><th class="num">Call IV</th><th class="num">Put IV</th><th class="num">Put OI</th><th class="num">Put vol</th><th class="num">Net gamma $/1%</th></tr></thead><tbody>')
+    rows = f.get("chain") or []
+    shown = 0
+    for r0 in rows:
+        k = float(r0.get("strike") or 0)
+        if spot and abs(k / spot - 1) > 0.10:
+            continue
+        shown += 1
+        cls = ' class="opt-spot"' if spot and abs(k - spot) < 0.01 else ''
+        out.append('<tr' + cls + '><td class="num"><b>' + one(k, 0) + '</b></td><td class="num">' + fi(r0.get("call_oi")) + '</td><td class="num">' + fi(r0.get("call_vol")) + '</td><td class="num">' + one(r0.get("civ"), 1) + '</td><td class="num">' + one(r0.get("piv"), 1) + '</td><td class="num">' + fi(r0.get("put_oi")) + '</td><td class="num">' + fi(r0.get("put_vol")) + '</td><td class="num">' + fi(r0.get("gex")) + '</td></tr>')
+    out.append('</tbody></table></div>')
+    out.append('<p class="opt-note">Strikes within &plusmn;10% of spot (' + str(shown) + ' shown). Volume is 0 while the US market is closed / before the daily print; OI is updated each morning by the OCC feed behind maximum-pain.com. Max pain = strike minimising total option payout at expiry (writers&rsquo; max gain). Expected move = ATM call+put mid. Net gamma proxy = &Sigma;(call &gamma;&middot;OI &minus; put &gamma;&middot;OI)&middot;100&middot;S&sup2;&middot;0.01; sign is a positioning proxy, not a dealer book.</p>')
+    out.append('</div></div>')
+    return "".join(out)
+
+
 def main():
     bm = get_benchmarks()
     cmeta, crows = rows_crypto()
@@ -1451,6 +1545,19 @@ body.th-eq{--accent:#4169e1;--band:linear-gradient(118deg,#2432a0 0%,#4169e1 100
 body.th-cr{--accent:#12306b;--band:linear-gradient(118deg,#07142e 0%,#12306b 58%,#1b4b8f 100%)}
 body.th-mk{--accent:#0f766e;--band:linear-gradient(118deg,#0b2f2e 0%,#0f766e 100%)}
 body.th-rp{--accent:#a63a2b;--band:linear-gradient(118deg,#3d120e 0%,#a63a2b 100%)}
+body.th-op{--accent:#7c3aed;--band:linear-gradient(118deg,#2e1065 0%,#5b21b6 45%,#8b5cf6 100%)}
+.opt-card{background:#fff;border:1px solid #ddd0f5;border-radius:14px;margin-top:16px;overflow:hidden;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.opt-head{background:linear-gradient(90deg,#2e1065 0%,#6d28d9 55%,#a78bfa 100%);color:#fff;padding:14px 20px}
+.opt-head h2{color:#fff;margin:0;font-size:20px;letter-spacing:-.01em}
+.opt-head p{color:#ede9fe;margin:4px 0 0;font-size:12px}
+.opt-card>.body{padding:14px 20px 16px}
+.opt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:10px 0 4px}
+.opt-box{border:1px solid #e6dcfb;border-radius:10px;padding:10px 12px;background:#faf7ff}
+.opt-box h4{margin:0 0 6px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#5b21b6}
+.opt-chip{display:inline-block;margin:2px 4px 2px 0;padding:3px 8px;border-radius:999px;background:#f1eaff;color:#4c1d95;font-size:12px;font-weight:600}
+.opt-note{color:#5b6675;font-size:12px;margin-top:8px}
+.opt-row td{background:#f5f0ff}
+.opt-spot td{background:#ede9fe;color:#3b0a76;font-weight:700}
 header.band .kicker{color:#c3d0ff}
 .tabs{display:flex;gap:6px;margin-top:14px;flex-wrap:wrap}
 .tab{background:rgba(255,255,255,.13);color:#e6ecff;border:1px solid rgba(255,255,255,.28);border-bottom:0;border-radius:9px 9px 0 0;padding:8px 15px;font:600 13px Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;cursor:pointer}
@@ -1560,6 +1667,7 @@ code{background:#f1f4f9;border:1px solid var(--line);border-radius:5px;padding:0
 <button class="tab" data-tab="cr" data-title="Strategy Dashboard - Crypto">Crypto</button>
 <button class="tab" data-tab="mk" data-title="Strategy Dashboard - Markets &amp; Macro">Markets &amp; Macro</button>
 <button class="tab" data-tab="rp" data-title="Strategy Dashboard - Research Papers">Research Papers</button>
+<button class="tab" data-tab="op" data-title="Strategy Dashboard - Options">Options</button>
 </nav>
 </div></header>
 <div class="wrap">
@@ -1712,6 +1820,7 @@ __MD_TRADES__
 </section>
 
 <section class="pane" id="pane-rp">__PAPERS_PANE__</section>
+<section class="pane" id="pane-op">__SPY_OPTIONS__</section>
 </div>
 <script>
 (function(){
@@ -1745,6 +1854,7 @@ __MD_TRADES__
         "__FG_EQ__": fg_eq_card, "__FG_CR__": fg_cr_card,
         "__NEWS_EQ__": news_eq, "__NEWS_CR__": news_cr,
         "__NEUTRAL_EQ__": neu_eq_html, "__NEUTRAL_CR__": neu_cr_html, "__FUNDING_CARRY__": funding_card, "__OUTLOOK_2027__": outlook_card, "__OUTLOOK_2027_CR__": outlook_card_cr, "__OUTLOOK_CARDS_EQ__": outlook_cards_eq, "__OUTLOOK_CARDS_CR__": outlook_cards_cr, "__CRYPTO_REPORT__": crypto_report_card(),
+        "__SPY_OPTIONS__": spy_options_pane(),
         "__MD_LEVERAGE__": leverage_stress_card(), "__MD_BREADTH__": md_breadth, "__MD_SECTORS__": md_sectors, "__MD_THEMES__": md_themes,
         "__MD_SEASON__": md_season, "__MD_CREDIT__": md_credit, "__MD_BONDS__": md_bonds, "__MD_TRADES__": trades_html,
         "__MDFETCH__": html.escape(str((md or {}).get("fetched", "unavailable"))),
