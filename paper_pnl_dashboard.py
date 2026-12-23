@@ -1019,7 +1019,12 @@ def spy_options_pane():
     out.append('<div class="opt-tile"><div class="tname">Max-pain pin</div><div class="tval">$' + (one(mp, 0) if mp is not None else "&mdash;") + '</div><div class="tmuted">' + ((sgn(mpd, "%") + " vs spot") if mpd is not None else "n/a") + '</div></div>')
     out.append('<div class="opt-tile"><div class="tname">Expected move (ATM straddle)</div><div class="tval">&plusmn;$' + one(em) + '</div><div class="tmuted">&plusmn;' + one(emp) + '% &middot; $' + one(spot - (em or 0)) + '&ndash;$' + one(spot + (em or 0)) + '</div></div>')
     out.append('<div class="opt-tile"><div class="tname">Put/Call OI</div><div class="tval">' + (one(pcr) if pcr is not None else "&mdash;") + '</div><div class="tmuted">' + fi(f.get("put_oi")) + ' puts vs ' + fi(f.get("call_oi")) + ' calls</div></div>')
-    out.append('<div class="opt-tile"><div class="tname">Net-gamma proxy (per 1% move)</div><div class="tval">$' + fi(gex) + '</div><div class="tmuted">call gamma minus put gamma &middot; sign proxy only</div></div>')
+    try:
+        _gm = float(gex) / 1e6
+        _gmtxt = ('+' if _gm >= 0 else '&minus;') + '$' + ('{:,.1f}'.format(abs(_gm))) + 'M'
+    except Exception:
+        _gmtxt = "&mdash;"
+    out.append('<div class="opt-tile"><div class="tname">Net-gamma proxy (per 1% move)</div><div class="tval">' + _gmtxt + '</div><div class="tmuted">net gamma in $ millions per 1% SPY move &middot; call gamma minus put gamma &middot; sign proxy only</div></div>')
     out.append('</div>')
     # charts: OI + volume by strike (focus expiry), OI by expiry
     out.append('<h3>Charts &mdash; open interest &amp; volume by strike (focus expiry ' + html.escape(str(f.get("expiry"))) + ')</h3>')
