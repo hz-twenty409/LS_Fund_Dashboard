@@ -1243,7 +1243,7 @@ def main():
         for nm, a in ancp["anchors"].items():
             rows = a.get("rows") or []
             last = rows[-1] if rows else {}
-            pr += ('<tr><td>' + html.escape(str(a.get("label") or nm)) + '</td><td class="note">' + html.escape(str(ancp.get("start"))) + ' &rarr; '
+            pr += ('<tr><td>' + html.escape(str(a.get("label") or nm)) + '</td><td class="note">' + html.escape(str((rows[0] if rows else {}).get("date") or ancp.get("start"))) + ' &rarr; '
                    + html.escape(str(last.get("date", ""))) + '</td>'
                    + '<td class="num">' + format(a.get("equity", 0), ",.2f") + '</td>'
                    + '<td class="num ' + cls(a.get("ret_pct")) + '">' + pct(a.get("ret_pct")) + '</td>'
