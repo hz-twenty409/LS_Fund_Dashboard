@@ -1858,6 +1858,7 @@ body.th-cr{--accent:#12306b;--band:linear-gradient(118deg,#07142e 0%,#12306b 58%
 body.th-mk{--accent:#0f766e;--band:linear-gradient(118deg,#0b2f2e 0%,#0f766e 100%)}
 body.th-rp{--accent:#a63a2b;--band:linear-gradient(118deg,#3d120e 0%,#a63a2b 100%)}
 body.th-op{--accent:#7c3aed;--band:linear-gradient(118deg,#2e1065 0%,#5b21b6 45%,#8b5cf6 100%)}
+body.th-fr{--accent:#14b8a6;--band:linear-gradient(118deg,#000000 0%,#06201f 40%,#0f766e 72%,#2dd4bf 100%)}
 .opt-card{background:#fff;border:1px solid #ddd0f5;border-radius:14px;margin-top:16px;overflow:hidden;box-shadow:0 1px 2px rgba(15,23,42,.04)}
 .opt-head{background:linear-gradient(90deg,#2e1065 0%,#6d28d9 55%,#a78bfa 100%);color:#fff;padding:14px 20px}
 .opt-head h2{color:#fff;margin:0;font-size:20px;letter-spacing:-.01em}
@@ -1988,12 +1989,12 @@ code{background:#f1f4f9;border:1px solid var(--line);border-radius:5px;padding:0
 <button class="tab on" data-tab="eq" data-title="Strategy Dashboard - Equity">Equity</button>
 <button class="tab" data-tab="cr" data-title="Strategy Dashboard - Crypto">Crypto</button>
 <button class="tab" data-tab="mk" data-title="Strategy Dashboard - Markets &amp; Macro">Markets &amp; Macro</button>
-<button class="tab" data-tab="rp" data-title="Strategy Dashboard - Research Papers">Research Papers</button>
 <button class="tab" data-tab="op" data-title="Strategy Dashboard - Options">Options</button>
+<button class="tab" data-tab="rp" data-title="Strategy Dashboard - Research Papers">Research Papers</button>
+<button class="tab" data-tab="fr" data-title="Strategy Dashboard - Data Freshness">Data Freshness</button>
 </nav>
 </div></header>
 <div class="wrap">
-__FRESH__
 <section class="pane on" id="pane-eq">
 __TAPE_EQ__
 <div class="regbar single">__REGCARD_EQ__</div>
@@ -2144,6 +2145,7 @@ __MD_TRADES__
 
 <section class="pane" id="pane-rp">__PAPERS_PANE__</section>
 <section class="pane" id="pane-op">__SPY_OPTIONS__</section>
+<section class="pane" id="pane-fr">__FRESH__</section>
 </div>
 <script>
 (function(){
@@ -2161,7 +2163,7 @@ __MD_TRADES__
   }
   tabs.forEach(function(t){t.addEventListener('click',function(){go(t.dataset.tab);});});
   var h=(location.hash||'#eq').slice(1);
-  if(['eq','cr','mk','rp'].indexOf(h)<0){h='eq';}
+  if(['eq','cr','mk','op','rp','fr'].indexOf(h)<0){h='eq';}
   go(h);
 })();
 </script>
