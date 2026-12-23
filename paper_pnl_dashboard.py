@@ -377,8 +377,8 @@ def svg_lines(series, height=300, width=940, pad_r=142, fmt="pct"):
         paper_all = min(pfs)
         if dates[0] < paper_all <= dates[-1]:
             xp = X(paper_all)
-            out.append('<rect x="%.1f" y="%d" width="%.1f" height="%d" fill="#f59e0b" opacity="0.10"/>' % (xp, T, max(0.0, W - R - xp), ph))
-            out.append('<line x1="%.1f" y1="%d" x2="%.1f" y2="%d" stroke="#f59e0b" stroke-width="1.4" stroke-dasharray="4 3"/>' % (xp, T, xp, H - B))
+            out.append('<rect x="%.1f" y="%d" width="%.1f" height="%d" fill="#f59e0b" opacity="0.14"/>' % (xp, T, max(0.0, W - R - xp), ph))
+            out.append('<line x1="%.1f" y1="%d" x2="%.1f" y2="%d" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5 3"/>' % (xp, T, xp, H - B))
             out.append('<text x="%.1f" y="%d" class="ax" text-anchor="end" fill="#b45309">paper from %s &#9654;</text>' % (xp - 4, T + 11, paper_all))
     ends = []
     for s in series:
@@ -394,7 +394,7 @@ def svg_lines(series, height=300, width=940, pad_r=142, fmt="pct"):
             seg = [bt[-1]] + pp
             _pline(seg, "#f59e0b", 3.2, "", None)
             out.append('<circle cx="%.1f" cy="%.1f" r="3.4" fill="#f59e0b" stroke="#fff" stroke-width="1.2"><title>paper starts %s</title></circle>' % (X(pf), Y(bt[-1][1]), paper_all or pf))
-            out.append('<circle cx="%.1f" cy="%.1f" r="3.4" fill="#f59e0b"/>' % (X(pp[-1][0]), Y(pp[-1][1])))
+            out.append('<circle cx="%.1f" cy="%.1f" r="4.4" fill="#f59e0b" stroke="#fff" stroke-width="1.2"/>' % (X(pp[-1][0]), Y(pp[-1][1])))
             endcol = "#f59e0b"
         else:
             _pline(p, s["color"], s.get("w", 2.2), dash, None)
