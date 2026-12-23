@@ -458,6 +458,100 @@ def svg_bars(pts, height=170, width=940):
     out.append('</svg>')
     return "".join(out)
 
+def freshness_card():
+    """When each data feed and each paper book last ran (file mtime + payload timestamp)."""
+    def mtime(p):
+        try:
+            return datetime.datetime.fromtimestamp(p.stat().st_mtime, TZ)
+        except Exception:
+            return None
+
+    def fmt(dt):
+        return dt.strftime("%Y-%m-%d %H:%M") if dt else "—"
+
+    def ago(dt):
+        if not dt:
+            return "—"
+        s = (datetime.datetime.now(TZ) - dt).total_seconds()
+        if s < 3600:
+            return "%d min" % max(1, int(s // 60))
+        if s < 86400:
+            return "%.1f h" % (s / 3600.0)
+        return "%d d" % int(s // 86400)
+
+    def parse_iso(v):
+        try:
+            t = datetime.datetime.fromisoformat(str(v).replace("Z", "+00:00"))
+            if t.tzinfo is None:
+                t = t.replace(tzinfo=TZ)
+            return t.astimezone(TZ)
+        except Exception:
+            return None
+
+    def parse_any(v):
+        t = parse_iso(v)
+        if t:
+            return t
+        try:
+            return datetime.datetime.strptime(str(v).replace(" SGT", ""), "%Y-%m-%d %H:%M").replace(tzinfo=TZ)
+        except Exception:
+            return None
+
+    rows = []
+
+    def add(name, kind, run_dt, detail):
+        rows.append('<tr><td>' + html.escape(name) + '</td><td class="note">' + kind + '</td><td>' + fmt(run_dt) +
+                    ' SGT</td><td class="num">' + ago(run_dt) + '</td><td class="note">' + html.escape(detail) + '</td></tr>')
+
+    iq = load(WS / "memory/market/intraday.json") or {}
+    add("Live quotes", "feed pull", parse_iso(iq.get("ts")),
+        str(len(iq.get("quotes") or {})) + " symbols · " + str(iq.get("source") or "Yahoo/Binance/Stooq"))
+    op = load(WS / "memory/market/spy_options.json") or {}
+    add("SPY option chain", "feed pull", parse_iso(op.get("fetched")),
+        "chain " + str(op.get("chain_as_of") or "—") + " · CBOE " + str(op.get("cboe_ts") or "—") + " UTC")
+    nw = load(NEWS) or {}
+    add("News headlines", "feed pull", parse_any(nw.get("fetched")), str(len(nw.get("items") or [])) + " items")
+    bmc = load(BENCH_CACHE) or {}
+    add("Benchmarks SPY/QQQ/BTC/SOL", "feed pull", mtime(BENCH_CACHE), "payload date " + str(bmc.get("fetched") or "—"))
+    mdc = load(MD_CACHE) or {}
+    add("Markets & macro data", "feed pull", mtime(MD_CACHE), "payload date " + str(mdc.get("fetched") or "—"))
+
+    z = load(ZDTE) or {}
+    zt = z.get("trades") or []
+    _zr = [mtime(p) for p in pathlib.Path("/home/hanzhong/spy0dte/cache").glob("shadow_log.jsonl")]
+    _zr += [mtime(p) for p in pathlib.Path("/home/hanzhong/spy0dte/cache").glob("session_guard_*")]
+    _zr = [x for x in _zr if x] + [mtime(ZDTE)]
+    add("SPY 0DTE paper", "paper run", max([x for x in _zr if x]) if any(_zr) else None,
+        "bot last evaluated · marks to " + str(zt[-1].get("date") if zt else "—") + " · " + str(len(zt)) + " trades")
+    cz = load(CRYPTO) or {}
+    ce = cz.get("equity_history") or []
+    add("CryptoTrade paper", "paper run", mtime(CRYPTO), "last sync " + str(cz.get("last_sync") or "—") + " · marks to " + str(ce[-1].get("date") if ce else "—"))
+    me = load(METEORA) or {}
+    mw = [w for w in (me.get("weeks") or []) if w.get("date")]
+    add("Meteora DLMM paper", "paper run", mtime(METEORA), "weeks to " + str(mw[-1].get("date") if mw else "—"))
+    th = load_theme()[1]
+    add("Theme paper", "paper run", mtime(THEME_LEDGER), "marks to " + str(th[-1].get("date") if th else "—"))
+    np_ = load(NEUTRAL_PAPER) or {}
+    npr = np_.get("rows") or []
+    add("Neutral sleeves paper", "paper run", mtime(NEUTRAL_PAPER), "marks to " + str(npr[-1].get("date") if npr else "—") + " · " + str(len(npr)) + " marks")
+    dls = load(DESK_LS) or {}
+    add("Desk L/S paper", "paper run", mtime(DESK_LS), "generated " + str(dls.get("generated") or "—"))
+    anp = load(ANCHORS_PAPER) or {}
+    anr = [r.get("date") for a in (anp.get("anchors") or {}).values() for r in (a.get("rows") or []) if r.get("date")]
+    add("Desk anchors paper", "paper run", mtime(ANCHORS_PAPER), "marks to " + (max(anr) if anr else "—") + " · " + str(len(anr)) + " anchor-marks")
+    for lbl, fp in (("2027 equity sleeves paper", WS / "memory/outlook_2027/paper_equity.json"),
+                    ("2027 crypto sleeves paper", WS / "memory/outlook_2027/paper_crypto.json")):
+        d = load(fp) or {}
+        ds = [r[0] for s in (d.get("sleeves") or {}).values() for r in (s.get("rows") or []) if r and r[0]]
+        add(lbl, "paper run", mtime(fp), "marks to " + (max(ds) if ds else "—"))
+
+    return ('<div class="card sub"><h2>Data freshness &mdash; when each feed pull and paper run last happened</h2>'
+            '<p class="desc">Last run = when the local cache was rewritten (SGT); Detail carries the payload own timestamp. '
+            'Feeds refresh every 15 min (quotes, news) or hourly (SPY chain); paper books mark once per daily close.</p>'
+            '<div class="tablewrap"><table><thead><tr><th>Source</th><th>Kind</th><th>Last run</th><th class="num">Age</th><th>Detail</th></tr></thead><tbody>'
+            + "".join(rows) + '</tbody></table></div></div>')
+
+
 # ---------- html bits ----------
 def chip(k, v, c=""):
     return '<div class="chip"><div class="ck">' + html.escape(k) + '</div><div class="cv ' + c + '">' + html.escape(v) + '</div></div>'
@@ -1899,7 +1993,7 @@ code{background:#f1f4f9;border:1px solid var(--line);border-radius:5px;padding:0
 </nav>
 </div></header>
 <div class="wrap">
-
+__FRESH__
 <section class="pane on" id="pane-eq">
 __TAPE_EQ__
 <div class="regbar single">__REGCARD_EQ__</div>
@@ -2074,7 +2168,7 @@ __MD_TRADES__
 </body></html>"""
 
     reps = {
-        "__CSS__": css, "__NOW__": NOW,
+        "__CSS__": css, "__NOW__": NOW, "__FRESH__": freshness_card(),
         "__CLAST__": cmeta.get("last") or "—", "__ZLAST__": zmeta.get("last") or "—", "__MLAST__": mmeta.get("last") or "—",
         "__TLAST__": (tmeta.get("last") or "—"),
         "__TILES_EQ__": tiles_eq, "__TILES_CR__": tiles_cr,
