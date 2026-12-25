@@ -11,7 +11,7 @@ const puppeteer = require('puppeteer');
   await pg.goto('http://127.0.0.1:8899/paper-pnl.html', {waitUntil:'networkidle0'});
   const docW = await pg.evaluate(() => document.documentElement.clientWidth);
   const tabs = {};
-  for (const id of ['eq','cr','mk','rp','op']) {
+  for (const id of ['eq','cr','mk','cn','rp','op']) {
     await pg.click('.tab[data-tab="' + id + '"]');
     await new Promise(r => setTimeout(r, 250));
     tabs[id] = await pg.evaluate((id) => {
@@ -43,6 +43,15 @@ const puppeteer = require('puppeteer');
   const body = await pg.evaluate(() => document.body.innerHTML);
   await pg.click('.tab[data-tab="op"]'); await new Promise(r => setTimeout(r, 200));
   const opTheme = await pg.evaluate(() => ({ cls: document.body.className, accent: getComputedStyle(document.body).getPropertyValue('--accent').trim().toLowerCase() }));
+  await pg.click('.tab[data-tab="cn"]'); await new Promise(r => setTimeout(r, 200));
+  const cnTheme = await pg.evaluate(() => ({
+    cls: document.body.className,
+    accent: getComputedStyle(document.body).getPropertyValue('--accent').trim().toLowerCase(),
+    band: getComputedStyle(document.body).getPropertyValue('--band').trim(),
+    tabOrder: [...document.querySelectorAll('.tab')].map(t => t.dataset.tab).join(','),
+    auditRows: (document.querySelectorAll('#pane-cn table tbody tr') || []).length,
+    hasAudit: /Effective N/.test(document.getElementById('pane-cn').textContent)
+  }));
   await pg.click('.tab[data-tab="rp"]'); await new Promise(r => setTimeout(r, 200));
   const rpTheme = await pg.evaluate(() => ({
     cls: document.body.className,
@@ -74,6 +83,9 @@ const puppeteer = require('puppeteer');
     opTab: tabs.op && tabs.op.h1 === 'Strategy Dashboard - Options' && tabs.op.placeholders === 0 && tabs.op.overflow === 0,
     opContent: /SPY Option Chain/.test(body) && /Max-pain pin/.test(body) && /Where the bets are placed/.test(body) && /Expiry ladder/.test(body) && /Strike ladder around spot/.test(body),
     opTheme: /\bth-op\b/.test(opTheme.cls) && opTheme.accent === '#7c3aed',
+    cnTheme: /\bth-cn\b/.test(cnTheme.cls) && cnTheme.accent === '#8b1f52' && /#000000/.test(cnTheme.band) && /#8b1f52/.test(cnTheme.band),
+    cnTabAfterMk: cnTheme.tabOrder === 'eq,cr,mk,cn,op,rp,fr',
+    cnAudit: cnTheme.auditRows === 9 && cnTheme.hasAudit,
     hasPerStrategyPL: (body.match(/Backtest P&amp;L %/g) || []).length === 14 && (body.match(/Paper P&amp;L %/g) || []).length === 14 && !/\$100,000/.test(body) && /every strategy allocated \$10,000/.test(body)
   };
   const overflow = Object.values(tabs).reduce((a, t) => a + t.overflow, 0);

@@ -1641,9 +1641,15 @@ def main():
                               '<p class="desc">Effective N = 1/Σw² over the names held (equal-weighted). Beta vs SPY from daily returns of the backtest series. Cost drag = annual turnover × one-way cost (5 bp equity / 10 bp crypto; factor baskets assume 15× turnover/yr — marked "assumed"); Net CAGR = gross CAGR − drag (first-order, deliberately conservative). Generated ' + html.escape(str(_aud.get("generated", ""))) + ' by concentration_audit.py. The sleeve backtests are gross of costs and borrow — this card is the haircut.</p>'
                               '<div class="tablewrap"><table><thead><tr><th>Sleeve</th><th class="num">Names</th><th class="num">Eff. N</th><th class="num">Beta vs SPY</th><th class="num">Turnover</th><th class="num">Cost drag</th><th class="num">Gross CAGR</th><th class="num">Net CAGR</th><th class="num">Net Sharpe</th><th>Basis</th></tr></thead><tbody>'
                               + _h + '</tbody></table></div></div>')
+        neu_audit_pane = ('<div class="card"><h2>What this tab is — concentration &amp; cost</h2>'
+                          '<p class="desc">Whether "narrow the basket" can work depends on three measured things: how many independent names a sleeve really holds (<b>effective N</b> = 1/Σw²), how much market beta it still carries (<b>beta vs SPY</b>, daily returns of the backtest series), and the <b>trading cost haircut</b> — the sleeve backtests are gross of costs and borrow. Cost drag = annual turnover × one-way cost (5 bp equity / 10 bp crypto; factor baskets assume 15× turnover/yr, marked "assumed"); net CAGR = gross CAGR − drag (first-order, deliberately conservative). Built by <code>concentration_audit.py</code> → <code>memory/neutral/concentration.json</code>.</p></div>'
+                          + neu_audit_html)
+        if not neu_audit_html:
+            neu_audit_pane = ('<div class="card"><h2>Concentration &amp; cost</h2>'
+                              '<p class="desc">No audit data yet — run <code>concentration_audit.py</code>.</p></div>')
         neu_eq_html = ('<div class="sectitle eq">Neutral sleeves — equity</div>' + pnote
                        + neutral_card(eq_items, ROYAL, "Delta-neutral / market-neutral equity sleeves — backtest + forward paper", brief_eq_neu, "spy", "SPY")
-                       + rgh + neu_audit_html)
+                       + rgh)
         neu_cr_html = ('<div class="sectitle cr">Neutral sleeves — crypto</div>'
                        + neutral_card(cr_items, "#12306b", "Delta-neutral crypto sleeves — backtest + forward paper", brief_cr_neu, "btc", "BTC")
                        + crgh)
@@ -1887,6 +1893,7 @@ body.th-cr{--accent:#12306b;--band:linear-gradient(118deg,#07142e 0%,#12306b 58%
 body.th-mk{--accent:#0f766e;--band:linear-gradient(118deg,#0b2f2e 0%,#0f766e 100%)}
 body.th-rp{--accent:#a63a2b;--band:linear-gradient(118deg,#3d120e 0%,#a63a2b 100%)}
 body.th-op{--accent:#7c3aed;--band:linear-gradient(118deg,#2e1065 0%,#5b21b6 45%,#8b5cf6 100%)}
+body.th-cn{--accent:#8b1f52;--band:linear-gradient(118deg,#000000 0%,#1a0710 38%,#5c1234 72%,#8b1f52 100%)}
 body.th-fr{--accent:#14b8a6;--band:linear-gradient(118deg,#000000 0%,#06201f 40%,#0f766e 72%,#2dd4bf 100%)}
 .opt-card{background:#fff;border:1px solid #ddd0f5;border-radius:14px;margin-top:16px;overflow:hidden;box-shadow:0 1px 2px rgba(15,23,42,.04)}
 .opt-head{background:linear-gradient(90deg,#2e1065 0%,#6d28d9 55%,#a78bfa 100%);color:#fff;padding:14px 20px}
@@ -2018,6 +2025,7 @@ code{background:#f1f4f9;border:1px solid var(--line);border-radius:5px;padding:0
 <button class="tab on" data-tab="eq" data-title="Strategy Dashboard - Equity">Equity</button>
 <button class="tab" data-tab="cr" data-title="Strategy Dashboard - Crypto">Crypto</button>
 <button class="tab" data-tab="mk" data-title="Strategy Dashboard - Markets &amp; Macro">Markets &amp; Macro</button>
+<button class="tab" data-tab="cn" data-title="Strategy Dashboard - Concentration">Concentration</button>
 <button class="tab" data-tab="op" data-title="Strategy Dashboard - Options">Options</button>
 <button class="tab" data-tab="rp" data-title="Strategy Dashboard - Research Papers">Research Papers</button>
 <button class="tab" data-tab="fr" data-title="Strategy Dashboard - Data Freshness">Data Freshness</button>
@@ -2172,6 +2180,7 @@ __MD_TRADES__
 </div>
 </section>
 
+<section class="pane" id="pane-cn">__NEUTRAL_AUDIT__</section>
 <section class="pane" id="pane-rp">__PAPERS_PANE__</section>
 <section class="pane" id="pane-op">__SPY_OPTIONS__</section>
 <section class="pane" id="pane-fr">__FRESH__</section>
@@ -2192,7 +2201,7 @@ __MD_TRADES__
   }
   tabs.forEach(function(t){t.addEventListener('click',function(){go(t.dataset.tab);});});
   var h=(location.hash||'#eq').slice(1);
-  if(['eq','cr','mk','op','rp','fr'].indexOf(h)<0){h='eq';}
+  if(['eq','cr','mk','cn','op','rp','fr'].indexOf(h)<0){h='eq';}
   go(h);
 })();
 </script>
@@ -2207,7 +2216,7 @@ __MD_TRADES__
         "__REGCARD_EQ__": regcard_eq, "__REGCARD_CR__": regcard_cr,
         "__FG_EQ__": fg_eq_card, "__FG_CR__": fg_cr_card,
         "__NEWS_EQ__": news_eq, "__NEWS_CR__": news_cr,
-        "__NEUTRAL_EQ__": neu_eq_html, "__NEUTRAL_CR__": neu_cr_html, "__FUNDING_CARRY__": funding_card, "__OUTLOOK_2027__": outlook_card, "__OUTLOOK_2027_CR__": outlook_card_cr, "__OUTLOOK_CARDS_EQ__": outlook_cards_eq, "__OUTLOOK_CARDS_CR__": outlook_cards_cr, "__CRYPTO_REPORT__": crypto_report_card(),
+        "__NEUTRAL_EQ__": neu_eq_html, "__NEUTRAL_AUDIT__": neu_audit_pane, "__NEUTRAL_CR__": neu_cr_html, "__FUNDING_CARRY__": funding_card, "__OUTLOOK_2027__": outlook_card, "__OUTLOOK_2027_CR__": outlook_card_cr, "__OUTLOOK_CARDS_EQ__": outlook_cards_eq, "__OUTLOOK_CARDS_CR__": outlook_cards_cr, "__CRYPTO_REPORT__": crypto_report_card(),
         "__SPY_OPTIONS__": spy_options_pane(),
         "__MD_LEVERAGE__": leverage_stress_card(), "__MD_BREADTH__": md_breadth, "__MD_SECTORS__": md_sectors, "__MD_THEMES__": md_themes,
         "__MD_SEASON__": md_season, "__MD_CREDIT__": md_credit, "__MD_BONDS__": md_bonds, "__MD_TRADES__": trades_html,
