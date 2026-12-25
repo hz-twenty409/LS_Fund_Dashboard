@@ -32,29 +32,43 @@
   },
   {
    "date": "2026-12-23",
-   "pnl": -280.22,
-   "equity": 69719.78,
+   "pnl": -650.71,
+   "equity": 69349.29,
    "sleeves": {
     "S1 BTC carry": 4.07,
     "S1 ETH carry": 2.48,
-    "S2 MSI/NVDA pair": 0.0,
-    "S3 quality neutral": 0.0,
-    "S4 SMH/QQQ beta": 0.0,
+    "S2 MSI/NVDA pair": 78.92,
+    "S3 quality neutral": 19.11,
+    "S4 SMH/QQQ beta": -280.45,
     "Crypto ETH/BTC pair": -286.77,
-    "S5 lowvol+mom equity": 0.0
+    "S5 lowvol+mom equity": -188.07
    }
   },
   {
    "date": "2026-12-24",
-   "pnl": -229.48,
-   "equity": 69770.52,
+   "pnl": -585.49,
+   "equity": 69414.51,
    "sleeves": {
-    "S1 BTC carry": 5.07,
-    "S1 ETH carry": 3.48,
+    "S1 BTC carry": 7.02,
+    "S1 ETH carry": 5.48,
+    "S2 MSI/NVDA pair": 150.26,
+    "S3 quality neutral": 201.0,
+    "S4 SMH/QQQ beta": -443.17,
+    "Crypto ETH/BTC pair": -234.02,
+    "S5 lowvol+mom equity": -272.07
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "pnl": -407.73,
+   "equity": 69592.27,
+   "sleeves": {
+    "S1 BTC carry": 7.61,
+    "S1 ETH carry": 5.56,
     "S2 MSI/NVDA pair": 0.0,
     "S3 quality neutral": 0.0,
     "S4 SMH/QQQ beta": 0.0,
-    "Crypto ETH/BTC pair": -238.03,
+    "Crypto ETH/BTC pair": -420.9,
     "S5 lowvol+mom equity": 0.0
    }
   }

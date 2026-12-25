@@ -8,9 +8,9 @@
  "rows": [
   {
    "sleeve": "s1_carry",
-   "cagr": 2.419271042341742,
-   "vol": 0.1931361450044099,
-   "sharpe": 12.412588517988247,
+   "cagr": 3.535308638501111,
+   "vol": 0.23283727667579573,
+   "sharpe": 14.96412443646758,
    "mdd": -0.40478665236929334,
    "days": 366,
    "trades": null,
@@ -23,14 +23,14 @@
    "turnover_source": "assumed",
    "turnover_yr": 15.0,
    "cost_drag_pct": 1.5,
-   "net_cagr": 0.92,
-   "net_sharpe": 4.76
+   "net_cagr": 2.04,
+   "net_sharpe": 8.74
   },
   {
    "sleeve": "s1_carry_eth",
-   "cagr": 1.6434182419813537,
-   "vol": 0.21463570638033028,
-   "sharpe": 7.616668019118423,
+   "cagr": 2.3973759208301137,
+   "vol": 0.2587562952022302,
+   "sharpe": 9.18235288829374,
    "mdd": -0.5947721110028614,
    "days": 366,
    "trades": null,
@@ -43,14 +43,14 @@
    "turnover_source": "assumed",
    "turnover_yr": 15.0,
    "cost_drag_pct": 1.5,
-   "net_cagr": 0.14,
-   "net_sharpe": 0.67
+   "net_cagr": 0.9,
+   "net_sharpe": 3.47
   },
   {
    "sleeve": "s2_pairs/AVGO/NVDA",
-   "cagr": -54.819090850775666,
-   "vol": 62.98715904235211,
-   "sharpe": -0.9391335779253533,
+   "cagr": -14.714170387461134,
+   "vol": 28.191994437241867,
+   "sharpe": -0.4203404155265409,
    "mdd": -61.35922041689683,
    "days": 251,
    "trades": 43,
@@ -62,14 +62,14 @@
    "turnover_source": "trades",
    "turnover_yr": 17.3,
    "cost_drag_pct": 0.86,
-   "net_cagr": -55.68,
-   "net_sharpe": -0.88
+   "net_cagr": -15.58,
+   "net_sharpe": -0.55
   },
   {
    "sleeve": "s2_pairs/TSM/NVDA",
-   "cagr": -11.11720744103245,
-   "vol": 51.00077094244243,
-   "sharpe": 0.015588263849975905,
+   "cagr": -2.33327816083867,
+   "vol": 22.827088450482552,
+   "sharpe": 0.0069770450743664525,
    "mdd": -36.960976895304874,
    "days": 251,
    "trades": 49,
@@ -81,14 +81,14 @@
    "turnover_source": "trades",
    "turnover_yr": 19.7,
    "cost_drag_pct": 0.99,
-   "net_cagr": -12.1,
-   "net_sharpe": -0.24
+   "net_cagr": -3.32,
+   "net_sharpe": -0.15
   },
   {
    "sleeve": "s2_pairs/MSI/NVDA",
-   "cagr": 74.5415155077398,
-   "vol": 38.795642710421525,
-   "sharpe": 1.6348139686042042,
+   "cagr": 11.804620106256024,
+   "vol": 17.364278054611297,
+   "sharpe": 0.7317152735500474,
    "mdd": -21.745770655719188,
    "days": 251,
    "trades": 39,
@@ -100,14 +100,14 @@
    "turnover_source": "trades",
    "turnover_yr": 15.7,
    "cost_drag_pct": 0.78,
-   "net_cagr": 73.76,
-   "net_sharpe": 1.9
+   "net_cagr": 11.02,
+   "net_sharpe": 0.63
   },
   {
    "sleeve": "s4_smh_qqq",
-   "cagr": 7.603683063615785,
-   "vol": 15.860203596348388,
-   "sharpe": 0.5417614670830647,
+   "cagr": 7.584440430202277,
+   "vol": 15.84083906829877,
+   "sharpe": 0.5411000029939185,
    "mdd": -22.223222861257064,
    "days": 1254,
    "trades": null,
@@ -120,14 +120,14 @@
    "turnover_source": "assumed",
    "turnover_yr": 15.0,
    "cost_drag_pct": 0.75,
-   "net_cagr": 6.85,
+   "net_cagr": 6.83,
    "net_sharpe": 0.43
   },
   {
    "sleeve": "crypto_pair_eth_btc",
-   "cagr": 38.53519822104137,
-   "vol": 48.27597511651727,
-   "sharpe": 0.9071886223484331,
+   "cagr": 10.053921992220904,
+   "vol": 26.171949663826545,
+   "sharpe": 0.4918159581944081,
    "mdd": -12.122238779663451,
    "days": 73,
    "trades": 10,
@@ -140,14 +140,14 @@
    "turnover_source": "trades",
    "turnover_yr": 20.3,
    "cost_drag_pct": 2.03,
-   "net_cagr": 36.51,
-   "net_sharpe": 0.76
+   "net_cagr": 8.02,
+   "net_sharpe": 0.31
   },
   {
    "sleeve": "s3_quality_neutral",
-   "cagr": 41.887269560255035,
-   "vol": 44.252185542948666,
-   "sharpe": 1.016525476054418,
+   "cagr": 7.26028279177271,
+   "vol": 19.80653497681575,
+   "sharpe": 0.4549797292329289,
    "mdd": -31.090454740627838,
    "days": 251,
    "trades": null,
@@ -160,14 +160,14 @@
    "turnover_source": "assumed",
    "turnover_yr": 15.0,
    "cost_drag_pct": 0.75,
-   "net_cagr": 41.14,
-   "net_sharpe": 0.93
+   "net_cagr": 6.51,
+   "net_sharpe": 0.33
   },
   {
    "sleeve": "s5_lowvol_mom",
-   "cagr": 71.15139871213829,
-   "vol": 37.27509664754483,
-   "sharpe": 1.6372852560994497,
+   "cagr": 11.366167703194762,
+   "vol": 16.68370717638886,
+   "sharpe": 0.7328213803244766,
    "mdd": -27.50250017078869,
    "days": 251,
    "trades": null,
@@ -180,8 +180,8 @@
    "turnover_source": "assumed",
    "turnover_yr": 15.0,
    "cost_drag_pct": 0.75,
-   "net_cagr": 70.4,
-   "net_sharpe": 1.89
+   "net_cagr": 10.62,
+   "net_sharpe": 0.64
   }
  ]
 }

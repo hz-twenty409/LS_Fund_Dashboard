@@ -112,7 +112,17 @@ def stats(idx_series):
         return {}
     rets = [vals[i] / vals[i - 1] - 1 for i in range(1, len(vals))]
     tot = vals[-1] / vals[0] - 1
-    yrs = len(vals) / 252.0
+    # 2026-12-25 fix: annualise from the actual calendar span, not len/252.
+    # The carry sleeves are daily-calendar series (365 pts/yr) — len/252 treated one
+    # year as 1.45 yrs and understated their CAGR; trading-day series are unchanged.
+    try:
+        _d0 = datetime.date.fromisoformat(str(idx_series[0][0])[:10])
+        _d1 = datetime.date.fromisoformat(str(idx_series[-1][0])[:10])
+        yrs = max((_d1 - _d0).days / 365.25, 1e-9)
+        ppy = min(max(len(vals) / yrs, 1.0), 400.0)
+    except Exception:
+        yrs = len(vals) / 252.0
+        ppy = 252.0
     cagr = (vals[-1] / vals[0]) ** (1 / yrs) - 1 if yrs > 0 else 0
     peak, mdd = vals[0], 0.0
     for v in vals:
@@ -120,9 +130,9 @@ def stats(idx_series):
         mdd = min(mdd, v / peak - 1)
     mean = sum(rets) / len(rets)
     var = sum((r - mean) ** 2 for r in rets) / max(len(rets) - 1, 1)
-    vol = (var ** 0.5) * (252 ** 0.5)
+    vol = (var ** 0.5) * (ppy ** 0.5)
     return dict(total=tot * 100, cagr=cagr * 100, mdd=mdd * 100, vol=vol * 100,
-                sharpe=(mean * 252 / vol) if vol else 0, days=len(vals),
+                sharpe=(mean * ppy / vol) if vol else 0, days=len(vals),
                 start=idx_series[0][0], end=idx_series[-1][0])
 
 def weekly(series):
