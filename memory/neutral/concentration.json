@@ -15,6 +15,7 @@
    "days": 366,
    "trades": null,
    "beta_spy": 0.001,
+   "beta_t": 1.03,
    "start": "2025-12-25",
    "end": "2026-12-25",
    "names": 1,
@@ -24,7 +25,9 @@
    "turnover_yr": 15.0,
    "cost_drag_pct": 1.5,
    "net_cagr": 2.04,
-   "net_sharpe": 8.74
+   "net_sharpe": 8.74,
+   "net_sharpe_6m": 26.18,
+   "kill_rule": "OK"
   },
   {
    "sleeve": "s1_carry_eth",
@@ -35,6 +38,7 @@
    "days": 366,
    "trades": null,
    "beta_spy": 0.002,
+   "beta_t": 1.95,
    "start": "2025-12-25",
    "end": "2026-12-25",
    "names": 1,
@@ -44,7 +48,9 @@
    "turnover_yr": 15.0,
    "cost_drag_pct": 1.5,
    "net_cagr": 0.9,
-   "net_sharpe": 3.47
+   "net_sharpe": 3.47,
+   "net_sharpe_6m": 13.95,
+   "kill_rule": "OK"
   },
   {
    "sleeve": "s2_pairs/AVGO/NVDA",
@@ -55,6 +61,7 @@
    "days": 251,
    "trades": 43,
    "beta_spy": -0.009,
+   "beta_t": -0.19,
    "start": "2022-01-03",
    "end": "2026-12-24",
    "names": 2,
@@ -63,7 +70,9 @@
    "turnover_yr": 17.3,
    "cost_drag_pct": 0.86,
    "net_cagr": -15.58,
-   "net_sharpe": -0.55
+   "net_sharpe": -0.55,
+   "net_sharpe_6m": -0.71,
+   "kill_rule": "KILL"
   },
   {
    "sleeve": "s2_pairs/TSM/NVDA",
@@ -74,6 +83,7 @@
    "days": 251,
    "trades": 49,
    "beta_spy": 0.048,
+   "beta_t": 1.36,
    "start": "2022-01-03",
    "end": "2026-12-24",
    "names": 2,
@@ -82,7 +92,9 @@
    "turnover_yr": 19.7,
    "cost_drag_pct": 0.99,
    "net_cagr": -3.32,
-   "net_sharpe": -0.15
+   "net_sharpe": -0.15,
+   "net_sharpe_6m": -1.11,
+   "kill_rule": "KILL"
   },
   {
    "sleeve": "s2_pairs/MSI/NVDA",
@@ -93,6 +105,7 @@
    "days": 251,
    "trades": 39,
    "beta_spy": 0.01,
+   "beta_t": 0.37,
    "start": "2022-01-03",
    "end": "2026-12-24",
    "names": 2,
@@ -101,7 +114,9 @@
    "turnover_yr": 15.7,
    "cost_drag_pct": 0.78,
    "net_cagr": 11.02,
-   "net_sharpe": 0.63
+   "net_sharpe": 0.63,
+   "net_sharpe_6m": 1.94,
+   "kill_rule": "OK"
   },
   {
    "sleeve": "s4_smh_qqq",
@@ -112,6 +127,7 @@
    "days": 1254,
    "trades": null,
    "beta_spy": -0.061,
+   "beta_t": -2.41,
    "start": "2021-12-28",
    "end": "2026-12-24",
    "names": 2,
@@ -121,7 +137,9 @@
    "turnover_yr": 15.0,
    "cost_drag_pct": 0.75,
    "net_cagr": 6.83,
-   "net_sharpe": 0.43
+   "net_sharpe": 0.43,
+   "net_sharpe_6m": -2.43,
+   "kill_rule": "KILL"
   },
   {
    "sleeve": "crypto_pair_eth_btc",
@@ -132,6 +150,7 @@
    "days": 73,
    "trades": 10,
    "beta_spy": -0.047,
+   "beta_t": -0.69,
    "start": "2025-12-30",
    "end": "2026-12-25",
    "names": 2,
@@ -141,7 +160,9 @@
    "turnover_yr": 20.3,
    "cost_drag_pct": 2.03,
    "net_cagr": 8.02,
-   "net_sharpe": 0.31
+   "net_sharpe": 0.31,
+   "net_sharpe_6m": 1.37,
+   "kill_rule": "OK"
   },
   {
    "sleeve": "s3_quality_neutral",
@@ -152,6 +173,7 @@
    "days": 251,
    "trades": null,
    "beta_spy": -0.089,
+   "beta_t": -2.55,
    "start": "2022-01-03",
    "end": "2026-12-24",
    "names": 7,
@@ -161,7 +183,9 @@
    "turnover_yr": 15.0,
    "cost_drag_pct": 0.75,
    "net_cagr": 6.51,
-   "net_sharpe": 0.33
+   "net_sharpe": 0.33,
+   "net_sharpe_6m": 2.1,
+   "kill_rule": "OK"
   },
   {
    "sleeve": "s5_lowvol_mom",
@@ -172,6 +196,7 @@
    "days": 251,
    "trades": null,
    "beta_spy": 0.406,
+   "beta_t": 17.08,
    "start": "2022-01-03",
    "end": "2026-12-24",
    "names": 20,
@@ -181,7 +206,9 @@
    "turnover_yr": 15.0,
    "cost_drag_pct": 0.75,
    "net_cagr": 10.62,
-   "net_sharpe": 0.64
+   "net_sharpe": 0.64,
+   "net_sharpe_6m": -1.62,
+   "kill_rule": "KILL"
   }
  ]
 }

@@ -1631,15 +1631,18 @@ def main():
                 _h += ('<tr><td>' + html.escape(_n) + '</td><td class="num">' + _af(_r.get("names"), "", 0) + '</td>'
                        '<td class="num">' + _af(_r.get("eff_n"), "", 1) + '</td>'
                        '<td class="num">' + _af(_r.get("beta_spy"), "", 3) + '</td>'
+                       '<td class="num">' + _af(_r.get("beta_t"), "", 2) + '</td>'
                        '<td class="num">' + _af(_r.get("turnover_yr"), "/yr", 1) + '</td>'
                        '<td class="num neg">' + _af(_r.get("cost_drag_pct"), "%", 2) + '</td>'
                        '<td class="num ' + cls(_r.get("cagr")) + '">' + _af(_r.get("cagr"), "%", 2) + '</td>'
                        '<td class="num ' + cls(_r.get("net_cagr")) + '">' + _af(_r.get("net_cagr"), "%", 2) + '</td>'
                        '<td class="num">' + _af(_r.get("net_sharpe"), "", 2) + '</td>'
+                       '<td class="num">' + _af(_r.get("net_sharpe_6m"), "", 2) + '</td>'
+                       '<td class="num ' + ("neg" if str(_r.get("kill_rule")) == "KILL" else "") + '">' + html.escape(str(_r.get("kill_rule") or "—")) + '</td>'
                        '<td class="note">' + html.escape(str(_r.get("turnover_source") or "")) + '</td></tr>')
             neu_audit_html = ('<div class="card" style="border-left:6px solid #0f766e"><h2>Concentration &amp; cost audit — neutral sleeves</h2>'
-                              '<p class="desc">Effective N = 1/Σw² over the names held (equal-weighted). Beta vs SPY from daily returns of the backtest series. Cost drag = annual turnover × one-way cost (5 bp equity / 10 bp crypto; factor baskets assume 15× turnover/yr — marked "assumed"); Net CAGR = gross CAGR − drag (first-order, deliberately conservative). Generated ' + html.escape(str(_aud.get("generated", ""))) + ' by concentration_audit.py. The sleeve backtests are gross of costs and borrow — this card is the haircut.</p>'
-                              '<div class="tablewrap"><table><thead><tr><th>Sleeve</th><th class="num">Names</th><th class="num">Eff. N</th><th class="num">Beta vs SPY</th><th class="num">Turnover</th><th class="num">Cost drag</th><th class="num">Gross CAGR</th><th class="num">Net CAGR</th><th class="num">Net Sharpe</th><th>Basis</th></tr></thead><tbody>'
+                              '<p class="desc">Effective N = 1/Σw² over the names held (equal-weighted). Beta vs SPY from daily returns of the backtest series. Cost drag = annual turnover × one-way cost (5 bp equity / 10 bp crypto; factor baskets assume 15× turnover/yr — marked "assumed"); Net CAGR = gross CAGR − drag (first-order, deliberately conservative). Beta t = t-stat of the SPY beta (|t| &gt; 2 = not noise). 6m net Sharpe = trailing 6-month Sharpe after drag; Kill rule &lt; 0.50 flags review (pre-registered). Generated ' + html.escape(str(_aud.get("generated", ""))) + ' by concentration_audit.py. The sleeve backtests are gross of costs and borrow — this card is the haircut.</p>'
+                              '<div class="tablewrap"><table><thead><tr><th>Sleeve</th><th class="num">Names</th><th class="num">Eff. N</th><th class="num">Beta vs SPY</th><th class="num">Beta t</th><th class="num">Turnover</th><th class="num">Cost drag</th><th class="num">Gross CAGR</th><th class="num">Net CAGR</th><th class="num">Net Sharpe</th><th class="num">6m net Sharpe</th><th class="num">Kill rule</th><th>Basis</th></tr></thead><tbody>'
                               + _h + '</tbody></table></div></div>')
         neu_audit_pane = ('<div class="card"><h2>What this tab is — concentration &amp; cost</h2>'
                           '<p class="desc">Whether "narrow the basket" can work depends on three measured things: how many independent names a sleeve really holds (<b>effective N</b> = 1/Σw²), how much market beta it still carries (<b>beta vs SPY</b>, daily returns of the backtest series), and the <b>trading cost haircut</b> — the sleeve backtests are gross of costs and borrow. Cost drag = annual turnover × one-way cost (5 bp equity / 10 bp crypto; factor baskets assume 15× turnover/yr, marked "assumed"); net CAGR = gross CAGR − drag (first-order, deliberately conservative). Built by <code>concentration_audit.py</code> → <code>memory/neutral/concentration.json</code>.</p></div>'
@@ -1647,6 +1650,30 @@ def main():
         if not neu_audit_html:
             neu_audit_pane = ('<div class="card"><h2>Concentration &amp; cost</h2>'
                               '<p class="desc">No audit data yet — run <code>concentration_audit.py</code>.</p></div>')
+        # ---- conviction ledger + IC tracker (Hz 2026-12-25) ----
+        _cvl = load(WS / "memory/conviction/ledger.json") or {}
+        _ic = load(WS / "memory/conviction/ic.json") or {}
+        _ents = _cvl.get("entries") or []
+        _cf = lambda x, suf="", dg=2: ("—" if x is None else format(x, "." + str(dg) + "f") + suf)
+        _crows = ""
+        for _e in _ents:
+            _crows += ('<tr><td>' + html.escape(str(_e.get("ticker", ""))) + '</td>'
+                       '<td>' + html.escape(str(_e.get("direction", ""))) + '</td>'
+                       '<td>' + html.escape(str(_e.get("conviction", ""))) + '</td>'
+                       '<td class="note">' + html.escape(str(_e.get("entry_date", ""))) + '</td>'
+                       '<td class="num">' + html.escape(str(_e.get("entry", "—"))) + '</td>'
+                       '<td class="num ' + cls(_e.get("fwd_ret_pct")) + '">' + _cf(_e.get("fwd_ret_pct"), "%", 2) + '</td>'
+                       '<td class="num ' + cls(_e.get("excess_pct")) + '">' + _cf(_e.get("excess_pct"), "%", 2) + '</td>'
+                       '<td class="note">' + html.escape(str(_e.get("thesis", ""))[:90]) + '</td></tr>')
+        if not _crows:
+            _crows = '<tr><td colspan="8" class="note">No conviction entries yet — add one with <code>python3 conviction_ledger.py add --ticker ... --thesis ...</code> then run <code>conviction_ledger.py mark</code>.</td></tr>'
+        _icv = _ic.get("verdict") or "no data"
+        _icn = _ic.get("n", 0)
+        _ics = _ic.get("spearman_ic")
+        neu_audit_pane += ('<div class="card"><h2>Conviction ledger &amp; IC tracker</h2>'
+                           '<p class="desc">The conviction book the concentration question needs: each high-conviction idea is logged at entry (thesis, catalyst, kill criteria, horizon) and marked forward against SPY by <code>conviction_ledger.py</code>. <b>IC</b> = Spearman rank correlation between conviction rank (high=2 / medium=1 / low=0) and forward excess return over the horizon; it needs at least 4 closed entries. Current IC: <b>' + html.escape(str(_ics if _ics is not None else "—")) + '</b> (n=' + str(_icn) + ') — ' + html.escape(str(_icv)) + '.</p>'
+                           '<div class="tablewrap"><table><thead><tr><th>Ticker</th><th>Dir</th><th>Conviction</th><th>Entry date</th><th class="num">Entry</th><th class="num">Fwd ret</th><th class="num">Excess vs SPY</th><th>Thesis</th></tr></thead><tbody>'
+                           + _crows + '</tbody></table></div></div>')
         neu_eq_html = ('<div class="sectitle eq">Neutral sleeves — equity</div>' + pnote
                        + neutral_card(eq_items, ROYAL, "Delta-neutral / market-neutral equity sleeves — backtest + forward paper", brief_eq_neu, "spy", "SPY")
                        + rgh)

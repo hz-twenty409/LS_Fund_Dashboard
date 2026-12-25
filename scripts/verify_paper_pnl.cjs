@@ -49,8 +49,10 @@ const puppeteer = require('puppeteer');
     accent: getComputedStyle(document.body).getPropertyValue('--accent').trim().toLowerCase(),
     band: getComputedStyle(document.body).getPropertyValue('--band').trim(),
     tabOrder: [...document.querySelectorAll('.tab')].map(t => t.dataset.tab).join(','),
-    auditRows: (document.querySelectorAll('#pane-cn table tbody tr') || []).length,
-    hasAudit: /Effective N/.test(document.getElementById('pane-cn').textContent)
+    auditRows: (document.querySelectorAll('#pane-cn table')[0] ? document.querySelectorAll('#pane-cn table')[0].querySelectorAll('tbody tr').length : 0),
+    hasAudit: /Effective N/.test(document.getElementById('pane-cn').textContent),
+    hasConviction: /Conviction ledger/.test(document.getElementById('pane-cn').textContent),
+    hasKillRule: /Kill rule/.test(document.getElementById('pane-cn').textContent)
   }));
   await pg.click('.tab[data-tab="rp"]'); await new Promise(r => setTimeout(r, 200));
   const rpTheme = await pg.evaluate(() => ({
@@ -86,6 +88,7 @@ const puppeteer = require('puppeteer');
     cnTheme: /\bth-cn\b/.test(cnTheme.cls) && cnTheme.accent === '#8b1f52' && /#000000/.test(cnTheme.band) && /#8b1f52/.test(cnTheme.band),
     cnTabAfterMk: cnTheme.tabOrder === 'eq,cr,mk,cn,op,rp,fr',
     cnAudit: cnTheme.auditRows === 9 && cnTheme.hasAudit,
+    cnConviction: cnTheme.hasConviction && cnTheme.hasKillRule,
     hasPerStrategyPL: (body.match(/Backtest P&amp;L %/g) || []).length === 14 && (body.match(/Paper P&amp;L %/g) || []).length === 14 && !/\$100,000/.test(body) && /every strategy allocated \$10,000/.test(body)
   };
   const overflow = Object.values(tabs).reduce((a, t) => a + t.overflow, 0);

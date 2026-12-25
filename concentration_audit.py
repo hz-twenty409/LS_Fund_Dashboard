@@ -29,6 +29,7 @@ OUT = NEU / "concentration.json"
 COST_BPS = 5.0        # one-way, US large caps
 COST_BPS_CRYPTO = 10.0
 ASSUMED_T = 15.0      # units/yr for factor baskets that do not log trades
+KILL_NET_SHARPE = 0.5  # pre-registered kill rule: 6-month net Sharpe below this -> review/kill
 
 HOLDINGS = {
     # sleeve key -> (names held, note)
@@ -54,15 +55,54 @@ def rets(series):
     return out
 
 def beta_to_spy(sr, spy_r):
+    """Return (beta, t-stat of beta) vs SPY daily returns, or (None, None)."""
     common = sorted(set(sr) & set(spy_r))
     if len(common) < 30:
-        return None
+        return None, None
     xs = [spy_r[d] for d in common]; ys = [sr[d] for d in common]
+    n = len(xs)
     mx, my = statistics.fmean(xs), statistics.fmean(ys)
-    var = sum((x - mx) ** 2 for x in xs)
-    if var <= 0:
+    sxx = sum((x - mx) ** 2 for x in xs)
+    if sxx <= 0:
+        return None, None
+    cov = sum((x - mx) * (y - my) for x, y in zip(xs, ys))
+    beta = cov / sxx
+    if n > 2:
+        alpha = my - beta * mx
+        sse = sum((y - (alpha + beta * x)) ** 2 for x, y in zip(xs, ys))
+        se = (sse / (n - 2) / sxx) ** 0.5
+        t = (beta / se) if se > 0 else None
+    else:
+        t = None
+    return beta, t
+
+def trailing_net_sharpe(daily_series, drag_pct, months=6):
+    """Net Sharpe over the last N months, using the daily series and the annual drag."""
+    pts = [(d, v) for d, v in daily_series if v]
+    if len(pts) < 40:
         return None
-    return sum((x - mx) * (y - my) for x, y in zip(xs, ys)) / var
+    try:
+        end = datetime.date.fromisoformat(pts[-1][0][:10])
+        cut = end - datetime.timedelta(days=int(months * 30.44))
+        seg = [(d, v) for d, v in pts if datetime.date.fromisoformat(d[:10]) >= cut]
+    except Exception:
+        seg = pts[-126:]
+    if len(seg) < 30:
+        return None
+    rs = [seg[i][1] / seg[i - 1][1] - 1 for i in range(1, len(seg))]
+    try:
+        d0 = datetime.date.fromisoformat(seg[0][0][:10]); d1 = datetime.date.fromisoformat(seg[-1][0][:10])
+        yrs_seg = max((d1 - d0).days / 365.25, 1e-9)
+    except Exception:
+        yrs_seg = len(seg) / 252.0
+    ppy = min(max(len(rs) / yrs_seg, 1.0), 400.0)
+    mean = statistics.fmean(rs)
+    var = sum((r - mean) ** 2 for r in rs) / max(len(rs) - 1, 1)
+    vol = (var ** 0.5) * (ppy ** 0.5)
+    if vol <= 0:
+        return None
+    cost_per = (drag_pct or 0.0) / 100.0 / ppy
+    return round((mean - cost_per) * ppy / vol, 2)
 
 def main():
     d = json.loads(BT.read_text())
@@ -86,11 +126,12 @@ def main():
         if name.startswith("regime") or name.startswith("crypto_regime"):
             continue  # overlays on 60/40, not sleeves — no holdings, no effective N
         series = daily(st)
-        b = beta_to_spy(rets(series), spy_r) if series else None
+        b, bt = beta_to_spy(rets(series), spy_r) if series else (None, None)
         base = {"sleeve": name, "cagr": st.get("cagr"), "vol": st.get("vol"),
                 "sharpe": st.get("sharpe"), "mdd": st.get("mdd"),
                 "days": st.get("days"), "trades": st.get("trades"),
                 "beta_spy": round(b, 3) if b is not None else None,
+                "beta_t": round(bt, 2) if bt is not None else None,
                 "start": st.get("start"), "end": st.get("end")}
         if name in HOLDINGS:
             n_names, note = HOLDINGS[name]
@@ -126,6 +167,9 @@ def main():
                 base["net_cagr"] = round(base["cagr"] - drag, 2)
                 if base.get("vol"):
                     base["net_sharpe"] = round((base["cagr"] - drag) / base["vol"], 2)
+            n6 = trailing_net_sharpe(series, drag) if series else None
+            base["net_sharpe_6m"] = n6
+            base["kill_rule"] = ("KILL" if (n6 is not None and n6 < KILL_NET_SHARPE) else ("OK" if n6 is not None else "—"))
         rows.append(base)
 
     rows.sort(key=lambda r: (r.get("eff_n") is None, r.get("eff_n") or 0))
