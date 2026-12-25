@@ -1,0 +1,209 @@
+{
+ "generated": "2026-12-25",
+ "temporal": {
+  "start": "2021-12-27",
+  "end": "2026-12-24",
+  "days": 1254,
+  "total_pct": 65.79,
+  "cagr_pct": 10.69,
+  "top1pct_days": 13,
+  "top1pct_share_of_net_pct": 100.3,
+  "half_net_days": 5,
+  "half_net_pct_of_days": 0.4,
+  "miss_best": [
+   {
+    "miss": 0,
+    "total_pct": 65.79,
+    "cagr_pct": 10.69
+   },
+   {
+    "miss": 5,
+    "total_pct": 27.27,
+    "cagr_pct": 4.97
+   },
+   {
+    "miss": 10,
+    "total_pct": 9.38,
+    "cagr_pct": 1.82
+   },
+   {
+    "miss": 20,
+    "total_pct": -15.4,
+    "cagr_pct": -3.3
+   },
+   {
+    "miss": 30,
+    "total_pct": -33.14,
+    "cagr_pct": -7.77
+   }
+  ]
+ },
+ "cross_section": {
+  "universe": 59,
+  "start": "2021-12-27",
+  "end": "2026-12-24",
+  "years": 4.98,
+  "draws": 4000,
+  "sizes": [
+   1,
+   2,
+   3,
+   5,
+   10,
+   20
+  ],
+  "spy_cagr_pct": 10.69,
+  "caveat": "Universe = current listings with cached prices only. Survivorship-inflated: delisted losers are absent, so the median basket looks far better than the literature reports (Bessembinder 2018). Do not cite these numbers as evidence.",
+  "rows": [
+   {
+    "n": 1,
+    "median_pct": 13.18,
+    "p25_pct": -0.24,
+    "p75_pct": 19.06,
+    "p10_pct": -8.41,
+    "p90_pct": 25.64,
+    "beat_spy_pct": 55.0
+   },
+   {
+    "n": 2,
+    "median_pct": 12.67,
+    "p25_pct": 6.24,
+    "p75_pct": 19.97,
+    "p10_pct": -0.46,
+    "p90_pct": 30.38,
+    "beat_spy_pct": 57.0
+   },
+   {
+    "n": 3,
+    "median_pct": 13.43,
+    "p25_pct": 7.79,
+    "p75_pct": 20.05,
+    "p10_pct": 3.02,
+    "p90_pct": 27.67,
+    "beat_spy_pct": 63.0
+   },
+   {
+    "n": 5,
+    "median_pct": 13.93,
+    "p25_pct": 9.46,
+    "p75_pct": 19.31,
+    "p10_pct": 5.68,
+    "p90_pct": 24.09,
+    "beat_spy_pct": 68.0
+   },
+   {
+    "n": 10,
+    "median_pct": 14.91,
+    "p25_pct": 11.27,
+    "p75_pct": 18.38,
+    "p10_pct": 8.56,
+    "p90_pct": 21.49,
+    "beat_spy_pct": 79.0
+   },
+   {
+    "n": 20,
+    "median_pct": 15.38,
+    "p25_pct": 13.12,
+    "p75_pct": 17.5,
+    "p10_pct": 11.11,
+    "p90_pct": 19.3,
+    "beat_spy_pct": 92.0
+   }
+  ],
+  "hist_n5": [
+   {
+    "lo": -8.3,
+    "hi": -5.7,
+    "n": 5
+   },
+   {
+    "lo": -5.7,
+    "hi": -3.2,
+    "n": 11
+   },
+   {
+    "lo": -3.2,
+    "hi": -0.6,
+    "n": 33
+   },
+   {
+    "lo": -0.6,
+    "hi": 1.9,
+    "n": 66
+   },
+   {
+    "lo": 1.9,
+    "hi": 4.5,
+    "n": 171
+   },
+   {
+    "lo": 4.5,
+    "hi": 7.0,
+    "n": 293
+   },
+   {
+    "lo": 7.0,
+    "hi": 9.6,
+    "n": 456
+   },
+   {
+    "lo": 9.6,
+    "hi": 12.2,
+    "n": 564
+   },
+   {
+    "lo": 12.2,
+    "hi": 14.7,
+    "n": 564
+   },
+   {
+    "lo": 14.7,
+    "hi": 17.3,
+    "n": 490
+   },
+   {
+    "lo": 17.3,
+    "hi": 19.8,
+    "n": 420
+   },
+   {
+    "lo": 19.8,
+    "hi": 22.4,
+    "n": 336
+   },
+   {
+    "lo": 22.4,
+    "hi": 24.9,
+    "n": 278
+   },
+   {
+    "lo": 24.9,
+    "hi": 27.5,
+    "n": 165
+   },
+   {
+    "lo": 27.5,
+    "hi": 30.0,
+    "n": 85
+   },
+   {
+    "lo": 30.0,
+    "hi": 32.6,
+    "n": 40
+   },
+   {
+    "lo": 32.6,
+    "hi": 35.2,
+    "n": 18
+   },
+   {
+    "lo": 35.2,
+    "hi": 37.7,
+    "n": 4
+   }
+  ]
+ },
+ "refs": {
+  "cross_section_claim": "Bessembinder (2018), Do Stocks Outperform Treasury Bills?"
+ }
+}

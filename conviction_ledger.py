@@ -78,6 +78,10 @@ def add(a):
         "thesis": a.thesis, "catalyst": a.catalyst, "kill": a.kill,
         "entry": a.entry, "entry_date": a.date or TODAY, "horizon": a.horizon,
         "source": a.source or "", "status": "open", "created": TODAY,
+        # Hz 2026-12-25 (crowding review, tweaks 1-3): alpha is only claimable with a
+        # written variant view; the alpha sleeve is capped at 5% of the book.
+        "variant_view": a.variant_view or "", "required_growth": a.required_growth,
+        "size_pct": a.size if a.size is not None else 1.0,
     }
     led["entries"].append(e)
     save(LEDGER, led)
@@ -145,6 +149,39 @@ def spearman(x, y):
     dx = sum((a - mx) ** 2 for a in rx) ** 0.5
     dy = sum((b - my) ** 2 for b in ry) ** 0.5
     return num / (dx * dy) if dx > 0 and dy > 0 else None
+
+
+ALPHA = DIR / "alpha.json"
+RULES = {"alpha_cap_pct": 5.0, "require_variant_view": True,
+         "note": "Exposure is judged against SPY/QQQ and claims no edge. Alpha may only be claimed for a sleeve of <=5% of the book, and every name in it needs a written variant view."}
+
+
+def alpha():
+    """Pre-registered alpha-sleeve check (Hz 2026-12-25, crowding review tweaks 1-3).
+
+    An entry WITH a written variant view claims alpha and its size_pct counts against the
+    5% cap. An entry without one is exposure: judged against SPY/QQQ, claims no edge.
+    Status is PASS/FAIL on the cap only — one rule, computable, no judgement call.
+    """
+    led = load(LEDGER, {"entries": []})
+    ents = led.get("entries") or []
+    with_vv = [e for e in ents if (e.get("variant_view") or "").strip()]
+    exposure = [e for e in ents if not (e.get("variant_view") or "").strip()]
+    used = sum(float(e.get("size_pct") or 1.0) for e in with_vv)
+    cap = float(RULES["alpha_cap_pct"])
+    flags = []
+    if used > cap:
+        flags.append("FAIL alpha sleeve %.1f%% exceeds the %.1f%% cap" % (used, cap))
+    out = {"generated": TODAY, "rules": RULES, "n_entries": len(ents),
+           "n_alpha": len(with_vv), "n_exposure": len(exposure),
+           "alpha_used_pct": round(used, 2), "cap_pct": cap,
+           "alpha_names": [e.get("ticker") for e in with_vv],
+           "exposure_names": [e.get("ticker") for e in exposure],
+           "status": "PASS" if not flags else "FAIL", "flags": flags}
+    save(ALPHA, out)
+    print("alpha sleeve %.1f%% of %.1f%% cap | alpha names %d | exposure names %d | %s"
+          % (used, cap, len(with_vv), len(exposure), out["status"]))
+    return out
 
 
 def ic(quiet=False):
@@ -238,7 +275,10 @@ def main():
     ad.add_argument("--thesis", default=""); ad.add_argument("--catalyst", default=""); ad.add_argument("--kill", default="")
     ad.add_argument("--entry", type=float, default=None); ad.add_argument("--date", default=None)
     ad.add_argument("--horizon", type=int, default=63); ad.add_argument("--source", default="")
-    sub.add_parser("list"); sub.add_parser("mark"); sub.add_parser("ic"); sub.add_parser("book")
+    ad.add_argument("--variant-view", default="", help="what the market believes vs what you believe")
+    ad.add_argument("--required-growth", type=float, default=None, help="growth the current price requires, %% p.a.")
+    ad.add_argument("--size", type=float, default=None, help="sleeve weight %% (cap 5%% total for alpha)")
+    sub.add_parser("list"); sub.add_parser("mark"); sub.add_parser("ic"); sub.add_parser("book"); sub.add_parser("alpha")
     a = ap.parse_args()
     if a.cmd == "add":
         add(a)
@@ -255,6 +295,8 @@ def main():
         ic()
     elif a.cmd == "book":
         book()
+    elif a.cmd == "alpha":
+        alpha()
 
 
 if __name__ == "__main__":

@@ -1685,6 +1685,181 @@ def main():
                            + _cchart +
                            '<div class="tablewrap"><table><thead><tr><th>Ticker</th><th>Dir</th><th>Conviction</th><th>Entry date</th><th class="num">Entry</th><th class="num">Fwd ret</th><th class="num">Excess vs SPY</th><th>Thesis</th></tr></thead><tbody>'
                            + _crows + '</tbody></table></div></div>')
+        # ---- tail risk, alpha rule, crowding (Hz 2026-12-25: heavy right tails + 2027 fishing spots) ----
+        _TL = load(WS / "memory/neutral/tail.json") or {}
+        _AL = load(WS / "memory/conviction/alpha.json") or {}
+        _CRW = load(WS / "memory/conviction/crowding.json") or {}
+
+        def _vbars(labels, vals, unit="%", width=940, height=210):
+            if not vals:
+                return '<div class="empty">no data yet</div>'
+            W, H = width, height
+            L, R, T, B = 58, 14, 20, 30
+            pw, ph = W - L - R, H - T - B
+            lo, hi = min(0.0, min(vals)), max(0.0, max(vals))
+            sp = (hi - lo) or 1.0
+            hi += sp * 0.20; lo -= sp * 0.10
+
+            def Y(v):
+                return T + (hi - v) / (hi - lo) * ph
+            out = ['<svg viewBox="0 0 %d %d" class="chart" preserveAspectRatio="xMidYMid meet">' % (W, H)]
+            for i in range(3):
+                v = lo + (hi - lo) * i / 2
+                out.append('<line x1="%d" y1="%.1f" x2="%d" y2="%.1f" class="grid"/>' % (L, Y(v), W - R, Y(v)))
+                out.append('<text x="%d" y="%.1f" class="ax" text-anchor="end">%s%s</text>' % (L - 6, Y(v) + 4, format(v, ".0f"), unit))
+            out.append('<line x1="%d" y1="%.1f" x2="%d" y2="%.1f" class="zero"/>' % (L, Y(0), W - R, Y(0)))
+            bw = pw / max(len(vals), 1) * 0.56
+            for i, (lab, v) in enumerate(zip(labels, vals)):
+                cx = L + pw * (i + 0.5) / len(vals)
+                y, y0 = Y(v), Y(0)
+                col = "#16a34a" if v >= 0 else "#dc2626"
+                out.append('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="%s" rx="2"><title>%s %s%s</title></rect>'
+                           % (cx - bw / 2, min(y, y0), bw, max(abs(y - y0), 1), col, html.escape(str(lab)), format(v, ".2f"), unit))
+                ty = y - 5 if v >= 0 else y + 13
+                out.append('<text x="%.1f" y="%.1f" class="ax" text-anchor="middle">%s%s</text>' % (cx, ty, format(v, ".2f"), unit))
+                out.append('<text x="%.1f" y="%d" class="ax" text-anchor="middle">%s</text>' % (cx, H - 6, html.escape(str(lab))))
+            out.append('</svg>')
+            return "".join(out)
+
+        def _hist(bins, marker, unit="%", width=940, height=200):
+            if not bins:
+                return '<div class="empty">no data yet</div>'
+            W, H = width, height
+            L, R, T, B = 58, 14, 18, 42
+            pw, ph = W - L - R, H - T - B
+            x0, x1 = bins[0]["lo"], bins[-1]["hi"]
+            nmax = max(b["n"] for b in bins) or 1
+
+            def X(v):
+                return L + (v - x0) / ((x1 - x0) or 1) * pw
+
+            def Y(n):
+                return T + (1 - n / nmax) * ph
+            out = ['<svg viewBox="0 0 %d %d" class="chart" preserveAspectRatio="xMidYMid meet">' % (W, H)]
+            for i in range(3):
+                nv = nmax * i / 2
+                out.append('<line x1="%d" y1="%.1f" x2="%d" y2="%.1f" class="grid"/>' % (L, Y(nv), W - R, Y(nv)))
+                out.append('<text x="%d" y="%.1f" class="ax" text-anchor="end">%s</text>' % (L - 6, Y(nv) + 4, format(nv, ".0f")))
+            bw = pw / len(bins) * 0.9
+            for b in bins:
+                out.append('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="#9ca3af" rx="1"><title>%s%s to %s%s: %s baskets</title></rect>'
+                           % (X(b["lo"]) + (pw / len(bins) - bw) / 2, Y(b["n"]), bw, max(T + ph - Y(b["n"]), 1), format(b["lo"], ".0f"), unit, format(b["hi"], ".0f"), unit, b["n"]))
+            if marker is not None:
+                mx = X(marker)
+                out.append('<line x1="%.1f" y1="%d" x2="%.1f" y2="%d" stroke="#8b1f52" stroke-width="2" stroke-dasharray="5 4"/>' % (mx, T, mx, T + ph))
+                out.append('<text x="%.1f" y="%d" class="ax" text-anchor="middle" fill="#8b1f52">SPY %s%s</text>' % (mx, T - 4, format(marker, ".1f"), unit))
+            for i in range(0, len(bins), 4):
+                out.append('<text x="%.1f" y="%d" class="ax" text-anchor="middle">%s%s</text>' % (X(bins[i]["lo"]), H - 10, format(bins[i]["lo"], ".0f"), unit))
+            out.append('</svg>')
+            return "".join(out)
+
+        _tp = _TL.get("temporal") or {}
+        _cs = _TL.get("cross_section") or {}
+        _tail_html = ('<div class="sectitle cn">Tail risk, alpha rule &amp; crowding — what concentration actually requires</div>')
+        if _tp:
+            _mb = _tp.get("miss_best") or []
+            _ch1 = _vbars(["none" if not m["miss"] else "miss %d" % m["miss"] for m in _mb],
+                          [m["cagr_pct"] for m in _mb])
+            _rows_cs = ""
+            for r in (_cs.get("rows") or []):
+                _rows_cs += ('<tr><td class="num">%d</td><td class="num">%s</td><td class="num">%s</td><td class="num">%s</td>'
+                             '<td class="num">%s</td><td class="num">%s%%</td></tr>'
+                             % (r["n"], format(r["median_pct"], ".1f"), format(r["p25_pct"], ".1f"), format(r["p75_pct"], ".1f"),
+                                format(r["p10_pct"], ".1f") + " to " + format(r["p90_pct"], ".1f"), format(r["beat_spy_pct"], ".0f")))
+            _ch2 = _hist(_cs.get("hist_n5") or [], _cs.get("spy_cagr_pct"))
+            _tail_html += ('<div class="card" style="border-left:6px solid #8b1f52"><h2>Tail dependence — the few days and the few names that pay for everything</h2>'
+                           '<p class="desc"><b>What this is.</b> Individual stocks and single days carry very heavy right tails: the comment Hz sent '
+                           '(Bessembinder 2018) says ~4% of US listings produced all net wealth creation above T-bills since 1926. '
+                           '<b>Why it matters here.</b> If you concentrate, you are choosing to bet on a handful of observations, so you need to be able to identify them. '
+                           'This card measures both halves on our own SPY 5-year closes.</p>'
+                           '<div class="chartlabel">Temporal: SPY CAGR if the best N days of the last 5 years were missed (close-to-close, ' + str(_tp.get("start")) + ' to ' + str(_tp.get("end")) + ')</div>'
+                           + _ch1 +
+                           '<div class="chips">'
+                           + chip("SPY 5y CAGR", format(_tp.get("cagr_pct"), ".2f") + "%", cls(_tp.get("cagr_pct")))
+                           + chip("Total", format(_tp.get("total_pct"), ".1f") + "%", cls(_tp.get("total_pct")))
+                           + chip("Half the net return", str(_tp.get("half_net_days")) + " days (" + format(_tp.get("half_net_pct_of_days") or 0, ".1f") + "% of days)", "")
+                           + chip("Top 1% of days", str(_tp.get("top1pct_days")) + " days = " + format(_tp.get("top1pct_share_of_net_pct") or 0, ".0f") + "% of net", "")
+                           + '</div>'
+                           + '<div class="note">Reading: ' + str(_tp.get("days")) + ' trading days. Removing the best 10 days turns a ' + format(_tp.get("cagr_pct"), ".1f") + '% a year market into ' + format(next((m["cagr_pct"] for m in _mb if m["miss"] == 10), 0), ".2f") + '%; removing 20 makes it negative. Being out of the market on a handful of days is the whole difference — that is the timing version of the same tail.</div>')
+            if _cs:
+                _tail_html += ('<div class="chartlabel">Cross-sectional: ' + str(_cs.get("draws")) + ' random equal-weight 5-stock baskets drawn from ' + str(_cs.get("universe")) + ' names (grey histogram; dashed line = SPY ' + format(_cs.get("spy_cagr_pct"), ".1f") + '%)</div>'
+                               + _ch2 +
+                               '<div class="tablewrap"><table><thead><tr><th class="num">Basket size N</th><th class="num">Median CAGR</th><th class="num">P25</th><th class="num">P75</th><th class="num">P10 to P90</th><th class="num">Baskets beating SPY</th></tr></thead><tbody>'
+                               + _rows_cs + '</tbody></table></div>'
+                               '<div class="note"><b>Caveat, printed on purpose:</b> our universe is the ' + str(_cs.get("universe")) + ' names we cache — current listings only, so delisted losers are missing and the tail is already filtered in. That is why the median basket beats SPY in every row. These numbers are <b>survivorship-inflated and must not be cited</b> as evidence for or against the cross-sectional claim; the literature (Bessembinder) uses the full CRSP universe including delistings. What the table does show is how fast the spread narrows as N grows: at N=1 the P10-P90 range is ' + ((_cs.get("rows") or [{}])[0].get("p10_pct") if _cs.get("rows") else 0).__str__() + '% to ' + str((_cs.get("rows") or [{}])[0].get("p90_pct")) + '%, at N=20 it is ' + str((_cs.get("rows") or [{}])[-1].get("p10_pct")) + '% to ' + str((_cs.get("rows") or [{}])[-1].get("p90_pct")) + '%.</div>')
+            _tail_html += '</div>'
+        else:
+            _tail_html += '<div class="card"><h2>Tail dependence</h2><p class="desc">No tail data yet — run <code>tail_study.py</code>.</p></div>'
+
+        _rules = _AL.get("rules") or {}
+        _cap = float(_AL.get("cap_pct") or 5.0)
+        _used = float(_AL.get("alpha_used_pct") or 0)
+        _al_status = _AL.get("status") or "no data"
+        _tail_html += ('<div class="card" style="border-left:6px solid #8b1f52"><h2>Exposure vs alpha — the 5% rule</h2>'
+                       '<p class="desc"><b>What this is.</b> A pre-registered rule so the book cannot claim an edge it did not earn: the core book is <b>exposure</b> and is judged against SPY/QQQ (beta first); '
+                       '<b>alpha</b> may only be claimed for a sleeve capped at 5% of the book, and every name in it needs a written variant view (what the market believes vs what you believe) plus a kill criterion. '
+                       'A name without a variant view is still allowed — it is simply counted as exposure and earns the market return, not a claim of skill.</p>'
+                       '<div class="chips">' + chip("Rule status", str(_al_status), "neg" if _al_status == "FAIL" else "")
+                       + chip("Alpha sleeve used", format(_used, ".1f") + "% of " + format(_cap, ".1f") + "% cap", "")
+                       + chip("Alpha names", str(_AL.get("n_alpha", 0)), "")
+                       + chip("Exposure names", str(_AL.get("n_exposure", 0)), "")
+                       + '</div>'
+                       '<div style="display:flex;align-items:center;gap:8px;margin:10px 0 6px">'
+                       '<div style="flex:1;height:16px;background:#f1f2f4;border-radius:4px;overflow:hidden;border:1px solid #e5e7eb">'
+                       '<div style="width:' + format(min(100.0, (_used / _cap * 100) if _cap else 0), ".1f") + '%;height:100%;background:#8b1f52"></div></div>'
+                       '<span class="note" style="white-space:nowrap">' + format(_used, ".1f") + '% / ' + format(_cap, ".1f") + '% cap</span></div>'
+                       '<div class="note">Flags: ' + (html.escape("; ".join(_AL.get("flags") or [])) or "none — nothing claims alpha yet") + '. '
+                       'Ledger fields added for this rule: <code>variant_view</code>, <code>required_growth</code> (growth the price needs), <code>size_pct</code> (counts against the cap), <code>source</code> (where the idea came from). '
+                       'Run <code>conviction_ledger.py alpha</code> after each change to refresh this check.</div>'
+                       '</div>')
+
+        _rows_cr = ""
+        for _r in (_CRW.get("rows") or []):
+            _flag = "near high" if _r.get("near_high") else ""
+            _rows_cr += ('<tr><td><b>' + html.escape(str(_r.get("ticker"))) + '</b></td>'
+                         '<td class="note">' + html.escape(str(_r.get("bucket") or "")) + '</td>'
+                         '<td class="note">' + html.escape(str(_r.get("source") or "")) + '</td>'
+                         '<td class="num">' + ("—" if _r.get("last") is None else format(_r.get("last"), ".2f")) + '</td>'
+                         '<td class="num">' + ("—" if _r.get("pct_from_high") is None else format(_r.get("pct_from_high"), ".1f") + "%") + '</td>'
+                         '<td class="num">' + ("—" if _r.get("ret_1y_pct") is None else format(_r.get("ret_1y_pct"), ".1f") + "%") + '</td>'
+                         '<td class="num">' + ("—" if _r.get("look_again") is None else "$" + format(_r.get("look_again"), ".0f")) + '</td>'
+                         '<td class="note">' + html.escape(str(_r.get("why") or "")) + '</td>'
+                         '<td class="num ' + ("neg" if _flag else "") + '">' + (_flag or "—") + '</td></tr>')
+        if not _rows_cr:
+            _rows_cr = '<tr><td colspan="9" class="note">No watchlist yet — add names to <code>memory/conviction/watchlist.json</code>.</td></tr>'
+        _tail_html += ('<div class="card" style="border-left:6px solid #8b1f52"><h2>Crowding check &amp; research watchlist</h2>'
+                       '<p class="desc"><b>What this is.</b> The names we are already watching, with the price half of the crowding check and the reason each is here. '
+                       '<b>Why these names.</b> SHOP, APP, U and FTNT come from the 2027 Fishing Spots review (the article\'s themes, filtered by moat and by whether the price already needs a lot); '
+                       'OSCR and BB are counters to watch, added by Hz on 2026-12-25 — OSCR because it passed the inflection test and carries subsidy optionality, BB with no thesis written yet.'
+                       '<div class="note">Rule: ' + html.escape(str(_CRW.get("rule") or "near 52w high + widely promoted -> needs a pullback or a written variant view")) + '</div>'
+                       '<div class="tablewrap"><table><thead><tr><th>Ticker</th><th>Bucket</th><th>Source</th><th class="num">Last</th><th class="num">From 52w high</th><th class="num">1y return</th><th class="num">Look again</th><th>Why it is on the list</th><th class="num">Crowding</th></tr></thead><tbody>'
+                       + _rows_cr + '</tbody></table></div>'
+                       '<div class="note">"Look again" is a review level from the note, not a target or a signal; crowding reads "near high" when the last close is within 5% of the 52-week high. '
+                       + ("Price columns unavailable — the Yahoo fetch was throttled when the check last ran." if _CRW.get("n_priced", 0) == 0 else "Priced: " + str(_CRW.get("n_priced")) + " of " + str(_CRW.get("n_names")) + ".")
+                       + '</div></div>')
+
+        _src_rows, _by_src = "", {}
+        for _e in (_ents or []):
+            _s = (_e.get("source") or "").strip() or "unsourced"
+            _b = _by_src.setdefault(_s, {"n": 0, "vv": 0, "ex": []})
+            _b["n"] += 1
+            _b["vv"] += 1 if (_e.get("variant_view") or "").strip() else 0
+            if _e.get("excess_pct") is not None:
+                _b["ex"].append(float(_e["excess_pct"]))
+        for _s, _b in sorted(_by_src.items(), key=lambda kv: -kv[1]["n"]):
+            _avg = (sum(_b["ex"]) / len(_b["ex"])) if _b["ex"] else None
+            _src_rows += ('<tr><td>' + html.escape(_s) + '</td><td class="num">' + str(_b["n"]) + '</td><td class="num">' + str(_b["vv"]) + '</td>'
+                          '<td class="num ' + cls(_avg) + '">' + ("—" if _avg is None else format(_avg, ".2f") + "%") + '</td></tr>')
+        if not _src_rows:
+            _src_rows = '<tr><td colspan="4" class="note">No entries yet — the attribution table fills in as conviction ideas are logged with --source.</td></tr>'
+        _tail_html += ('<div class="card" style="border-left:6px solid #8b1f52"><h2>Source attribution — are our ideas any good by where they came from?</h2>'
+                       '<p class="desc"><b>What this is.</b> The review\'s complaint was that our ideas come from public articles and screens, so they are consensus, not edge. '
+                       'The fix is not to stop reading — it is to tag every idea by source (article, X, screen, own work) and compare results by source after 12 months. '
+                       'This table is that comparison, computed from the conviction ledger\'s <code>source</code> and <code>variant_view</code> fields; it stays empty until ideas are logged.</p>'
+                       '<div class="tablewrap"><table><thead><tr><th>Source</th><th class="num">Ideas</th><th class="num">With variant view</th><th class="num">Avg excess vs SPY</th></tr></thead><tbody>'
+                       + _src_rows + '</tbody></table></div>'
+                       '<div class="note">Judgement calls stay out: no Buffett/Lynch/Druckenmiller hats, no scores. The review itself flagged those as the weak part — rules and tags are the durable substitute.</div></div>')
+        neu_audit_pane += _tail_html
         neu_eq_html = ('<div class="sectitle eq">Neutral sleeves — equity</div>' + pnote
                        + neutral_card(eq_items, ROYAL, "Delta-neutral / market-neutral equity sleeves — backtest + forward paper", brief_eq_neu, "spy", "SPY")
                        + rgh)
@@ -1984,7 +2159,7 @@ h1{margin:6px 0 4px;font-size:26px;letter-spacing:-.01em;font-weight:700;color:#
 .hzlabel{display:inline-block;background:#e2e8f0;color:#334155;font-size:10px;text-transform:uppercase;letter-spacing:.07em;font-weight:700;border-radius:5px;padding:1px 6px;margin-right:6px}\n.brief ol{margin:5px 0 0 18px;padding:0;color:var(--muted)}\n.brief li{margin:1px 0}\n.chartlabel{font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700;margin-top:10px}
 .sectitle{display:flex;align-items:center;gap:10px;margin:30px 0 0;font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:var(--muted)}
 .sectitle:after{content:"";flex:1;height:1px;background:var(--line)}
-.sectitle.eq{color:var(--royal)}.sectitle.cr{color:var(--maroon)}
+.sectitle.eq{color:var(--royal)}.sectitle.cr{color:var(--maroon)}.sectitle.cn{color:#8b1f52}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:7px 0 6px}
 .chip{background:#f8f9fc;border:1px solid var(--line);border-radius:9px;padding:6px 10px;min-width:96px}
 .ck{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700}

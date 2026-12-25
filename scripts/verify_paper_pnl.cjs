@@ -52,7 +52,12 @@ const puppeteer = require('puppeteer');
     auditRows: (document.querySelectorAll('#pane-cn table')[0] ? document.querySelectorAll('#pane-cn table')[0].querySelectorAll('tbody tr').length : 0),
     hasAudit: /Effective N/.test(document.getElementById('pane-cn').textContent),
     hasConviction: /Conviction ledger/.test(document.getElementById('pane-cn').textContent),
-    hasKillRule: /Kill rule/.test(document.getElementById('pane-cn').textContent)
+    hasKillRule: /Kill rule/.test(document.getElementById('pane-cn').textContent),
+    hasTail: /Tail dependence — the few days/.test(document.getElementById('pane-cn').textContent),
+    svgsCn: document.querySelectorAll('#pane-cn svg').length,
+    hasAlpha: /Exposure vs alpha — the 5% rule/.test(document.getElementById('pane-cn').textContent) && /Rule status/.test(document.getElementById('pane-cn').textContent),
+    hasCrowding: /Crowding check/.test(document.getElementById('pane-cn').textContent) && /OSCR/.test(document.getElementById('pane-cn').textContent) && /\bBB\b/.test(document.getElementById('pane-cn').textContent),
+    hasAttribution: /Source attribution/.test(document.getElementById('pane-cn').textContent)
   }));
   await pg.click('.tab[data-tab="rp"]'); await new Promise(r => setTimeout(r, 200));
   const rpTheme = await pg.evaluate(() => ({
@@ -89,6 +94,7 @@ const puppeteer = require('puppeteer');
     cnTabAfterMk: cnTheme.tabOrder === 'eq,cr,mk,cn,op,rp,fr',
     cnAudit: cnTheme.auditRows === 9 && cnTheme.hasAudit,
     cnConviction: cnTheme.hasConviction && cnTheme.hasKillRule,
+    cnTail: cnTheme.hasTail && cnTheme.svgsCn >= 2 && cnTheme.hasAlpha && cnTheme.hasCrowding && cnTheme.hasAttribution,
     hasPerStrategyPL: (body.match(/Backtest P&amp;L %/g) || []).length === 14 && (body.match(/Paper P&amp;L %/g) || []).length === 14 && !/\$100,000/.test(body) && /every strategy allocated \$10,000/.test(body)
   };
   const overflow = Object.values(tabs).reduce((a, t) => a + t.overflow, 0);

@@ -1,0 +1,17 @@
+{
+ "generated": "2026-12-25",
+ "rules": {
+  "alpha_cap_pct": 5.0,
+  "require_variant_view": true,
+  "note": "Exposure is judged against SPY/QQQ and claims no edge. Alpha may only be claimed for a sleeve of <=5% of the book, and every name in it needs a written variant view."
+ },
+ "n_entries": 0,
+ "n_alpha": 0,
+ "n_exposure": 0,
+ "alpha_used_pct": 0,
+ "cap_pct": 5.0,
+ "alpha_names": [],
+ "exposure_names": [],
+ "status": "PASS",
+ "flags": []
+}
