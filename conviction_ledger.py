@@ -169,6 +169,66 @@ def ic(quiet=False):
     return out
 
 
+def book():
+    """Daily equal-weight conviction book vs SPY vs the neutral paper book (index 100)."""
+    led = load(LEDGER, {"entries": []})
+    ents = [e for e in led["entries"] if e.get("ticker")]
+    out = {"generated": TODAY, "n": len(ents), "series": {}}
+    if not ents:
+        save(DIR / "book.json", out)
+        print("book: no entries")
+        return out
+    px = {}
+    for e in ents:
+        try:
+            px[e["id"]] = closes(e["ticker"])
+        except Exception as exc:
+            print("skip", e["id"], str(exc)[:70])
+    dates = sorted(set(d for rows in px.values() for d, _ in rows if d >= min(e["entry_date"] for e in ents)))
+    if len(dates) < 2:
+        save(DIR / "book.json", out)
+        print("book: too few dates")
+        return out
+    prev = {}
+    eq, spy_eq = 100.0, 100.0
+    spy = closes("SPY")
+    sp = dict(spy)
+    spy0 = next((p for d, p in spy if d >= dates[0]), None)
+    conv_pts, spy_pts = [], []
+    for i, d in enumerate(dates):
+        active = [e for e in ents if e["entry_date"] <= d]
+        rets_ = []
+        for e in active:
+            rows = px.get(e["id"]) or []
+            j = next((k for k, (dd, _) in enumerate(rows) if dd == d), None)
+            if j is None or j == 0:
+                continue
+            p0 = prev.get(e["id"]) or (dict(rows).get(rows[j - 1][0]) if j else None)
+            p1 = rows[j][1]
+            if p0:
+                r_ = p1 / p0 - 1.0
+                rets_.append(-r_ if e.get("direction") == "short" else r_)
+            prev[e["id"]] = p1
+        if i > 0 and rets_:
+            eq *= 1.0 + sum(rets_) / len(rets_)
+        if sp.get(d) and spy0:
+            spy_eq = sp[d] / spy0 * 100.0
+        conv_pts.append([d, round(eq, 3)])
+        spy_pts.append([d, round(spy_eq, 3)])
+    out["series"]["conviction"] = conv_pts
+    out["series"]["spy"] = spy_pts
+    # neutral sleeve book (paper marks), rebased to 100 at the first common date
+    pap = load(WS / "memory/neutral/paper.json", {})
+    rows_ = pap.get("rows") or []
+    if rows_:
+        base = (rows_[0].get("equity") or 0) / 100.0 or 1.0
+        neu = [[r["date"], round((r.get("equity") or 0) / base, 3)] for r in rows_ if r.get("date") and r.get("equity")]
+        out["series"]["neutral"] = neu
+    save(DIR / "book.json", out)
+    print("book: entries", len(ents), "dates", len(dates), "last conviction", conv_pts[-1][1])
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -178,7 +238,7 @@ def main():
     ad.add_argument("--thesis", default=""); ad.add_argument("--catalyst", default=""); ad.add_argument("--kill", default="")
     ad.add_argument("--entry", type=float, default=None); ad.add_argument("--date", default=None)
     ad.add_argument("--horizon", type=int, default=63); ad.add_argument("--source", default="")
-    sub.add_parser("list"); sub.add_parser("mark"); sub.add_parser("ic")
+    sub.add_parser("list"); sub.add_parser("mark"); sub.add_parser("ic"); sub.add_parser("book")
     a = ap.parse_args()
     if a.cmd == "add":
         add(a)
@@ -193,6 +253,8 @@ def main():
         mark()
     elif a.cmd == "ic":
         ic()
+    elif a.cmd == "book":
+        book()
 
 
 if __name__ == "__main__":

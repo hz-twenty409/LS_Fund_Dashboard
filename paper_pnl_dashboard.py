@@ -1667,11 +1667,22 @@ def main():
                        '<td class="note">' + html.escape(str(_e.get("thesis", ""))[:90]) + '</td></tr>')
         if not _crows:
             _crows = '<tr><td colspan="8" class="note">No conviction entries yet — add one with <code>python3 conviction_ledger.py add --ticker ... --thesis ...</code> then run <code>conviction_ledger.py mark</code>.</td></tr>'
+        # conviction vs neutral vs SPY line — renders once the ledger has at least one entry
+        _bk = load(WS / "memory/conviction/book.json") or {}
+        _bs = _bk.get("series") or {}
+        _cchart = ""
+        if _bk.get("n") and _bs.get("conviction"):
+            _cs = [dict(name="Conviction book", color="#8b1f52", pts=[tuple(x) for x in _bs["conviction"]]),
+                   dict(name="SPY", color=SPY_C, pts=[tuple(x) for x in (_bs.get("spy") or [])], dash=True)]
+            if _bs.get("neutral"):
+                _cs.append(dict(name="Neutral sleeves", color="#0f766e", pts=[tuple(x) for x in _bs["neutral"]]))
+            _cchart = ('<div class="chartlabel">Conviction book vs SPY vs neutral sleeves — indexed to 100 at the first entry</div>' + svg_lines(_cs))
         _icv = _ic.get("verdict") or "no data"
         _icn = _ic.get("n", 0)
         _ics = _ic.get("spearman_ic")
         neu_audit_pane += ('<div class="card"><h2>Conviction ledger &amp; IC tracker</h2>'
                            '<p class="desc">The conviction book the concentration question needs: each high-conviction idea is logged at entry (thesis, catalyst, kill criteria, horizon) and marked forward against SPY by <code>conviction_ledger.py</code>. <b>IC</b> = Spearman rank correlation between conviction rank (high=2 / medium=1 / low=0) and forward excess return over the horizon; it needs at least 4 closed entries. Current IC: <b>' + html.escape(str(_ics if _ics is not None else "—")) + '</b> (n=' + str(_icn) + ') — ' + html.escape(str(_icv)) + '.</p>'
+                           + _cchart +
                            '<div class="tablewrap"><table><thead><tr><th>Ticker</th><th>Dir</th><th>Conviction</th><th>Entry date</th><th class="num">Entry</th><th class="num">Fwd ret</th><th class="num">Excess vs SPY</th><th>Thesis</th></tr></thead><tbody>'
                            + _crows + '</tbody></table></div></div>')
         neu_eq_html = ('<div class="sectitle eq">Neutral sleeves — equity</div>' + pnote
