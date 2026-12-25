@@ -21,6 +21,17 @@ MACRO = [("DX-Y.NYB", "Dollar index DXY"), ("GC=F", "Gold futures"), ("CL=F", "W
 
 
 def fetch_json(url, timeout=12):
+    """JSON fetch. 2026-12-25: urllib gets timed out by Yahoo's edge while curl on the
+    same box answers 200 — so try curl first (http2 + its own TLS fingerprint), then urllib."""
+    import subprocess
+    try:
+        out = subprocess.run(["curl", "-sS", "--compressed", "-m", str(timeout), "-A", UA,
+                              "-H", "Accept: application/json", url],
+                             capture_output=True, text=True, timeout=timeout + 5)
+        if out.returncode == 0 and out.stdout.strip():
+            return json.loads(out.stdout)
+    except Exception:
+        pass
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return json.loads(r.read().decode())
@@ -86,26 +97,33 @@ def main():
     prev = {k: cache.get(k) for k in ("sectors", "themes", "bonds", "macro", "crypto", "spy_monthly", "treasury")}
     out["sectors"], out["themes"], out["bonds"], out["macro"] = {}, {}, {}, {}
     try:
+        # Pacing: Yahoo throttles bursts (timeouts, not just 429) — space the calls.
+        # MD_PACE env overrides (seconds); default 1.5 s between symbols.
+        pace = float(os.environ.get("MD_PACE", "1.5"))
         for sym, _ in SECTORS:
             try:
                 out["sectors"][sym] = yahoo(sym)
             except Exception as e:
                 print("WARN sector", sym, e)
+            time.sleep(pace)
         for sym, _ in THEMES:
             try:
                 out["themes"][sym] = yahoo(sym)
             except Exception as e:
                 print("WARN theme", sym, e)
+            time.sleep(pace)
         for sym, _ in BONDS:
             try:
                 out["bonds"][sym] = yahoo(sym)
             except Exception as e:
                 print("WARN bond", sym, e)
+            time.sleep(pace)
         for sym, _ in MACRO:
             try:
                 out["macro"][sym] = yahoo(sym)
             except Exception as e:
                 print("WARN macro", sym, e)
+            time.sleep(pace)
         try:
             req = urllib.request.Request("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/" + TODAY[:4] + "/all?type=daily_treasury_yield_curve&field_tdr_date_value=" + TODAY[:4] + "&page&_format=csv", headers={"User-Agent": UA})
             csv_txt = urllib.request.urlopen(req, timeout=25).read().decode()
