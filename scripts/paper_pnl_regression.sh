@@ -23,6 +23,9 @@ MD_PACE=2 timeout 240 python3 markets_data.py >/tmp/pp_reg_md.out 2>&1 && ok "ma
 python3 positions_news.py >/tmp/pp_reg_news.out 2>&1 && ok "news $(tail -1 /tmp/pp_reg_news.out)" || bad news
 python3 neutral_strategies.py >/tmp/pp_reg_neu.out 2>&1 && ok "neutral $(tail -1 /tmp/pp_reg_neu.out | cut -c1-80)" || bad neutral
 python3 desk_ls_paper.py >/tmp/pp_reg_desk.out 2>&1 && ok "desk $(tail -1 /tmp/pp_reg_desk.out | cut -c1-80)" || bad desk
+python3 tail_study.py >/tmp/pp_reg_tail.out 2>&1 && ok "tail $(tail -1 /tmp/pp_reg_tail.out | cut -c1-80)" || bad tail
+python3 crowding_check.py >/tmp/pp_reg_crowd.out 2>&1 && ok "crowding $(tail -1 /tmp/pp_reg_crowd.out | cut -c1-80)" || bad crowding
+python3 conviction_ledger.py alpha >/tmp/pp_reg_alpha.out 2>&1 && ok "alpha $(tail -1 /tmp/pp_reg_alpha.out | cut -c1-80)" || bad alpha
 python3 paper_pnl_dashboard.py >/tmp/pp_reg_dash.out 2>&1 && ok "$(tail -1 /tmp/pp_reg_dash.out | cut -c1-90)" || bad dashboard
 cp "$VAULT/Reports/paper-pnl.html" paper-pnl.html 2>/dev/null || true
 if grep -q "SPY Option Chain" paper-pnl.html && grep -q "Expiry ladder" paper-pnl.html && grep -q "Max-pain pin" paper-pnl.html && python3 -c 'import json;d=json.load(open("memory/market/spy_options.json"));assert d.get("ok") and d.get("expiry_count",0)>5 and d.get("focus",{}).get("max_pain")'; then ok "options tab: max-pain + expiry ladder + chain present"; else bad "options tab content"; fi
