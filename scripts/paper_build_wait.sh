@@ -20,6 +20,10 @@ while :; do
 done
 if [ "$eq" = 1 ] && [ "$cr" = 1 ]; then WAITED=no; else WAITED=yes; fi
 python3 outlook_2027.py merge || exit 1
+# Concentration tab inputs (Hz 2026-12-25): tail study, crowding watchlist, 5% alpha rule. Non-fatal.
+python3 tail_study.py || true
+python3 crowding_check.py || true
+python3 conviction_ledger.py alpha || true
 python3 paper_pnl_dashboard.py || exit 1
 mkdir -p "$VAULT/Reports"
 cp "$WS/paper-pnl.html" "$VAULT/Reports/paper-pnl.html"
