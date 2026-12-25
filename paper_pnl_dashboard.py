@@ -1612,9 +1612,38 @@ def main():
                     chip("Switched total", pct(csw.get("total")), cls(csw.get("total"))) + chip("BTC hold", pct(cstt.get("total")), cls(cstt.get("total"))) +
                     chip("Switched max DD", pct(csw.get("mdd"), 1), "neg") + chip("BTC max DD", pct(cstt.get("mdd"), 1), "neg") + '</div>'
                     '<div class="note">' + html.escape(crg.get("rule", "")) + ' · as of ' + str(crg.get("last_date", "")) + '</div></div>')
+        # ---- concentration & cost audit (Hz 2026-12-25: "narrow the basket, concentrate, just long?") ----
+        neu_audit_html = ""
+        _aud = load(WS / "memory/neutral/concentration.json") or {}
+        _arows = _aud.get("rows") or []
+        if _arows:
+            def _af(x, suf="", dg=2):
+                if x is None:
+                    return "—"
+                return format(x, "." + str(dg) + "f") + suf
+            _nm_map = {"s1_carry": "S1 BTC carry", "s1_carry_eth": "S1 ETH carry",
+                       "s3_quality_neutral": "S3 qual/junk", "s4_smh_qqq": "S4 SMH/QQQ",
+                       "s5_lowvol_mom": "S5 lv-mom", "crypto_pair_eth_btc": "C-ETH/BTC"}
+            _h = ""
+            for _r in _arows:
+                _n = str(_r.get("sleeve", ""))
+                _n = _nm_map.get(_n, _n.replace("s2_pairs/", "S2 "))
+                _h += ('<tr><td>' + html.escape(_n) + '</td><td class="num">' + _af(_r.get("names"), "", 0) + '</td>'
+                       '<td class="num">' + _af(_r.get("eff_n"), "", 1) + '</td>'
+                       '<td class="num">' + _af(_r.get("beta_spy"), "", 3) + '</td>'
+                       '<td class="num">' + _af(_r.get("turnover_yr"), "/yr", 1) + '</td>'
+                       '<td class="num neg">' + _af(_r.get("cost_drag_pct"), "%", 2) + '</td>'
+                       '<td class="num ' + cls(_r.get("cagr")) + '">' + _af(_r.get("cagr"), "%", 2) + '</td>'
+                       '<td class="num ' + cls(_r.get("net_cagr")) + '">' + _af(_r.get("net_cagr"), "%", 2) + '</td>'
+                       '<td class="num">' + _af(_r.get("net_sharpe"), "", 2) + '</td>'
+                       '<td class="note">' + html.escape(str(_r.get("turnover_source") or "")) + '</td></tr>')
+            neu_audit_html = ('<div class="card" style="border-left:6px solid #0f766e"><h2>Concentration &amp; cost audit — neutral sleeves</h2>'
+                              '<p class="desc">Effective N = 1/Σw² over the names held (equal-weighted). Beta vs SPY from daily returns of the backtest series. Cost drag = annual turnover × one-way cost (5 bp equity / 10 bp crypto; factor baskets assume 15× turnover/yr — marked "assumed"); Net CAGR = gross CAGR − drag (first-order, deliberately conservative). Generated ' + html.escape(str(_aud.get("generated", ""))) + ' by concentration_audit.py. The sleeve backtests are gross of costs and borrow — this card is the haircut.</p>'
+                              '<div class="tablewrap"><table><thead><tr><th>Sleeve</th><th class="num">Names</th><th class="num">Eff. N</th><th class="num">Beta vs SPY</th><th class="num">Turnover</th><th class="num">Cost drag</th><th class="num">Gross CAGR</th><th class="num">Net CAGR</th><th class="num">Net Sharpe</th><th>Basis</th></tr></thead><tbody>'
+                              + _h + '</tbody></table></div></div>')
         neu_eq_html = ('<div class="sectitle eq">Neutral sleeves — equity</div>' + pnote
                        + neutral_card(eq_items, ROYAL, "Delta-neutral / market-neutral equity sleeves — backtest + forward paper", brief_eq_neu, "spy", "SPY")
-                       + rgh)
+                       + rgh + neu_audit_html)
         neu_cr_html = ('<div class="sectitle cr">Neutral sleeves — crypto</div>'
                        + neutral_card(cr_items, "#12306b", "Delta-neutral crypto sleeves — backtest + forward paper", brief_cr_neu, "btc", "BTC")
                        + crgh)
