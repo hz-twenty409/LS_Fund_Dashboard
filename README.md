@@ -6,6 +6,7 @@ Read-only paper-trading dashboard for the LS Fund books: three tabs (Equity / Cr
 - `paper_pnl_dashboard.py` — builds the page (tabs, cards, charts) from the JSON state files in `memory/`
 - `dashboard_markets.py` — Markets & Macro tab renderers (sectors, themes, seasonality, credit, bonds)
 - `markets_data.py` — daily fetcher (Yahoo closes, Treasury curve, CoinGecko) -> `memory/market/markets_data.json`
+- `concentration_audit.py` — effective N, SPY beta, turnover cost drag for the neutral sleeves -> `memory/neutral/concentration.json` (audit card on the dashboard)
 - `positions_news.py` / `neutral_strategies.py` / `desk_ls_paper.py` / `desk_anchors.py` / `theme_paper.py` — book marks and news
 - `memory/` — paper book state (paper.json, ledger.jsonl, backtests, sentiment, markets data)
 - `strategies/meteora-dlmm/pnl_state.json`, `spy0dte_cache/paper.json` — LP + 0DTE paper state snapshots
