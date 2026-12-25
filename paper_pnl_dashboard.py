@@ -1815,7 +1815,8 @@ def main():
 
         _rows_cr = ""
         for _r in (_CRW.get("rows") or []):
-            _flag = "near high" if _r.get("near_high") else ""
+            _flag = ("near high · needs variant view" if _r.get("needs_variant_view")
+                     else ("near high" if _r.get("near_high") else ""))
             _rows_cr += ('<tr><td><b>' + html.escape(str(_r.get("ticker"))) + '</b></td>'
                          '<td class="note">' + html.escape(str(_r.get("bucket") or "")) + '</td>'
                          '<td class="note">' + html.escape(str(_r.get("source") or "")) + '</td>'
