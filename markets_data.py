@@ -20,21 +20,52 @@ BONDS = [("TLT", "20y+ Treasuries"), ("IEF", "7-10y Treasuries"), ("SHY", "1-3y 
 MACRO = [("DX-Y.NYB", "Dollar index DXY"), ("GC=F", "Gold futures"), ("CL=F", "WTI crude"), ("^TNX", "US 10y yield"), ("^IRX", "US 3m yield"), ("^VIX", "VIX"), ("RSP", "S&P equal weight"), ("SPY", "S&P 500")]
 
 
+_THROTTLED_UNTIL = 0.0
+
+
+def _throttled():
+    return time.time() < _THROTTLED_UNTIL
+
+
+def _mark_throttled(secs=120):
+    """Circuit breaker: one 429 means the IP is throttled, so stop paying 24 s per symbol."""
+    global _THROTTLED_UNTIL
+    _THROTTLED_UNTIL = max(_THROTTLED_UNTIL, time.time() + secs)
+
+
 def fetch_json(url, timeout=12):
     """JSON fetch. 2026-12-25: urllib gets timed out by Yahoo's edge while curl on the
-    same box answers 200 — so try curl first (http2 + its own TLS fingerprint), then urllib."""
+    same box answers 200 — so try curl first (http2 + its own TLS fingerprint), then urllib.
+    429 sets a breaker so a throttled batch fails fast instead of stalling minutes."""
     import subprocess
+    if _throttled():
+        raise RuntimeError("Yahoo throttled - skipping")
     try:
         out = subprocess.run(["curl", "-sS", "--compressed", "-m", str(timeout), "-A", UA,
                               "-H", "Accept: application/json", url],
                              capture_output=True, text=True, timeout=timeout + 5)
-        if out.returncode == 0 and out.stdout.strip():
-            return json.loads(out.stdout)
+        body = (out.stdout or "").strip()
+        if out.returncode == 0 and body:
+            try:
+                return json.loads(body)
+            except Exception:
+                if "too many" in body.lower():
+                    _mark_throttled()
+                    raise RuntimeError("Yahoo 429 (throttled)")
+                raise
     except Exception:
+        if _throttled():
+            raise
         pass
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return json.loads(r.read().decode())
+    try:
+        with urllib.request.urlopen(req, timeout=min(6, timeout)) as r:
+            return json.loads(r.read().decode())
+    except Exception as e:
+        if "429" in str(e) or "Too Many" in str(e):
+            _mark_throttled()
+            raise RuntimeError("Yahoo 429 (throttled)")
+        raise
 
 
 def yahoo(sym, rng="1y", interval="1d"):
@@ -48,11 +79,15 @@ def yahoo(sym, rng="1y", interval="1d"):
     url = "https://query2.finance.yahoo.com/v8/finance/chart/" + sym + "?range=" + rng + "&interval=" + interval
     last = None
     for attempt in range(2):
+        if _throttled():
+            raise RuntimeError("Yahoo throttled - skipping")
         try:
             j = fetch_json(url, timeout=12)
             return _rows(j)
         except Exception as e:
             last = e
+            if _throttled():
+                raise
             time.sleep(1.0)
     try:
         if sym.isalpha():
@@ -146,6 +181,11 @@ def main():
                 out.setdefault("crypto", {})[sym] = [[datetime.datetime.fromtimestamp(p[0] / 1000, tz=TZ).date().isoformat(), p[1]] for p in j["prices"]]
             except Exception as e:
                 print("WARN crypto", sym, e)
+        # If the throttled run fetched nothing, keep the previous fetched date too —
+        # otherwise the dashboard would label last session's data as today's.
+        if not (out["sectors"] or out["themes"] or out["bonds"] or out["macro"]):
+            out["fetched"] = cache.get("fetched")
+            print("WARN nothing fetched (throttled) — cache left at", out["fetched"])
         for k, v in prev.items():
             if v and not out.get(k):
                 out[k] = v
