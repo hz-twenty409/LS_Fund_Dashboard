@@ -20,53 +20,47 @@ BONDS = [("TLT", "20y+ Treasuries"), ("IEF", "7-10y Treasuries"), ("SHY", "1-3y 
 MACRO = [("DX-Y.NYB", "Dollar index DXY"), ("GC=F", "Gold futures"), ("CL=F", "WTI crude"), ("^TNX", "US 10y yield"), ("^IRX", "US 3m yield"), ("^VIX", "VIX"), ("RSP", "S&P equal weight"), ("SPY", "S&P 500")]
 
 
-def fetch_json(url):
+def fetch_json(url, timeout=12):
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
-    with urllib.request.urlopen(req, timeout=20) as r:
+    with urllib.request.urlopen(req, timeout=timeout) as r:
         return json.loads(r.read().decode())
 
 
 def yahoo(sym, rng="1y", interval="1d"):
-    """Yahoo chart daily closes. Falls back to the r.jina.ai text proxy when Yahoo rate-limits us (429)."""
+    """Yahoo chart daily closes. Fast-fail: dead fallbacks were removed 2026-12-25.
+
+    r.jina.ai now answers 401 (needs an API key) and stooq answers a JS challenge
+    page (no CSV), so both were burning ~2-3 min per symbol before failing. Now:
+    2 Yahoo attempts at 12 s, then the stooq CSV only if it really looks like CSV
+    (checked by the header row).
+    """
     url = "https://query2.finance.yahoo.com/v8/finance/chart/" + sym + "?range=" + rng + "&interval=" + interval
     last = None
     for attempt in range(2):
         try:
-            j = fetch_json(url)
+            j = fetch_json(url, timeout=12)
             return _rows(j)
         except Exception as e:
             last = e
-            time.sleep(1.5)
-    # fallback: text proxy
-    for attempt in range(3):
-        try:
-            req = urllib.request.Request("https://r.jina.ai/" + url, headers={"User-Agent": UA, "Accept": "text/plain"})
-            txt = urllib.request.urlopen(req, timeout=40).read().decode("utf-8", "ignore")
-            i = txt.find('{"chart"')
-            if i < 0:
-                raise ValueError("no chart json in proxy text")
-            j = json.loads(txt[i:])
-            time.sleep(1.5)
-            return _rows(j)
-        except Exception as e:
-            last = e
-            time.sleep(6 + 4 * attempt)
-    # backup: Stooq daily CSV (plain US tickers only)
+            time.sleep(1.0)
     try:
         if sym.isalpha():
             req = urllib.request.Request("https://stooq.com/q/d/l/?s=" + sym.lower() + ".us&i=d",
                                          headers={"User-Agent": UA})
-            txt = urllib.request.urlopen(req, timeout=30).read().decode("utf-8", "ignore")
-            rows = []
-            for line in txt.strip().splitlines()[1:]:
-                parts = line.split(",")
-                if len(parts) >= 5 and parts[4] not in ("", "N/A"):
-                    try:
-                        rows.append([parts[0], float(parts[4])])
-                    except Exception:
-                        pass
-            if len(rows) > 20:
-                return rows[-260:]
+            txt = urllib.request.urlopen(req, timeout=12).read().decode("utf-8", "ignore")
+            if txt.lstrip().lower().startswith("date,"):
+                rows = []
+                for line in txt.strip().splitlines()[1:]:
+                    parts = line.split(",")
+                    if len(parts) >= 5 and parts[4] not in ("", "N/A"):
+                        try:
+                            rows.append([parts[0], float(parts[4])])
+                        except Exception:
+                            pass
+                if len(rows) > 20:
+                    return rows[-260:]
+            else:
+                last = last or ValueError("stooq returned an HTML challenge page, not CSV")
     except Exception as e:
         last = e
     raise last
