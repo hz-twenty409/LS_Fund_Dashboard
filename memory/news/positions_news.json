@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-26 23:32 SGT",
+ "fetched": "2026-12-26 23:41 SGT",
  "kind": "regime",
  "items": [
   {
@@ -9,6 +9,14 @@
    "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPaThpY0hiOUxDajRXbFFKd3NyU1dfLUlmMTJVaDEwZjVMd0gwNTJRbkpNbWVsbUFuaTM2ZHVXV084WWdERGFlVlNQM01BMXN1b1JBcWdJQzRJQVdyWDViQl9ZdFpSRWV4UDJSY3o4U3pjRTMxdmJjdzRhbFZad0JSd2poTjZvblVPOS1JdVA3dWNwUG5fakw0b3B5amNDbWplS2xJ?oc=5",
    "source": "news.google.com",
    "published": "2026-12-26 23:05"
+  },
+  {
+   "category": "Crypto",
+   "ticker": "Crypto",
+   "title": "Bitcoin\u2019s Support Near $50,000: What Could Break It and What Could Sustain It?",
+   "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2fe014e6a941b9bc1f3bca24734f17&url=https%3a%2f%2f247wallst.com%2finvesting%2fcryptocurrency%2f2026%2f12%2f26%2fbitcoins-support-near-50000-what-could-break-it-and-what-could-sustain-it%2f&c=17235309986997880359&mkt=en-us",
+   "source": "bing.com",
+   "published": "2026-12-26 15:20"
   },
   {
    "category": "Commodities",
@@ -27,14 +35,6 @@
    "published": "2026-12-26 03:07"
   },
   {
-   "category": "Crypto",
-   "ticker": "Crypto",
-   "title": "Crypto Market Today, Dec. 24: Bitcoin, Ethereum, and Solana Climb as Wall Street's Holiday Optimism Spills Into Crypto - The Motley Fool",
-   "link": "https://news.google.com/rss/articles/CBMihAJBVV95cUxNYUtzQmVkZ2JURTlpMHo1NVM3aUo1UFFfelNweUVkbVNaWkdwTGpaT3pMMTdRYjF3dEo3UDBuNmtDS09kSUhEOG1mOFJOaGxjR0VqMlVxUUJoTjEtRDZtZWlIYUVtMGFHX0ZuZzg1a0lmNXU0VkNnYjQyOGFVQ2VpcVFHWnFkekdla2ZUZE1HZlNZU21nZW5UVktmdEdGNFdLWUN3RXJwNE1HTmRXR3N5NVJsbGRrZXFzTTB6dEdUajdkTmhyNkhYZC1FdFpoejBKYldfVWlvbUVybk52bGJlT2hUWjVSVjZEMXYtU1Vac1RLRXBBRUxJMlc3NXFDQVBiNW1vOA?oc=5",
-   "source": "news.google.com",
-   "published": "2026-12-25 06:21"
-  },
-  {
    "category": "Inflation",
    "ticker": "Inflation",
    "title": "Japan is open on 25 December 2026, Tokyo CPI data is due - investingLive",
@@ -43,20 +43,28 @@
    "published": "2026-12-25 05:24"
   },
   {
+   "category": "Volatility",
+   "ticker": "Volatility",
+   "title": "CBOE Volatility S&P 500 Index(.VIX) Stock Price Today | Quotes & News - Moomoo",
+   "link": "https://news.google.com/rss/articles/CBMinAJBVV95cUxPdUZvVzR1QTBmZWwtNWtTX25DR1ZPamMzR0lYSk9uaWlGWG9NaXc2V1c4SGNCX2lKT0J4cE9PaWpJSVI5akJrVEhrbTEyak51RWhtMHpfd2N6dk5JNWhscFB4NlBGX2U3R3lqak5SeG5UWk9ZWURJRmVDNXdTSzJBbGVNVjJnb2FyY1BocFA4Wkl1bXdjaXBvYjM5Y1NSM3puMUpsZlBSR1haR09KSnJzOEVkejU3Y21COVVQTko5SEVUVGlTWGN0NlFKOTJjME43cWx5V1BOT2huZ0FiWG5KTk5yRW9YSmNIZndaRjdMbjd4MlNadG1wUEhQdnJfb1VDZ0xjam92LUhCQk94UVdqZG1CamxIOUk4Y2lYSQ?oc=5",
+   "source": "news.google.com",
+   "published": "2026-12-25 02:15"
+  },
+  {
+   "category": "Crypto",
+   "ticker": "Crypto",
+   "title": "Crypto Market Today, Dec. 24: Bitcoin, Ethereum, and Solana Climb as Wall Street's Holiday Optimism Spills Into Crypto",
+   "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2fe014e6a941b9bc1f3bca24734f17&url=https%3a%2f%2fwww.fool.com%2fcoverage%2fstock-market-today%2f2026%2f12%2f24%2fcrypto-market-today-dec-24-bitcoin-ethereum-and-solana-climb-as-wall-street-s-holiday-optimism-spills-into-crypto%2f&c=9157147921676996800&mkt=en-us",
+   "source": "bing.com",
+   "published": "2026-12-24 22:21"
+  },
+  {
    "category": "Rates",
    "ticker": "Rates",
    "title": "Gold heads for third straight weekly loss on Fed rate hike concerns - CNBC",
    "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPT1Q5MHIycmMtdDdYcWY5RVNBNlhMWmlRWWdDMmZ4UW5YMVlNc3FoWnZCVjVUajFuWm0yQml0MWFxRWtZQWZSWXVDejh4S1B1QV9rTGtDa3VRdHVHVWV2WHFDdloxaFhkSzRuMDRXT1pralVCekVQREQwWUU3bGxlbl9n0gGHAUFVX3lxTFBUVWEtb01HaTVoOFhaeTZjSHlHUjRhcFNtbGVIWUgyeENqc3JnVjNEOGdzWDlZYzFldEEyckRweEViMXMxOUY5RGtFc090SG9uRzdXVWoxUXc5emZiaFlWTWpsT2N4ZW5tVXd3cDRuZ19zbzUzTXVVY05zWlF1MDZLTk9TZUVQSQ?oc=5",
    "source": "news.google.com",
    "published": "2026-12-24 12:29"
-  },
-  {
-   "category": "Volatility",
-   "ticker": "Volatility",
-   "title": "The VIX butterfly playbook for volatility spikes",
-   "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2fddfe49f84177a347eb3a494925b6&url=https%3a%2f%2fwww.msn.com%2fen-us%2fmoney%2ftop-stocks%2fthe-vix-butterfly-playbook-for-volatility-spikes%2far-AA2kgyGd&c=17042856590870839821&mkt=en-us",
-   "source": "bing.com",
-   "published": "2026-12-24 12:00"
   },
   {
    "category": "Equities",
@@ -73,14 +81,6 @@
    "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNVDRRWHVwVV9YWWJHc1FpQ0JiMWx2M1hSS2xIbkc5dVdqaDYzeGc4XzRMUVozMTBpZWdGc0E3TWVCdEtzSkpNZ3VDNTJBandZZzNPOC0zanc5MVNkc3VGZFI0aTdELU9TVTNreE5vVUY0MUZzWnNIMjI1SHRFcEwtdEc1a0FZYjVnb05RMnhaS3g3R2c5?oc=5",
    "source": "news.google.com",
    "published": "2026-12-24 06:00"
-  },
-  {
-   "category": "Crypto",
-   "ticker": "Crypto",
-   "title": "Bitcoin Futures - CME Group",
-   "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9Db1M3SWg3WG9OOU9xZ1QwTjlKUDZvSVpVektnRnFTSXFvdXBmQm5lS2h5ODFwdWl2eFlQT0hRZWR1ZUxfdzFHVXhBZUNKRl9Semw3NG55S0lrUXFXNFR4eVZwdHFtLVZxU1NZeS1Va0RZNU0?oc=5",
-   "source": "news.google.com",
-   "published": "2026-12-24 05:05"
   }
  ]
 }
