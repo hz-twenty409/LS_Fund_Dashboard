@@ -175,7 +175,7 @@ def price_rows(sym):
                 for d in (j.get("data") or [])
                 if d.get("t") and (d.get("a") or d.get("c"))]
         rows.sort(key=lambda x: x[0])
-        if len(rows) > 200:
+        if len(rows) > 20:
             return rows
     except Exception:
         pass
@@ -420,6 +420,51 @@ def _exposure(v_spy, v_qqq, book=None):
         ex["usdsgd_source"] = fx.get("source")
         ex["sgd_total"] = round(tot * float(fx["usdsgd"]), 0)
     return ex
+
+
+ADDITIONS = ["SPCX"]
+
+
+def _additions(px, qqq_by, spy_by, stats, rret):
+    """Index additions at significant weight: current weight + whether the name is
+    still being accumulated (4q rel weight, quarters up, rel return) or is too young
+    for a 4q window (then since-listing relative return is shown instead)."""
+    out = []
+    qrows = px.get("QQQ") or []
+    for t in ADDITIONS:
+        q = qqq_by.get(t)
+        rows = px.get(t) or []
+        st = stats(t, "QQQ") if rows else {}
+        hist = len(rows)
+        listed = rows[0][0] if rows else None
+        since = None
+        if rows and qrows:
+            a, b = rows[0][1], rows[-1][1]
+            qb, qa = close_on(qrows, listed), qrows[-1][1]
+            if a and b and qb and qa:
+                since = round(((b / a) / (qa / qb) - 1) * 100, 1)
+        rw = st.get("rel_w_4q")
+        qr = st.get("quarters_rising")
+        r4 = st.get("rel_ret_vs_QQQ")
+        r1q = rret(t, "QQQ", 63) if rows else None
+        r1m = rret(t, "QQQ", 21) if rows else None
+        if rw is not None:
+            rising = rw > 0
+            trend = "rising" if (rw > 0 and (qr or 0) >= 3) else ("up, choppy" if rw > 0 else "falling")
+        elif r1q is not None:
+            rising = r1q > 0
+            trend = "rising since listing" if r1q > 0 else "falling since listing"
+        else:
+            rising = None
+            trend = "too new"
+        out.append({"ticker": t, "qqq_w": q["weight"] if q else None, "qqq_rank": q["rank"] if q else None,
+                    "in_spy": t in spy_by, "rel_w_4q": round(rw, 1) if rw is not None else None,
+                    "quarters_rising": qr, "rel_ret_4q": round(r4, 1) if r4 is not None else None,
+                    "rel_ret_1q": round(r1q, 1) if r1q is not None else None,
+                    "rel_ret_1m": round(r1m, 1) if r1m is not None else None,
+                    "since_listing_rel": since, "listed": listed, "history_days": hist,
+                    "rising": rising, "trend": trend})
+    return out
 
 
 def main():
@@ -674,8 +719,7 @@ def main():
         "screen": {"threshold_rel_w": 25, "min_quarters_rising": 3, "passed": len(cands)},
         "shortlist": shortlist,
         "core": core,
-        "index_additions": [{"ticker": "SPCX", "qqq_w": qqq_by["SPCX"]["weight"], "qqq_rank": qqq_by["SPCX"]["rank"],
-                             "in_spy": "SPCX" in spy_by}],
+        "index_additions": _additions(px, qqq_by, spy_by, stats, rret),
         "qqq_top_not_spy": [{"ticker": x["ticker"], "name": x["name"], "qqq_w": x["weight"],
                              "qqq_rank": x["rank"]} for x in qqq["rows"] if x["ticker"] not in spy_by],
         "book": _book(px),

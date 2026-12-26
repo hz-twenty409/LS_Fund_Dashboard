@@ -456,7 +456,17 @@
    "ticker": "SPCX",
    "qqq_w": 3.55,
    "qqq_rank": 7,
-   "in_spy": false
+   "in_spy": false,
+   "rel_w_4q": null,
+   "quarters_rising": null,
+   "rel_ret_4q": null,
+   "rel_ret_1q": 13.9,
+   "rel_ret_1m": 15.4,
+   "since_listing_rel": 1.7,
+   "listed": "2026-06-12",
+   "history_days": 136,
+   "rising": true,
+   "trend": "rising since listing"
   }
  ],
  "qqq_top_not_spy": [

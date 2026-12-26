@@ -121,11 +121,11 @@ def weight_velocity_html():
             '<td class="num">' + _n(c.get("vol20"), "%", 0) + '</td></tr>')
     core_head = ['<th>Core holding</th>', '<th class="num">Book %</th>', '<th class="num">SPY w</th>', '<th class="num">QQQ w</th>',
                  '<th class="num">Rel. weight 4q</th>',
-                 '<th class="num">Rel 1M</th>', '<th class="num">Rel 1Q</th>', '<th class="num">Qtrs rising</th>',
+                 '<th class="num">Rel 1M</th>', '<th class="num">Rel 1Q</th>', '<th class="num">Qtrs up (of 4)</th>',
                  '<th>Business confirmation</th>', '<th>Trend</th>', '<th class="num">20d vol</th>']
     core_html = ('<div class="card"><h2>Core monitor — is the index still accumulating our names?</h2>'
                  '<p class="desc">SPY/QQQ weight now (rank), the price-driven change in index weight over four quarters, '
-                 'how many of the four quarters were up, and whether the business confirms (TTM revenue growth and '
+                 'how many of the four quarter-ends that name\'s relative weight rose in (per name, out of 4 - 1/4 means three quarters were down), and whether the business confirms (TTM revenue growth and '
                  'operating-margin change from SEC XBRL; analyst revisions are not available). '
                  'TSM is in neither index (Taiwan issuer) and LLY is not in QQQ, so those weight columns are —. '
                  '<b>TSM is handled as an AI-compute exposure, not an index member:</b> there is no forced index flow to '
@@ -167,7 +167,7 @@ def weight_velocity_html():
                       'the screen is momentum, a lagging discovery signal, not proof of quality.</p>'
                       + _tbl(['<th class="num">Rank</th>', '<th>Ticker</th>', '<th>What it does (SEC industry)</th>',
                               '<th>Index</th>', '<th class="num">SPY w</th>', '<th class="num">QQQ w</th>',
-                              '<th class="num">Rel. weight 4q</th>', '<th class="num">Qtrs rising</th>',
+                              '<th class="num">Rel. weight 4q</th>', '<th class="num">Qtrs up (of 4)</th>',
                               '<th class="num">Confirm</th>', '<th>Evidence</th>', '<th>Role</th>'], sl_rows)
                       + '</div>')
     else:
@@ -178,10 +178,27 @@ def weight_velocity_html():
 
     # ---- index additions ----
     add_rows = ""
+    def _sr(v, suf="%"):
+        if v is None:
+            return DL
+        return ('+' if v > 0 else '') + ('%.1f' % v) + suf
     for a in adds:
+        _since = a.get("since_listing_rel")
+        _young = a.get("rel_w_4q") is None
         add_rows += ('<tr><td><b>' + html.escape(a.get("ticker", "")) + '</b></td><td class="num">' + _n(a.get("qqq_w"), "%", 2)
                      + '</td><td class="num">#' + str(a.get("qqq_rank", DL)) + '</td><td>'
-                     + ('in SPY' if a.get("in_spy") else 'not in SPY') + '</td></tr>')
+                     + ('in SPY' if a.get("in_spy") else 'not in SPY') + '</td>'
+                     + '<td class="num">' + _sr(a.get("rel_w_4q")) + '</td>'
+                     + '<td class="num">' + ('—' if a.get("quarters_rising") is None else str(a["quarters_rising"]) + '/4') + '</td>'
+                     + '<td class="num ' + _cls(a.get("rel_ret_4q")) + '">' + _sr(a.get("rel_ret_4q")) + '</td>'
+                     + '<td class="num ' + _cls(a.get("rel_ret_1q")) + '">' + _sr(a.get("rel_ret_1q")) + '</td>'
+                     + '<td class="num ' + _cls(a.get("rel_ret_1m")) + '">' + _sr(a.get("rel_ret_1m")) + '</td>'
+                     + '<td class="num ' + _cls(_since) + '">' + _sr(_since) + ' <span class="note">since ' + html.escape(str(a.get("listed") or DL)) + '</span></td>'
+                     + '<td>' + html.escape(str(a.get("trend") or DL)) + '</td></tr>')
+    _young_notes = ['<b>' + html.escape(str(a.get("ticker"))) + '</b> listed ' + html.escape(str(a.get("listed") or DL))
+                    + ' (' + str(a.get("history_days") or 0) + ' trading days) — no four-quarter window yet, so the 4q columns are —; '
+                    'its momentum is read from the 1Q/1M relative return and since-listing relative return instead.'
+                    for a in adds if a.get("rel_w_4q") is None]
     qns_rows = ""
     for q in qns[:10]:
         qns_rows += ('<tr><td><b>' + html.escape(q.get("ticker", "")) + '</b></td><td class="note">' + html.escape(str(q.get("name", ""))[:36])
@@ -193,7 +210,7 @@ def weight_velocity_html():
                  'position. Example today: <b>SPCX</b> sits at <b>' + _n(adds[0].get("qqq_w") if adds else None, "%", 2)
                  + ' of QQQ (rank #' + str(adds[0].get("qqq_rank") if adds else DL) + ')</b> and is not in SPY. '
                  'Under the v2 rules a new name starts only as a satellite at 0.5% with written KPI proof.</p>'
-                 + _tbl(['<th>Recent index addition</th>', '<th class="num">QQQ weight</th>', '<th class="num">QQQ rank</th>', '<th>In SPY</th>'], add_rows)
+                 + _tbl(['<th>Recent index addition</th>', '<th class="num">QQQ weight</th>', '<th class="num">QQQ rank</th>', '<th>In SPY</th>', '<th class="num">Rel. weight 4q</th>', '<th class="num">Qtrs up (of 4)</th>', '<th class="num">Rel. ret 4q vs QQQ</th>', '<th class="num">Rel 1Q</th>', '<th class="num">Rel 1M</th>', '<th class="num">Since listing vs QQQ</th>', '<th>Trend</th>'], add_rows)+ (('<div class="note">' + ' '.join(_young_notes) + ' New additions can become the next winners, but the weight ' 'jump itself is index-driven, not a business signal: read the trend columns as momentum evidence only, and ' 'require Steps 1-2 before any position.</div>') if _young_notes else '')
                  + '<h2 style="margin-top:14px">QQQ top 25 names that are not in SPY</h2>'
                  + _tbl(['<th>Ticker</th>', '<th>Name</th>', '<th class="num">QQQ weight</th>', '<th class="num">QQQ rank</th>'], qns_rows)
                  + '</div>')
