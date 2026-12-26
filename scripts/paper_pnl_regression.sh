@@ -30,6 +30,9 @@ python3 paper_pnl_dashboard.py >/tmp/pp_reg_dash.out 2>&1 && ok "$(tail -1 /tmp/
 cp "$VAULT/Reports/paper-pnl.html" paper-pnl.html 2>/dev/null || true
 if grep -q "SPY Option Chain" paper-pnl.html && grep -q "Expiry ladder" paper-pnl.html && grep -q "Max-pain pin" paper-pnl.html && python3 -c 'import json;d=json.load(open("memory/market/spy_options.json"));assert d.get("ok") and d.get("expiry_count",0)>5 and d.get("focus",{}).get("max_pain")'; then ok "options tab: max-pain + expiry ladder + chain present"; else bad "options tab content"; fi
 
+step 2b "paper verdict script (approve/reject, offline copy)"
+if python3 scripts/test_paper_verdict.py >/tmp/pp_reg_verdict.out 2>&1; then ok "$(tail -1 /tmp/pp_reg_verdict.out)"; else bad "test_paper_verdict"; tail -3 /tmp/pp_reg_verdict.out; fi
+
 step 3 "headless render (Puppeteer .cjs from workspace node_modules)"
 if [ -f scripts/verify_paper_pnl.cjs ]; then
   node scripts/verify_paper_pnl.cjs >/tmp/pp_reg_render.out 2>&1
