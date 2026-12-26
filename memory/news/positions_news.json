@@ -1,7 +1,15 @@
 {
- "fetched": "2026-12-26 22:51 SGT",
+ "fetched": "2026-12-26 23:08 SGT",
  "kind": "regime",
  "items": [
+  {
+   "category": "Commodities",
+   "ticker": "Commodities",
+   "title": "Crude Oil Faces a Bearish 2027 as Supply Outpaces Demand - FXEmpire",
+   "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOd0JQSk80NDBaOXlkTnNiMUNhUVhrRHNzN3lFUU5ya2g3bHEwM2NPZHRQZ2UwMFZ2VFFqekxoRDcxbzVfSGhuZFEzVnpTTjhCdjgzT0Q3T1pVX29ZSWFoa0hiMHF0ajdoLWpzbmZqTFkxUHlvWjBrODdpTFlsOVJrMy03aEhPT2R0aWlpWlRLZFFiejhDa0tQbTRlMmpPOXVmTTlTOUpESVFTbm8?oc=5",
+   "source": "news.google.com",
+   "published": "2026-12-26 09:29"
+  },
   {
    "category": "Crypto",
    "ticker": "Crypto",
@@ -41,14 +49,6 @@
    "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1xcGotNlpZUEhyN3ZGdU5OYW1HbENJZVVXdGpadXNaVHFaN3M5TDRyWGNXX3ItZlJjV2RvZ0Z0amQ2VVg4VFcwbDU0ZDNuVTF1Qi1BZVpHcU5mMXRacnBoQ0w3SnQ1MW1lbXAtb21oX2l5aTluOGhSdXRjUFY?oc=5",
    "source": "news.google.com",
    "published": "2026-12-24 18:33"
-  },
-  {
-   "category": "Commodities",
-   "ticker": "Commodities",
-   "title": "Oil Prices Subdued After Sharp Losses - Nasdaq",
-   "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9ucVd1SU9CNlN3VHVPbC1RZUk2ZmlHYldzSWpwbTlyT3EyUHdCVEszanR6WkhIYVVSanRxNm03a0xTM1BFUXYtSXhkSDMwSFlvVzJPaVptd2lhMVZ1QUQta3dxeXFQUzRJZ1Q5eG9Kc0pGZGJaMG8xYg?oc=5",
-   "source": "news.google.com",
-   "published": "2026-12-24 17:39"
   },
   {
    "category": "Rates",
