@@ -202,7 +202,7 @@ def weight_velocity_html():
     qns_rows = ""
     for q in qns[:10]:
         qns_rows += ('<tr><td><b>' + html.escape(q.get("ticker", "")) + '</b></td><td class="note">' + html.escape(str(q.get("name", ""))[:36])
-                     + '</td><td class="num">' + _n(q.get("qqq_w"), "%", 2) + '</td><td class="num">#' + str(q.get("qqq_rank", DL)) + '</td></tr>')
+                     + '</td><td class="num" style="text-align:center">' + _n(q.get("qqq_w"), "%", 2) + '</td><td class="num" style="text-align:center">#' + str(q.get("qqq_rank", DL)) + '</td></tr>')
     adds_html = ('<div class="card"><h2>Index additions at significant weight — track them, do not chase them</h2>'
                  '<p class="desc"><b>Why this matters.</b> Your instinct is right: an index addition at a big weight is a '
                  'different signal from a price-driven weight gain. Index funds must buy the new member, so the weight '
@@ -212,7 +212,7 @@ def weight_velocity_html():
                  'Under the v2 rules a new name starts only as a satellite at 0.5% with written KPI proof.</p>'
                  + _tbl(['<th>Recent index addition</th>', '<th class="num">QQQ weight</th>', '<th class="num">QQQ rank</th>', '<th>In SPY</th>', '<th class="num">Rel. weight 4q</th>', '<th class="num">Qtrs up (of 4)</th>', '<th class="num">Rel. ret 4q vs QQQ</th>', '<th class="num">Rel 1Q</th>', '<th class="num">Rel 1M</th>', '<th class="num">Since listing vs QQQ</th>', '<th>Trend</th>'], add_rows)+ (('<div class="note">' + ' '.join(_young_notes) + ' New additions can become the next winners, but the weight ' 'jump itself is index-driven, not a business signal: read the trend columns as momentum evidence only, and ' 'require Steps 1-2 before any position.</div>') if _young_notes else '')
                  + '<h2 style="margin-top:14px">QQQ top 25 names that are not in SPY</h2>'
-                 + _tbl(['<th>Ticker</th>', '<th>Name</th>', '<th class="num">QQQ weight</th>', '<th class="num">QQQ rank</th>'], qns_rows)
+                 + _tbl(['<th>Ticker</th>', '<th>Name</th>', '<th class="num" style="text-align:center">QQQ weight</th>', '<th class="num" style="text-align:center">QQQ rank</th>'], qns_rows)
                  + '</div>')
 
     # ---- risk ----
