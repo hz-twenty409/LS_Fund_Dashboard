@@ -240,8 +240,7 @@ def weight_velocity_html():
     lim_html = ('<div class="card"><h2>Method &amp; data limits</h2>'
                 '<p class="desc">' + html.escape(str(st.get("method", ""))) + '</p>'
                 '<ul class="desc">' + "".join('<li>' + html.escape(x) + '</li>' for x in lims) + '</ul>'
-                '<div class="note">Quarter-ends used: ' + html.escape(', '.join(st.get("quarter_ends") or [])) + '. '
-                'Not financial advice.</div></div>')
+                '<div class="note">Quarter-ends used: ' + html.escape(', '.join(st.get("quarter_ends") or [])) + '. ' + '</div></div>')
 
     # ---- current book (shares from portfolio.json x latest close) ----
     bk = st.get("book") or {}
