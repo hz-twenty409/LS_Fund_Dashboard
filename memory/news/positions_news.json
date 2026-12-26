@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-26 21:13 SGT",
+ "fetched": "2026-12-26 21:30 SGT",
  "kind": "regime",
  "items": [
   {
@@ -43,12 +43,20 @@
    "published": "2026-12-25 02:15"
   },
   {
+   "category": "Crypto",
+   "ticker": "Crypto",
+   "title": "Grok AI Predicts Solana Beats Ethereum by Dec 2027 - Cryptonews",
+   "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1xcGotNlpZUEhyN3ZGdU5OYW1HbENJZVVXdGpadXNaVHFaN3M5TDRyWGNXX3ItZlJjV2RvZ0Z0amQ2VVg4VFcwbDU0ZDNuVTF1Qi1BZVpHcU5mMXRacnBoQ0w3SnQ1MW1lbXAtb21oX2l5aTluOGhSdXRjUFY?oc=5",
+   "source": "news.google.com",
+   "published": "2026-12-24 18:33"
+  },
+  {
    "category": "Commodities",
    "ticker": "Commodities",
-   "title": "Oil Prices Steady as Trump Eases Iran Fears Amid Tanker Attacks - Global Banking & Finance Review",
-   "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPRXpOZDhBaEQ5aG5HQzJkMmhqNnAwSlp1REg1eERNX09zdHRDTGdfWnNtd3ZGNnRrcVFsbFRnNkprYU9jdnlYYVJwdkJTc2x6bzNqcmhCMXd0aTB1dy1vV3p3eUlvM0JXeExPMmh1R3BVcXNETmJRSnZjeEhxSlNVZ21lUmZuMS1sUnBEOFVwbkVGRUlLOUFN?oc=5",
+   "title": "Oil Prices Subdued After Sharp Losses - Nasdaq",
+   "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9ucVd1SU9CNlN3VHVPbC1RZUk2ZmlHYldzSWpwbTlyT3EyUHdCVEszanR6WkhIYVVSanRxNm03a0xTM1BFUXYtSXhkSDMwSFlvVzJPaVptd2lhMVZ1QUQta3dxeXFQUzRJZ1Q5eG9Kc0pGZGJaMG8xYg?oc=5",
    "source": "news.google.com",
-   "published": "2026-12-24 21:48"
+   "published": "2026-12-24 17:39"
   },
   {
    "category": "Rates",
@@ -73,14 +81,6 @@
    "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNVDRRWHVwVV9YWWJHc1FpQ0JiMWx2M1hSS2xIbkc5dVdqaDYzeGc4XzRMUVozMTBpZWdGc0E3TWVCdEtzSkpNZ3VDNTJBandZZzNPOC0zanc5MVNkc3VGZFI0aTdELU9TVTNreE5vVUY0MUZzWnNIMjI1SHRFcEwtdEc1a0FZYjVnb05RMnhaS3g3R2c5?oc=5",
    "source": "news.google.com",
    "published": "2026-12-24 06:00"
-  },
-  {
-   "category": "Crypto",
-   "ticker": "Crypto",
-   "title": "Bitcoin Futures - CME Group",
-   "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9Db1M3SWg3WG9OOU9xZ1QwTjlKUDZvSVpVektnRnFTSXFvdXBmQm5lS2h5ODFwdWl2eFlQT0hRZWR1ZUxfdzFHVXhBZUNKRl9Semw3NG55S0lrUXFXNFR4eVZwdHFtLVZxU1NZeS1Va0RZNU0?oc=5",
-   "source": "news.google.com",
-   "published": "2026-12-24 05:05"
   }
  ]
 }
