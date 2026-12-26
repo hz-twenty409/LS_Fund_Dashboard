@@ -95,6 +95,7 @@ const puppeteer = require('puppeteer');
       (tabs.rp.rp.eqRows === 8 && tabs.rp.rp.crRows === 11) ||
       (tabs.rp.rp.headings.includes('Equity research papers') && tabs.rp.rp.headings.includes('Crypto research papers'))
     ),
+    rpScan20261226: /Revaluation Alpha/.test(body) && /Taming the Greeks/.test(body) && /The Hidden Cost of Stock Market Concentration/.test(body) && /3D Investing for Sustainable Portfolios/.test(body) && /The Many Facets of Stock Momentum/.test(body),
     rpBadges: tabs.rp.rp && tabs.rp.rp.accepted >= 1 && tabs.rp.rp.rejected >= 1,
     rpTheme: /\bth-rp\b/.test(rpTheme.cls) && rpTheme.accent === '#a63a2b',
     opTab: tabs.op && tabs.op.h1 === 'Strategy Dashboard - Options' && tabs.op.placeholders === 0 && tabs.op.overflow === 0,
