@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-26 20:57 SGT",
+ "fetched": "2026-12-26 21:13 SGT",
  "kind": "regime",
  "items": [
   {
@@ -17,14 +17,6 @@
    "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNVVN5SEVvUzZzME9zX2JKd3pYSnlCX0dQVFM4ZDMwbkdlSVdlM2RmaF9teGhsS0tfanNGSXI5RkNfTFlLNDg1VVhSWTBGdzFjei10bVc2UGxuVDJRQUZ2Rjg0SERUMVFGT05WOElCaE9uanlIeHZicDJjOEo1YTdoT21iMkFoOWhkNXdrVktKMXlBUUVzcUQxZG9nU0xkYW9zeUVaWFdPeURrNXo1eGhmNEFaRTN2NXJfc0xkcDcyLTlUajg?oc=5",
    "source": "news.google.com",
    "published": "2026-12-26 03:07"
-  },
-  {
-   "category": "Crypto",
-   "ticker": "Crypto",
-   "title": "Crypto's 12 biggest stories of 2026: From bitcoin's bear market to Strategy's BTC sales, tokenized stocks and the $6.3 billion Binance hack - The Block",
-   "link": "https://news.google.com/rss/articles/CBMilwJBVV95cUxOd2p4UjhHZUNRU0dqaHRQb3ZqZHRQcVpkTnNjRnVmMkJ1RWRQaDV5ZGp1V19WakJXOGJCVV8wcE1DeGpuVGNQTWFkUC1acG9PY082Ykw4WjhjQ04xSXljay1MUlRoOFZSeENWQWxUMDVWenpRVVFOMDFkT2xEanI5SVpTY0ZCd19fSVZwWXpFNEItX2JrUGFSMlVrVVB6TGpvallfQkF4LW5PdkExTEUyV1B4aFFRODI3X2JMSjRKZzY5SV9uMHpFYzk1SDNoYXFublZyZzZ3VkpIcFk0cVJ2TG1zcWhUSWZMM19EbnhPQ1NqREZucExfdy1nWUtuazI0SEZSb1V2amJUcDZraF83VmxtOGF1UzA?oc=5",
-   "source": "news.google.com",
-   "published": "2026-12-26 03:01"
   },
   {
    "category": "Crypto",
@@ -53,10 +45,10 @@
   {
    "category": "Commodities",
    "ticker": "Commodities",
-   "title": "Oil Prices Subdued After Sharp Losses - Nasdaq",
-   "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9ucVd1SU9CNlN3VHVPbC1RZUk2ZmlHYldzSWpwbTlyT3EyUHdCVEszanR6WkhIYVVSanRxNm03a0xTM1BFUXYtSXhkSDMwSFlvVzJPaVptd2lhMVZ1QUQta3dxeXFQUzRJZ1Q5eG9Kc0pGZGJaMG8xYg?oc=5",
+   "title": "Oil Prices Steady as Trump Eases Iran Fears Amid Tanker Attacks - Global Banking & Finance Review",
+   "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPRXpOZDhBaEQ5aG5HQzJkMmhqNnAwSlp1REg1eERNX09zdHRDTGdfWnNtd3ZGNnRrcVFsbFRnNkprYU9jdnlYYVJwdkJTc2x6bzNqcmhCMXd0aTB1dy1vV3p3eUlvM0JXeExPMmh1R3BVcXNETmJRSnZjeEhxSlNVZ21lUmZuMS1sUnBEOFVwbkVGRUlLOUFN?oc=5",
    "source": "news.google.com",
-   "published": "2026-12-24 17:39"
+   "published": "2026-12-24 21:48"
   },
   {
    "category": "Rates",
@@ -81,6 +73,14 @@
    "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNVDRRWHVwVV9YWWJHc1FpQ0JiMWx2M1hSS2xIbkc5dVdqaDYzeGc4XzRMUVozMTBpZWdGc0E3TWVCdEtzSkpNZ3VDNTJBandZZzNPOC0zanc5MVNkc3VGZFI0aTdELU9TVTNreE5vVUY0MUZzWnNIMjI1SHRFcEwtdEc1a0FZYjVnb05RMnhaS3g3R2c5?oc=5",
    "source": "news.google.com",
    "published": "2026-12-24 06:00"
+  },
+  {
+   "category": "Crypto",
+   "ticker": "Crypto",
+   "title": "Bitcoin Futures - CME Group",
+   "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9Db1M3SWg3WG9OOU9xZ1QwTjlKUDZvSVpVektnRnFTSXFvdXBmQm5lS2h5ODFwdWl2eFlQT0hRZWR1ZUxfdzFHVXhBZUNKRl9Semw3NG55S0lrUXFXNFR4eVZwdHFtLVZxU1NZeS1Va0RZNU0?oc=5",
+   "source": "news.google.com",
+   "published": "2026-12-24 05:05"
   }
  ]
 }
