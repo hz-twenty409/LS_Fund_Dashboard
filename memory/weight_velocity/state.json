@@ -29,51 +29,10 @@
  },
  "shortlist": [
   {
-   "ticker": "SNDK",
-   "name": "SANDISK CORP",
-   "where": "SPY",
-   "spy_w": 0.156,
-   "spy_rank": 116,
-   "qqq_w": null,
-   "qqq_rank": null,
-   "rel_w_4q": 1082.5,
-   "quarters_rising": 3,
-   "rel_ret": 1240.1,
-   "confirmations": 2,
-   "confirm_bits": [
-    "rev +212% TTM",
-    "op margin +81.9pp"
-   ],
-   "rev_growth": 211.69157703589886,
-   "op_margin_delta_pp": 81.91045072410799,
-   "role": "core challenger",
-   "flag": "check addition/spinoff \u2014 proxy may overstate"
-  },
-  {
-   "ticker": "MRNA",
-   "name": "MODERNA INC",
-   "where": "SPY",
-   "spy_w": 0.149,
-   "spy_rank": 124,
-   "qqq_w": null,
-   "qqq_rank": null,
-   "rel_w_4q": 468.5,
-   "quarters_rising": 4,
-   "rel_ret": 544.3,
-   "confirmations": 2,
-   "confirm_bits": [
-    "rev +22% TTM",
-    "op margin +62.6pp"
-   ],
-   "rev_growth": 21.674458138546537,
-   "op_margin_delta_pp": 62.583448511935984,
-   "role": "core challenger",
-   "flag": "check addition/spinoff \u2014 proxy may overstate"
-  },
-  {
    "ticker": "MU",
    "name": "MICRON TECHNOLOGY INC",
    "where": "SPY",
+   "sector": "-",
    "spy_w": 1.372,
    "spy_rank": 12,
    "qqq_w": 3.53,
@@ -89,12 +48,91 @@
    "rev_growth": 333.6922796130681,
    "op_margin_delta_pp": 55.206585226023904,
    "role": "core challenger",
-   "flag": "check addition/spinoff \u2014 proxy may overstate"
+   "indices": "SPY+QQQ",
+   "repl_score": 1.0,
+   "flag": "check addition/spinoff \u2014 proxy may overstate",
+   "industry": "Semiconductors & Related Devices"
+  },
+  {
+   "ticker": "AMD",
+   "name": "ADVANCED MICRO DEVICES",
+   "where": "SPY",
+   "sector": "-",
+   "spy_w": 1.258,
+   "spy_rank": 14,
+   "qqq_w": 3.51,
+   "qqq_rank": 9,
+   "rel_w_4q": 188.3,
+   "quarters_rising": 3,
+   "rel_ret": 226.8,
+   "confirmations": 2,
+   "confirm_bits": [
+    "rev +60% TTM",
+    "op margin +11.0pp"
+   ],
+   "rev_growth": 59.887676854951934,
+   "op_margin_delta_pp": 11.046271684150794,
+   "role": "core challenger",
+   "indices": "SPY+QQQ",
+   "repl_score": 0.965,
+   "flag": "",
+   "industry": "Semiconductors & Related Devices"
+  },
+  {
+   "ticker": "SNDK",
+   "name": "SANDISK CORP",
+   "where": "SPY",
+   "sector": "-",
+   "spy_w": 0.156,
+   "spy_rank": 116,
+   "qqq_w": null,
+   "qqq_rank": null,
+   "rel_w_4q": 1082.5,
+   "quarters_rising": 3,
+   "rel_ret": 1240.1,
+   "confirmations": 2,
+   "confirm_bits": [
+    "rev +212% TTM",
+    "op margin +81.9pp"
+   ],
+   "rev_growth": 211.69157703589886,
+   "op_margin_delta_pp": 81.91045072410799,
+   "role": "core challenger",
+   "indices": "SPY",
+   "repl_score": 0.85,
+   "flag": "check addition/spinoff \u2014 proxy may overstate",
+   "industry": "Computer Storage Devices"
+  },
+  {
+   "ticker": "MRNA",
+   "name": "MODERNA INC",
+   "where": "SPY",
+   "sector": "-",
+   "spy_w": 0.149,
+   "spy_rank": 124,
+   "qqq_w": null,
+   "qqq_rank": null,
+   "rel_w_4q": 468.5,
+   "quarters_rising": 4,
+   "rel_ret": 544.3,
+   "confirmations": 2,
+   "confirm_bits": [
+    "rev +22% TTM",
+    "op margin +62.6pp"
+   ],
+   "rev_growth": 21.674458138546537,
+   "op_margin_delta_pp": 62.583448511935984,
+   "role": "satellite candidate",
+   "indices": "SPY",
+   "repl_score": 0.85,
+   "flag": "check addition/spinoff \u2014 proxy may overstate",
+   "industry": "Biological Products, (No Diagnostic Substances)"
   },
   {
    "ticker": "STX",
    "name": "SEAGATE TECHNOLOGY HOLDINGS",
    "where": "SPY",
+   "sector": "-",
    "spy_w": 0.219,
    "spy_rank": 79,
    "qqq_w": null,
@@ -110,12 +148,16 @@
    "rev_growth": 54.05633124699085,
    "op_margin_delta_pp": 18.298888563415765,
    "role": "satellite candidate",
-   "flag": ""
+   "indices": "SPY",
+   "repl_score": 0.849,
+   "flag": "",
+   "industry": "Computer Storage Devices"
   },
   {
    "ticker": "DELL",
    "name": "DELL TECHNOLOGIES  C",
    "where": "SPY",
+   "sector": "-",
    "spy_w": 0.167,
    "spy_rank": 105,
    "qqq_w": null,
@@ -131,12 +173,16 @@
    "rev_growth": 70.28417659756927,
    "op_margin_delta_pp": 4.047364672268662,
    "role": "satellite candidate",
-   "flag": ""
+   "indices": "SPY",
+   "repl_score": 0.829,
+   "flag": "",
+   "industry": "Electronic Computers"
   },
   {
    "ticker": "WDC",
    "name": "WESTERN DIGITAL CORP",
    "where": "SPY",
+   "sector": "-",
    "spy_w": 0.214,
    "spy_rank": 80,
    "qqq_w": null,
@@ -152,33 +198,16 @@
    "rev_growth": 42.36344537815127,
    "op_margin_delta_pp": 18.058636278240357,
    "role": "satellite candidate",
-   "flag": ""
-  },
-  {
-   "ticker": "AMD",
-   "name": "ADVANCED MICRO DEVICES",
-   "where": "SPY",
-   "spy_w": 1.258,
-   "spy_rank": 14,
-   "qqq_w": 3.51,
-   "qqq_rank": 9,
-   "rel_w_4q": 188.3,
-   "quarters_rising": 3,
-   "rel_ret": 226.8,
-   "confirmations": 2,
-   "confirm_bits": [
-    "rev +60% TTM",
-    "op margin +11.0pp"
-   ],
-   "rev_growth": 59.887676854951934,
-   "op_margin_delta_pp": 11.046271684150794,
-   "role": "satellite candidate",
-   "flag": ""
+   "indices": "SPY",
+   "repl_score": 0.818,
+   "flag": "",
+   "industry": "Computer Storage Devices"
   },
   {
    "ticker": "AMAT",
    "name": "APPLIED MATERIALS INC",
    "where": "SPY",
+   "sector": "-",
    "spy_w": 0.377,
    "spy_rank": 44,
    "qqq_w": 1.04,
@@ -194,12 +223,16 @@
    "rev_growth": 13.178042614662333,
    "op_margin_delta_pp": 1.2242383817287816,
    "role": "satellite candidate",
-   "flag": ""
+   "indices": "SPY+QQQ",
+   "repl_score": 0.674,
+   "flag": "",
+   "industry": "Semiconductors & Related Devices"
   },
   {
    "ticker": "LRCX",
    "name": "LAM RESEARCH CORP",
    "where": "SPY",
+   "sector": "-",
    "spy_w": 0.356,
    "spy_rank": 50,
    "qqq_w": null,
@@ -215,12 +248,16 @@
    "rev_growth": 44.977276026225255,
    "op_margin_delta_pp": 5.6880165516612955,
    "role": "satellite candidate",
-   "flag": ""
+   "indices": "SPY",
+   "repl_score": 0.514,
+   "flag": "",
+   "industry": "Special Industry Machinery, NEC"
   },
   {
    "ticker": "FTNT",
    "name": "FORTINET INC",
    "where": "SPY",
+   "sector": "-",
    "spy_w": 0.193,
    "spy_rank": 95,
    "qqq_w": null,
@@ -236,7 +273,10 @@
    "rev_growth": 25.992702998969254,
    "op_margin_delta_pp": 2.9601963188468545,
    "role": "satellite candidate",
-   "flag": ""
+   "indices": "SPY",
+   "repl_score": 0.436,
+   "flag": "",
+   "industry": "Computer Peripheral Equipment, NEC"
   }
  ],
  "core": [
@@ -269,7 +309,8 @@
     -2.5,
     10.2
    ],
-   "last_two_neg": false
+   "last_two_neg": false,
+   "industry": "Semiconductors & Related Devices"
   },
   {
    "ticker": "AVGO",
@@ -300,7 +341,8 @@
     3.8,
     -10.2
    ],
-   "last_two_neg": false
+   "last_two_neg": false,
+   "industry": "Semiconductors & Related Devices"
   },
   {
    "ticker": "META",
@@ -330,7 +372,8 @@
     -16.3,
     24.2
    ],
-   "last_two_neg": false
+   "last_two_neg": false,
+   "industry": "Services-Computer Programming, Data Processing, Etc."
   },
   {
    "ticker": "TSM",
@@ -353,7 +396,8 @@
    "w_now": null,
    "w_last_q": null,
    "q_deltas": [],
-   "last_two_neg": false
+   "last_two_neg": false,
+   "industry": "Semiconductors & Related Devices"
   },
   {
    "ticker": "LLY",
@@ -383,7 +427,8 @@
     10.9,
     -6.9
    ],
-   "last_two_neg": false
+   "last_two_neg": false,
+   "industry": "Pharmaceutical Preparations"
   }
  ],
  "index_additions": [
@@ -453,6 +498,14 @@
   ],
   "sleeve_mv": 226633.75,
   "shares_as_of": "2026-12-26",
+  "cash": {
+   "ticker": "SGOV",
+   "shares": 1600,
+   "price": 100.37,
+   "price_date": "2026-12-24",
+   "mv": 160592.0
+  },
+  "total_mv": 387225.75,
   "filled": [
    "NVDA",
    "AVGO",
@@ -463,9 +516,14 @@
  "exposure": {
   "vol20_spy": 21.2,
   "vol20_qqq": 29.3,
-  "ratio": null,
+  "ratio": 0.57,
   "assignment_exposure": null,
-  "ratio_note": "not set \u2014 fill memory/weight_velocity/portfolio.json (total account value, cash/SGOV, short-put notional)"
+  "ratio_note": "within 1.1x as of 2026-12-26 (normal max 1.1x, hard ceiling 1.2x with approval; ceiling is not a target)",
+  "total_account_value": 398027,
+  "equity_mv": 226633.75,
+  "cash_mv": 160592.0,
+  "total_source": "declared in portfolio.json",
+  "equity_mv_used": 226633.75
  },
  "limitations": [
   "QQQ weights available for the top 25 constituents only (provider page truncates); the QQQ screen therefore covers ~25 names.",

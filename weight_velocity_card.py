@@ -63,7 +63,8 @@ def weight_velocity_html():
         'its index weight grows and every index fund is forced to buy more of it. This tracker measures that flow for '
         'our universe — which S&amp;P 500 and Nasdaq-100 names gained the most index weight over the last four quarters, '
         'whether the business confirms the move, and whether any of them should replace a core holding '
-        '(' + html.escape(" / ".join(names)) + ', with <b>LLY</b> as the fifth-pillar candidate). '
+        '(' + html.escape(" / ".join(names)) + ', with <b>LLY</b> as the fifth-pillar candidate — the non-AI '
+        'diversifier for an otherwise AI-heavy book, not yet held). '
         'It is a discovery signal, not a buy list.</p>'
         '<p class="desc"><b>What it says today.</b> ' + str(scr.get("passed", 0)) + ' name(s) clear the screen '
         '(relative index weight up ≥' + str(scr.get("threshold_rel_w", 25)) + '% over four quarters and rising in at least '
@@ -118,10 +119,13 @@ def weight_velocity_html():
     # ---- shortlist ----
     if short:
         sl_rows = ""
-        for s in short:
+        for _i, s in enumerate(short):
             sl_rows += (
-                '<tr><td><b>' + html.escape(s["ticker"]) + '</b></td>'
-                '<td class="note">' + html.escape(str(s.get("name", ""))[:34]) + ' <span class="note">[' + html.escape(str(s.get("where", ""))) + ']</span></td>'
+                '<tr><td class="num"><b>' + str(_i + 1) + '</b></td>'
+                '<td><b>' + html.escape(s["ticker"]) + '</b></td>'
+                '<td class="note">' + html.escape(str(s.get("industry") or s.get("name", ""))[:40])
+                + '<br><span class="note">' + html.escape(str(s.get("name", ""))[:30]) + '</span></td>'
+                '<td class="note">' + html.escape(str(s.get("indices") or s.get("where", ""))) + '</td>'
                 '<td class="num">' + _n(s.get("spy_w"), "%", 2) + '</td>'
                 '<td class="num">' + _n(s.get("qqq_w"), "%", 2) + '</td>'
                 '<td class="num pos">' + _n(s.get("rel_w_4q"), "%", 1) + '</td>'
@@ -129,12 +133,15 @@ def weight_velocity_html():
                 '<td class="num">' + str(s.get("confirmations", DL)) + '/2</td>'
                 '<td class="note">' + html.escape('; '.join(s.get("confirm_bits") or []) or '—') + '</td>'
                 '<td>' + html.escape(str(s.get("role", ""))) + ((' <span class="note">' + html.escape(s["flag"]) + '</span>') if s.get("flag") else '') + '</td></tr>')
-        short_html = ('<div class="card"><h2>Emerging weight-velocity candidates — the screen</h2>'
-                      '<p class="desc">Relative index weight up at least 25% over four quarters and rising in at least three '
-                      'of them, ranked by relative change (not percentage points). Maximum ten names. A name that clears '
-                      'the screen but not the business confirmation stays a monitor — the screen is momentum, which is a '
-                      'lagging discovery signal, not proof of quality.</p>'
-                      + _tbl(['<th>Ticker</th>', '<th>Name</th>', '<th class="num">SPY w</th>', '<th class="num">QQQ w</th>',
+        short_html = ('<div class="card"><h2>Emerging weight-velocity candidates — ranked by who could replace a core name</h2>'
+                      '<p class="desc">Screen: relative index weight up at least 25% over four quarters and rising in at least '
+                      'three of them. <b>Rank = replacement likelihood</b>, not raw momentum: score = 60% index-weight flow '
+                      '(capped at +200%), 25% business confirmation (revenue growth + operating margin), 15% breadth '
+                      '(in both SPY and QQQ, i.e. two forced-buying pools). Ties fall back to relative weight change. '
+                      'Maximum ten names. A name that clears the screen but not the business confirmation stays a monitor — '
+                      'the screen is momentum, a lagging discovery signal, not proof of quality.</p>'
+                      + _tbl(['<th class="num">Rank</th>', '<th>Ticker</th>', '<th>What it does (SEC industry)</th>',
+                              '<th>Index</th>', '<th class="num">SPY w</th>', '<th class="num">QQQ w</th>',
                               '<th class="num">Rel. weight 4q</th>', '<th class="num">Qtrs rising</th>',
                               '<th class="num">Confirm</th>', '<th>Evidence</th>', '<th>Role</th>'], sl_rows)
                       + '</div>')
@@ -196,6 +203,10 @@ def weight_velocity_html():
                           + _n(c.get("vol20"), "%", 0) + '</div></div>' for c in core)
                 + '</div>'
                 '<div class="note">Exposure ratio (equity market value incl. any leverage ÷ total account value): '
+                + (('$' + '{:,.0f}'.format(exp.get("equity_mv") or 0) + ' ÷ $' + '{:,.0f}'.format(exp.get("total_account_value") or 0)
+                    + ' = ' + _n(_ratio, "x", 2) + '; '
+                    + ('SGOV $' + '{:,.0f}'.format(exp.get("cash_mv")) + ' counted as cash; ' if exp.get("cash_mv") else '')
+                    + 'short-put notional not tracked; ') if _ratio is not None else '')
                 + html.escape(str(exp.get("ratio_note") or "not available")) + '. '
                 'Normal max 1.1x, hard ceiling 1.2x with explicit approval; the ceiling is not a target and no volatility '
                 'target is set.</div></div>')
@@ -220,15 +231,33 @@ def weight_velocity_html():
                      '<td class="num">' + _n(p2.get("w_sleeve"), "%", 1) + '</td></tr>')
         rows += ('<tr><td><b>Total sleeve</b></td><td class="num"></td><td class="num"></td>'
                  '<td class="num"><b>$' + '{:,.0f}'.format(bk.get("sleeve_mv") or 0) + '</b></td><td class="num">100.0%</td></tr>')
+        _cash = bk.get("cash") or {}
+        if _cash.get("mv"):
+            rows += ('<tr><td><b>' + html.escape(_cash.get("ticker", "SGOV")) + '</b> <span class="note">cash</span></td>'
+                     '<td class="num">' + '{:,}'.format(int(_cash["shares"])) + '</td>'
+                     '<td class="num">$' + '{:,.2f}'.format(_cash["price"]) + '</td>'
+                     '<td class="num">$' + '{:,.0f}'.format(_cash["mv"]) + '</td>'
+                     '<td class="num">—</td></tr>')
+        _exp = st.get("exposure") or {}
+        if _exp.get("total_account_value"):
+            _tv = _exp["total_account_value"]
+            rows += ('<tr><td><b>Total account</b> <span class="note">declared</span></td><td class="num"></td><td class="num"></td>'
+                     '<td class="num"><b>$' + '{:,.0f}'.format(_tv) + '</b></td>'
+                     '<td class="num">' + _n(100.0 * (bk.get("sleeve_mv") or 0) / _tv, "%", 1) + ' <span class="note">invested</span></td></tr>')
+            rows += ('<tr><td><b>Equity + SGOV</b></td><td class="num"></td><td class="num"></td>'
+                     '<td class="num">$' + '{:,.0f}'.format(bk.get("total_mv") or 0) + '</td>'
+                     '<td class="num">' + _n(100.0 * (bk.get("total_mv") or 0) / _tv, "%", 1) + '</td></tr>')
         pdate = next((p2.get("price_date") for p2 in bk["positions"] if p2.get("price_date")), DL)
         book_html = ('<div class="card"><h2>Current book — what the concentration actually is</h2>'
                      + _tbl(['Holding', '<th class="num">Shares</th>', '<th class="num">Close</th>',
                              '<th class="num">Market value</th>', '<th class="num">% of sleeve</th>'], rows)
                      + '<div class="note">Share counts as given by Hz on ' + html.escape(str(bk.get("shares_as_of") or DL))
                      + ', valued at the ' + html.escape(str(pdate)) + ' close (no look-through to options, cash or margin). '
-                     'LLY is the fifth-pillar candidate with 0 shares — a new pillar starts as a 0.5% satellite only after '
-                     'its KPIs are confirmed and with approval. Sleeve size vs total account value is not known here, so the '
-                     'exposure ratio stays blank until portfolio.json carries the account figures.</div></div>')
+                     'LLY is the fifth-pillar candidate with 0 shares — the diversifier for an AI-heavy book; a new pillar '
+                     'starts as a 0.5% satellite only after its KPIs are confirmed and with approval. SGOV is treated as cash; '
+                     'short-put notional is not tracked here. Total account value is the USD figure declared in portfolio.json '
+                     '(converted from the SGD statement figure), so the invested share and the exposure ratio are approximate.'
+                     '</div></div>')
 
     return ('<div class="sectitle cn">Weight-velocity tracker — is index weight moving toward our names?</div>'
             + '<div class="card" style="border-left:6px solid #8b1f52">' + desc + '</div>'

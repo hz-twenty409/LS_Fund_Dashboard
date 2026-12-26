@@ -33,6 +33,46 @@ SPYX = DIR / "spy_holdings.xlsx"
 QQQJ = DIR / "qqq_holdings.json"
 FUND = DIR / "fundamentals.json"
 SEC_JSON = DIR / "sec_tickers.json"
+SECT_JSON = DIR / "sectors.json"
+
+
+def industries(tickers):
+    """SEC SIC description per ticker (what the business actually does), cached in sectors.json."""
+    try:
+        cache = json.loads(SECT_JSON.read_text())
+    except Exception:
+        cache = {}
+    dirty = False
+    smap = None
+    for t in tickers:
+        if t in cache and cache[t]:
+            continue
+        if smap is None:
+            try:
+                smap = json.loads(SEC_JSON.read_text())
+            except Exception:
+                smap = {}
+        cik = None
+        for v in (smap or {}).values():
+            if isinstance(v, dict) and str(v.get("ticker", "")).upper() == t:
+                cik = str(v.get("cik_str", "")).zfill(10)
+                break
+        if not cik:
+            cache[t] = ""
+            continue
+        try:
+            d = json.loads(fetch("https://data.sec.gov/submissions/CIK%s.json" % cik, ua=UA_SEC))
+            cache[t] = (d.get("sicDescription") or "").strip()
+        except Exception:
+            cache[t] = ""
+        dirty = True
+        time.sleep(0.12)
+    if dirty:
+        try:
+            SECT_JSON.write_text(json.dumps(cache, indent=0))
+        except Exception:
+            pass
+    return cache
 
 UA_BROWSER = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
               "(KHTML, like Gecko) Chrome/124.0 Safari/537.36")
@@ -96,7 +136,8 @@ def spy_holdings():
         except Exception:
             continue
         out.append({"ticker": t, "name": str(r[ci["name"]] or "").strip(),
-                    "weight": w, "shares": float(r[ci.get("shares held", 6)] or 0)})
+                    "weight": w, "shares": float(r[ci.get("shares held", 6)] or 0),
+                    "sector": str(r[ci["sector"]] or "").strip() if "sector" in ci else ""})
     out.sort(key=lambda x: -x["weight"])
     for i, x in enumerate(out):
         x["rank"] = i + 1
@@ -307,9 +348,15 @@ def _book(px):
         sleeve += mv
         out.append({"ticker": t, "shares": n, "price": px_last[1], "price_date": px_last[0],
                     "mv": round(mv, 2)})
+    cash = None
+    if sh.get("SGOV"):
+        c = (px.get("SGOV") or [[None, None]])[-1]
+        cash = {"ticker": "SGOV", "shares": sh["SGOV"], "price": c[1], "price_date": c[0],
+                "mv": round(sh["SGOV"] * c[1], 2) if c[1] else None}
     for r in out:
         r["w_sleeve"] = round(100.0 * r["mv"] / sleeve, 1) if sleeve else None
     return {"positions": out, "sleeve_mv": round(sleeve, 2), "shares_as_of": p.get("as_of"),
+            "cash": cash, "total_mv": round(sleeve + ((cash or {}).get("mv") or 0), 2),
             "filled": [r["ticker"] for r in out if r["mv"] > 0]}
 
 
@@ -321,9 +368,15 @@ def _exposure(v_spy, v_qqq, book=None):
           "ratio": None, "assignment_exposure": None,
           "ratio_note": "not set — fill memory/weight_velocity/portfolio.json (total account value, cash/SGOV, short-put notional)"}
     p = _port()
-    tot = p.get("total_account_value")
-    eq = p.get("equity_market_value") or ((book or {}).get("sleeve_mv"))
+    bk = book or {}
+    tot = p.get("total_account_value") or bk.get("total_mv")
+    eq = p.get("equity_market_value") or bk.get("sleeve_mv")
     sp = p.get("short_put_notional")
+    ex["total_account_value"] = round(tot, 2) if tot else None
+    ex["equity_mv"] = round(eq, 2) if eq else None
+    ex["cash_mv"] = (bk.get("cash") or {}).get("mv")
+    ex["total_source"] = ("declared in portfolio.json" if p.get("total_account_value")
+                          else "equity + SGOV only (no other cash, no margin)")
     if tot and eq:
         r = eq / tot
         cap = "above 1.2x hard ceiling" if r > 1.2 else ("above 1.1x normal max" if r > 1.1 else "within 1.1x")
@@ -343,7 +396,7 @@ def main():
     qends = quarter_ends(today)
     spy_top = spy["rows"][:SPY_TOP_N]
     uni = [x["ticker"] for x in spy_top] + [x["ticker"] for x in qqq["rows"]]
-    uni += CORE + [CANDIDATE, "SPCX", "SPY", "QQQ"]
+    uni += CORE + [CANDIDATE, "SPCX", "SPY", "QQQ", "SGOV"]
     uni = sorted(set(uni))
     px = load_prices(uni)
 
@@ -438,6 +491,7 @@ def main():
         s = st["rel_w_4q"]
         if st.get("quarters_rising") is not None and s >= 25 and st["quarters_rising"] >= 3:
             cands.append({"ticker": x["ticker"], "name": x["name"], "where": "SPY",
+                          "sector": x.get("sector", ""),
                           "spy_w": round(x["weight"], 3), "spy_rank": x["rank"],
                           "qqq_w": round(qqq_by[x["ticker"]]["weight"], 3) if x["ticker"] in qqq_by else None,
                           "qqq_rank": qqq_by[x["ticker"]]["rank"] if x["ticker"] in qqq_by else None,
@@ -452,6 +506,7 @@ def main():
         s = st["rel_w_4q"]
         if st.get("quarters_rising") is not None and s >= 25 and st["quarters_rising"] >= 3:
             cands.append({"ticker": x["ticker"], "name": x["name"], "where": "QQQ",
+                          "sector": (spy_by.get(x["ticker"]) or {}).get("sector", ""),
                           "spy_w": round(spy_by[x["ticker"]]["weight"], 3) if x["ticker"] in spy_by else None,
                           "spy_rank": spy_by[x["ticker"]]["rank"] if x["ticker"] in spy_by else None,
                           "qqq_w": round(x["weight"], 3), "qqq_rank": x["rank"],
@@ -486,9 +541,17 @@ def main():
         c2["rev_growth"] = f.get("rev_growth") if f.get("ok") else None
         c2["op_margin_delta_pp"] = f.get("op_margin_delta_pp") if f.get("ok") else None
         c2["role"] = ("core challenger" if n >= 2 else "monitor")
+        c2["indices"] = ("SPY+QQQ" if (c.get("spy_w") and c.get("qqq_w")) else
+                         ("SPY" if c.get("spy_w") else ("QQQ" if c.get("qqq_w") else "—")))
+        # replacement-likelihood score (0-1, stated weights): flow 60% + business 25% + dual-index breadth 15%
+        c2["repl_score"] = round(0.60 * min((c.get("rel_w_4q") or 0) / 200.0, 1.0)
+                                 + 0.25 * (n / 2.0)
+                                 + 0.15 * (1.0 if c2["indices"] == "SPY+QQQ" else 0.0), 3)
         c2["flag"] = ("check addition/spinoff — proxy may overstate" if (c.get("rel_w_4q") or 0) > 200 else "")
         shortlist.append(c2)
     shortlist = shortlist[:10]
+    # replacement-likelihood ranking: most likely replacement at the top (both indices weighted)
+    shortlist.sort(key=lambda s: (-(s.get("repl_score") or 0), -(s.get("rel_w_4q") or 0)))
     _cc = 0
     for s in shortlist:
         if s["confirmations"] >= 2:
@@ -542,6 +605,9 @@ def main():
                              and all((x is not None and x < 0) for x in q_deltas(t)[-2:])),
         })
 
+    _ind = industries(sorted({s["ticker"] for s in shortlist} | set(CORE) | {CANDIDATE}))
+    for _x in shortlist + core:
+        _x["industry"] = _ind.get(_x["ticker"], "")
     state = {
         "as_of": today.isoformat(),
         "data_dates": {"spy_holdings": spy["as_of"], "qqq_holdings": qqq["as_of"] or "latest",
