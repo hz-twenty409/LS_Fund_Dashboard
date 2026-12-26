@@ -1,15 +1,7 @@
 {
- "fetched": "2026-12-26 19:26 SGT",
+ "fetched": "2026-12-26 19:35 SGT",
  "kind": "regime",
  "items": [
-  {
-   "category": "Equities",
-   "ticker": "Equities",
-   "title": "The Stock Market Sounds an Alarm as Investors Get Bad News About President Trump\u2019s Economy - The Motley Fool",
-   "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPaUZoWHdMV2JrSWZRYVZJSGpjZ1VrMFFYeG1wWVF6QlpIMzZUYXh6dlBpREp2bm55TXdYLWRFclZabmk0bDdrTFBqVmg4ZDZINXAyOVp1cDZmRzZnTEh4am1ZdG9fZS1SeEtEeVd3MlZOaWhkUGcwdEs1SGVhMDZUWUZVT1pER0hvRXlYRkJha1BFd3A0QW5oazhxeVRZelhzWWc?oc=5",
-   "source": "news.google.com",
-   "published": "2026-12-26 17:48"
-  },
   {
    "category": "Crypto",
    "ticker": "Crypto",
@@ -49,6 +41,14 @@
    "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOa1lxZmliLUNvRVFYbmhURWFiaHRGQWpUVjRGMlhYMHBFUnllN3h5MFZMbW14ajdWUEhWc3MxdTdjdXk1VkdURGRWd29Ccl91UXR0VHhJek5SbEY3YklUcU5udGtkNFlDRjhITVZvSExxOEF4dUZLT01zVlNZQlFvOGJBMFJHczllWG1FZHg2WTNsLTVqNEdMeFJYM1c?oc=5",
    "source": "news.google.com",
    "published": "2026-12-25 05:24"
+  },
+  {
+   "category": "Equities",
+   "ticker": "Equities",
+   "title": "Stock market today: Dow, S&P 500 enjoy second straight weekly gain, Nasdaq rises as tech optimism fuels Santa Claus rally - Yahoo Finance",
+   "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxORHVWTVdWOGQzUGpVeVNRUS1TdERKa0VBcEFWM2NLY05hUXB3NUhtQWs0WTZnbktzZk92YlB4bldzZUMwZzM3Ny10V2N0alZWV0dCYlVrQmtmWThVSFlrQ19BUm1WS2VpOXlrRFVRZFBmY2hyaHBtaHNXT0ZDcXRNTGg4SlJVbFRoa0psU01WY1Ftb0hqRVhCdEJqNnNHZGVGR0FRbnBZZ1RTOU9DdFRnbmp1NEZWLTA1SmZocWVrMEZxa1JVT1ZQbA?oc=5",
+   "source": "news.google.com",
+   "published": "2026-12-25 04:00"
   },
   {
    "category": "Volatility",
