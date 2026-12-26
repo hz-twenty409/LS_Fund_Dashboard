@@ -560,9 +560,9 @@
   "sgd_total": 516985.0
  },
  "limitations": [
-  "QQQ weights available for the top 25 constituents only (provider page truncates); the QQQ screen therefore covers ~25 names.",
+  "QQQ weights available for the top 25 constituents only (provider page truncates); the QQQ screen therefore covers ~25 names. Accepted as interim coverage by Hz, 2026-12-26.",
   "Weight history before today is a price-driven proxy (constant current share counts): a stock added to the index or issued shares shows a step the proxy misses.",
-  "Earnings revisions unavailable (no free analyst-estimate feed); business confirmation uses revenue growth and operating-margin change only.",
+  "Earnings revisions unavailable (no free analyst-estimate feed); business confirmation uses revenue growth and operating-margin change only. Accepted as interim by Hz, 2026-12-26.",
   "Book = share counts from memory/weight_velocity/portfolio.json x latest close; options, cash and margin are not included, so the sleeve value is the equity leg only. Total account value is not stored here, so the exposure ratio (1.1x / 1.2x check) stays blank until the account figures are filled in.",
   "TSM is a foreign private issuer (20-F, annual) with no quarterly XBRL in the SEC company-facts feed \u2014 its business confirmation is unavailable and the read is relative return vs SPY only."
  ]
