@@ -53,6 +53,7 @@ const puppeteer = require('puppeteer');
     hasWeightVelocity: /Weight-velocity tracker/.test(document.getElementById('pane-cn').textContent) && /Index-add watch/.test(document.getElementById('pane-cn').textContent) && /SPCX/.test(document.getElementById('pane-cn').textContent),
     wvFirstInPane: (() => { const p = document.getElementById('pane-cn'); const w = p.textContent.indexOf('Weight-velocity tracker'); const a = p.textContent.indexOf('Concentration & cost audit'); return w >= 0 && a > w; })(),
     wvHeaderCellsOk: (() => { const hdrs = [...document.querySelectorAll('#pane-cn thead tr')]; return hdrs.length > 0 && hdrs.every(tr => [...tr.children].every(c => c.tagName === 'TH')); })(),
+    wvTableColsOk: (() => { const ts = [...document.querySelectorAll('#pane-cn table')]; return ts.length > 0 && ts.every(t => { const h = t.querySelectorAll('thead tr'); const b = t.querySelectorAll('tbody tr'); if (!h.length || !b.length) return true; const n = h[0].children.length; return [...b].every(r => r.children.length === n || (r.children[0] && r.children[0].colSpan > 1)); }); })(),
     hasAudit: /Effective N/.test(document.getElementById('pane-cn').textContent),
     hasConviction: /Conviction ledger/.test(document.getElementById('pane-cn').textContent),
     hasKillRule: /Kill rule/.test(document.getElementById('pane-cn').textContent),
@@ -98,7 +99,8 @@ const puppeteer = require('puppeteer');
     cnAudit: cnTheme.auditRows === 9 && cnTheme.hasAudit,
     cnConviction: cnTheme.hasConviction && cnTheme.hasKillRule,
     cnTail: cnTheme.hasTail && cnTheme.svgsCn >= 2 && cnTheme.hasAlpha && cnTheme.hasCrowding && cnTheme.hasAttribution,
-    cnWeightVelocity: cnTheme.hasWeightVelocity && cnTheme.wvFirstInPane && cnTheme.wvHeaderCellsOk,
+    cnWeightVelocity: cnTheme.hasWeightVelocity && cnTheme.wvFirstInPane && cnTheme.wvHeaderCellsOk && cnTheme.wvTableColsOk,
+    cnTableCols: cnTheme.wvTableColsOk,
     cnHeaderCells: cnTheme.wvHeaderCellsOk,
     hasPerStrategyPL: (body.match(/Backtest P&amp;L %/g) || []).length === 14 && (body.match(/Paper P&amp;L %/g) || []).length === 14 && !/\$100,000/.test(body) && /every strategy allocated \$10,000/.test(body)
   };

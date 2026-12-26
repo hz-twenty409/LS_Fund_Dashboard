@@ -235,32 +235,32 @@ def weight_velocity_html():
         rows = ""
         for p2 in bk["positions"]:
             rows += ('<tr><td><b>' + html.escape(p2["ticker"]) + '</b></td>'
-                     '<td class="num">' + ('{:,}'.format(int(p2["shares"])) if p2.get("shares") is not None else '—') + '</td>'
-                     '<td class="num">' + ('$' + '{:,.2f}'.format(p2["price"]) if p2.get("price") else '—') + '</td>'
-                     '<td class="num">' + ('$' + '{:,.0f}'.format(p2["mv"]) if p2.get("mv") else '$0') + '</td>'
-                     '<td class="num">' + _n(p2.get("w_sleeve"), "%", 1) + '</td></tr>')
-        rows += ('<tr><td><b>Total sleeve</b></td><td class="num"></td><td class="num"></td>'
-                 '<td class="num"><b>$' + '{:,.0f}'.format(bk.get("sleeve_mv") or 0) + '</b></td><td class="num">100.0%</td></tr>')
+                     '<td class="num" style="text-align:center">' + ('{:,}'.format(int(p2["shares"])) if p2.get("shares") is not None else '—') + '</td>'
+                     '<td class="num" style="text-align:center">' + ('$' + '{:,.2f}'.format(p2["price"]) if p2.get("price") else '—') + '</td>'
+                     '<td class="num" style="text-align:center">' + ('$' + '{:,.0f}'.format(p2["mv"]) if p2.get("mv") else '$0') + '</td>'
+                     '<td class="num" style="text-align:center">' + _n(p2.get("w_sleeve"), "%", 1) + '</td></tr>')
+        rows += ('<tr><td><b>Total sleeve</b></td><td class="num" style="text-align:center"></td><td class="num" style="text-align:center"></td>'
+                 '<td class="num" style="text-align:center"><b>$' + '{:,.0f}'.format(bk.get("sleeve_mv") or 0) + '</b></td><td class="num" style="text-align:center">100.0%</td></tr>')
         _cash = bk.get("cash") or {}
         if _cash.get("mv"):
             rows += ('<tr><td><b>' + html.escape(_cash.get("ticker", "SGOV")) + '</b> <span class="note">cash</span></td>'
-                     '<td class="num">' + '{:,}'.format(int(_cash["shares"])) + '</td>'
-                     '<td class="num">$' + '{:,.2f}'.format(_cash["price"]) + '</td>'
-                     '<td class="num">$' + '{:,.0f}'.format(_cash["mv"]) + '</td>'
-                     '<td class="num">—</td></tr>')
+                     '<td class="num" style="text-align:center">' + '{:,}'.format(int(_cash["shares"])) + '</td>'
+                     '<td class="num" style="text-align:center">$' + '{:,.2f}'.format(_cash["price"]) + '</td>'
+                     '<td class="num" style="text-align:center">$' + '{:,.0f}'.format(_cash["mv"]) + '</td>'
+                     '<td class="num" style="text-align:center">—</td></tr>')
         _exp = st.get("exposure") or {}
         if _exp.get("total_account_value"):
             _tv = _exp["total_account_value"]
-            rows += ('<tr><td><b>Total account</b> <span class="note">declared</span></td><td class="num"></td><td class="num"></td>'
-                     '<td class="num"><b>$' + '{:,.0f}'.format(_tv) + '</b></td>'
-                     '<td class="num">' + _n(100.0 * (bk.get("sleeve_mv") or 0) / _tv, "%", 1) + ' <span class="note">invested</span></td></tr>')
-            rows += ('<tr><td><b>Equity + SGOV</b></td><td class="num"></td><td class="num"></td>'
-                     '<td class="num">$' + '{:,.0f}'.format(bk.get("total_mv") or 0) + '</td>'
-                     '<td class="num">' + _n(100.0 * (bk.get("total_mv") or 0) / _tv, "%", 1) + '</td></tr>')
+            rows += ('<tr><td><b>Total account</b> <span class="note">declared</span></td><td class="num" style="text-align:center"></td><td class="num" style="text-align:center"></td>'
+                     '<td class="num" style="text-align:center"><b>$' + '{:,.0f}'.format(_tv) + '</b></td>'
+                     '<td class="num" style="text-align:center">' + _n(100.0 * (bk.get("sleeve_mv") or 0) / _tv, "%", 1) + ' <span class="note">invested</span></td></tr>')
+            rows += ('<tr><td><b>Equity + SGOV</b></td><td class="num" style="text-align:center"></td><td class="num" style="text-align:center"></td>'
+                     '<td class="num" style="text-align:center">$' + '{:,.0f}'.format(bk.get("total_mv") or 0) + '</td>'
+                     '<td class="num" style="text-align:center">' + _n(100.0 * (bk.get("total_mv") or 0) / _tv, "%", 1) + '</td></tr>')
         pdate = next((p2.get("price_date") for p2 in bk["positions"] if p2.get("price_date")), DL)
         book_html = ('<div class="card"><h2>Current book — what the concentration actually is</h2>'
-                     + _tbl(['<th>Holding</th>', '<th class="num">Shares</th>', '<th class="num">Close</th>',
-                             '<th class="num">Market value</th>', '<th class="num">% of sleeve</th>'], rows)
+                     + _tbl(['<th>Holding</th>', '<th class="num" style="text-align:center">Shares</th>', '<th class="num" style="text-align:center">Close</th>',
+                             '<th class="num" style="text-align:center">Market value</th>', '<th class="num" style="text-align:center">% of sleeve</th>'], rows)
                      + '<div class="note">Share counts as given by Hz on ' + html.escape(str(bk.get("shares_as_of") or DL))
                      + ', valued at the ' + html.escape(str(pdate)) + ' close (no look-through to options, cash or margin). '
                      'LLY is the fifth-pillar candidate with 0 shares — the diversifier for an AI-heavy book; a new pillar '
