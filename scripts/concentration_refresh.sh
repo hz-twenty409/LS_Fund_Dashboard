@@ -15,6 +15,7 @@ cd "$WS" || exit 1
   python3 tail_study.py || { echo "FAIL tail_study"; exit 1; }
   python3 crowding_check.py || echo "WARN crowding_check degraded"
   python3 conviction_ledger.py alpha || { echo "FAIL alpha check"; exit 1; }
+  python3 weight_velocity.py || echo "WARN weight_velocity degraded"
   python3 paper_pnl_dashboard.py || { echo "FAIL dashboard"; exit 1; }
   mkdir -p "$VAULT/Reports"
   cp "$WS/paper-pnl.html" "$VAULT/Reports/paper-pnl.html"
