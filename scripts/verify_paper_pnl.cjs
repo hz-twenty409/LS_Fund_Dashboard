@@ -11,7 +11,7 @@ const puppeteer = require('puppeteer');
   await pg.goto('http://127.0.0.1:8899/paper-pnl.html', {waitUntil:'networkidle0'});
   const docW = await pg.evaluate(() => document.documentElement.clientWidth);
   const tabs = {};
-  for (const id of ['eq','cr','mk','cn','rp','op']) {
+  for (const id of ['eq','cr','cp','mk','cn','rp','op']) {
     await pg.click('.tab[data-tab="' + id + '"]');
     await new Promise(r => setTimeout(r, 250));
     tabs[id] = await pg.evaluate((id) => {
@@ -50,10 +50,10 @@ const puppeteer = require('puppeteer');
     band: getComputedStyle(document.body).getPropertyValue('--band').trim(),
     tabOrder: [...document.querySelectorAll('.tab')].map(t => t.dataset.tab).join(','),
     auditRows: (() => { const cs = [...document.querySelectorAll('#pane-cn .card')]; const c = cs.find(x => /Concentration &(amp;)? cost audit/.test((x.querySelector('h2') || {}).textContent || '')); return c && c.querySelector('tbody') ? c.querySelector('tbody').querySelectorAll('tr').length : 0; })(),
-    hasWeightVelocity: /Weight-velocity tracker/.test(document.getElementById('pane-cn').textContent) && /Index-add watch/.test(document.getElementById('pane-cn').textContent) && /SPCX/.test(document.getElementById('pane-cn').textContent),
-    wvFirstInPane: (() => { const p = document.getElementById('pane-cn'); const w = p.textContent.indexOf('Weight-velocity tracker'); const a = p.textContent.indexOf('Concentration & cost audit'); return w >= 0 && a > w; })(),
-    wvHeaderCellsOk: (() => { const hdrs = [...document.querySelectorAll('#pane-cn thead tr')]; return hdrs.length > 0 && hdrs.every(tr => [...tr.children].every(c => c.tagName === 'TH')); })(),
-    wvTableColsOk: (() => { const ts = [...document.querySelectorAll('#pane-cn table')]; return ts.length > 0 && ts.every(t => { const h = t.querySelectorAll('thead tr'); const b = t.querySelectorAll('tbody tr'); if (!h.length || !b.length) return true; const n = h[0].children.length; return [...b].every(r => r.children.length === n || (r.children[0] && r.children[0].colSpan > 1)); }); })(),
+    hasWeightVelocity: /Weight-velocity tracker/.test(document.getElementById('pane-cp').textContent) && /Index-add watch/.test(document.getElementById('pane-cp').textContent) && /SPCX/.test(document.getElementById('pane-cp').textContent),
+    wvMovedToCp: (() => { const cp = document.getElementById('pane-cp'); const cn = document.getElementById('pane-cn'); return /Weight-velocity tracker/.test(cp.textContent) && !/Weight-velocity tracker/.test(cn.textContent) && !/Current book/.test(cn.textContent); })(),
+    wvHeaderCellsOk: (() => { const hdrs = [...document.querySelectorAll('#pane-cp thead tr')]; return hdrs.length > 0 && hdrs.every(tr => [...tr.children].every(c => c.tagName === 'TH')); })(),
+    wvTableColsOk: (() => { const ts = [...document.querySelectorAll('#pane-cp table')]; return ts.length > 0 && ts.every(t => { const h = t.querySelectorAll('thead tr'); const b = t.querySelectorAll('tbody tr'); if (!h.length || !b.length) return true; const n = h[0].children.length; return [...b].every(r => r.children.length === n || (r.children[0] && r.children[0].colSpan > 1)); }); })(),
     hasAudit: /Effective N/.test(document.getElementById('pane-cn').textContent),
     hasConviction: /Conviction ledger/.test(document.getElementById('pane-cn').textContent),
     hasKillRule: /Kill rule/.test(document.getElementById('pane-cn').textContent),
@@ -95,11 +95,11 @@ const puppeteer = require('puppeteer');
     opContent: /SPY Option Chain/.test(body) && /Max-pain pin/.test(body) && /Where the bets are placed/.test(body) && /Expiry ladder/.test(body) && /Strike ladder around spot/.test(body),
     opTheme: /\bth-op\b/.test(opTheme.cls) && opTheme.accent === '#7c3aed',
     cnTheme: /\bth-cn\b/.test(cnTheme.cls) && cnTheme.accent === '#8b1f52' && /#000000/.test(cnTheme.band) && /#8b1f52/.test(cnTheme.band),
-    cnTabAfterMk: cnTheme.tabOrder === 'eq,cr,mk,cn,op,rp,fr',
+    cnTabAfterMk: cnTheme.tabOrder === 'eq,cr,cp,mk,cn,op,rp,fr',
     cnAudit: cnTheme.auditRows === 9 && cnTheme.hasAudit,
     cnConviction: cnTheme.hasConviction && cnTheme.hasKillRule,
     cnTail: cnTheme.hasTail && cnTheme.svgsCn >= 2 && cnTheme.hasAlpha && cnTheme.hasCrowding && cnTheme.hasAttribution,
-    cnWeightVelocity: cnTheme.hasWeightVelocity && cnTheme.wvFirstInPane && cnTheme.wvHeaderCellsOk && cnTheme.wvTableColsOk,
+    cnWeightVelocity: cnTheme.hasWeightVelocity && cnTheme.wvMovedToCp && cnTheme.wvHeaderCellsOk && cnTheme.wvTableColsOk,
     cnTableCols: cnTheme.wvTableColsOk,
     cnHeaderCells: cnTheme.wvHeaderCellsOk,
     hasPerStrategyPL: (body.match(/Backtest P&amp;L %/g) || []).length === 14 && (body.match(/Paper P&amp;L %/g) || []).length === 14 && !/\$100,000/.test(body) && /every strategy allocated \$10,000/.test(body)
