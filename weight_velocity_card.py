@@ -85,9 +85,13 @@ def weight_velocity_html():
 
     # ---- core monitor ----
     core_rows = ""
+    bkmap = {p["ticker"]: p for p in ((st.get("book") or {}).get("positions") or [])}
     for c in core:
+        _bp = bkmap.get(c["ticker"]) or {}
         core_rows += (
             '<tr><td><b>' + html.escape(c["ticker"]) + '</b>' + (' <span class="note">candidate</span>' if c["ticker"] == "LLY" else '') + '</td>'
+            '<td class="num">' + (('0.0% <span class="note">not held</span>') if _bp and not _bp.get("mv")
+                                  else _n(_bp.get("w_sleeve"), "%", 1)) + '</td>'
             '<td class="num">' + _n(c.get("spy_w"), "%", 2) + ('' if c.get("spy_rank") is None else ' <span class="note">#' + str(c["spy_rank"]) + '</span>') + '</td>'
             '<td class="num">' + _n(c.get("qqq_w"), "%", 2) + ('' if c.get("qqq_rank") is None else ' <span class="note">#' + str(c["qqq_rank"]) + '</span>') + '</td>'
             + ('<td class="num ' + _cls(c.get("rel_w_4q")) + '">' + _n(c.get("rel_w_4q"), "%", 1) + '</td>'
@@ -97,7 +101,7 @@ def weight_velocity_html():
             '<td class="note">' + html.escape('; '.join(c.get("confirm_bits") or []) or 'no confirmation data') + '</td>'
             '<td class="' + ('neg' if c.get("verdict") == "weakening" else '') + '">' + html.escape(str(c.get("verdict", DL))) + '</td>'
             '<td class="num">' + _n(c.get("vol20"), "%", 0) + '</td></tr>')
-    core_head = ['<th>Core holding</th>', '<th class="num">SPY w</th>', '<th class="num">QQQ w</th>',
+    core_head = ['<th>Core holding</th>', '<th class="num">Book %</th>', '<th class="num">SPY w</th>', '<th class="num">QQQ w</th>',
                  '<th class="num">Rel. weight 4q</th>', '<th class="num">Qtrs rising</th>',
                  '<th>Business confirmation</th>', '<th>Trend</th>', '<th class="num">20d vol</th>']
     core_html = ('<div class="card"><h2>Core monitor — is the index still accumulating our names?</h2>'
