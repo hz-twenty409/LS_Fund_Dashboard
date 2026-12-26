@@ -32,6 +32,20 @@ def _tbl(head, rows):
             + rows + '</tbody></table></div>')
 
 
+def _fold(card):
+    """Turn a full card (div.card > h2 + body) into a collapsed <details> block."""
+    i = card.find('</h2>')
+    if i < 0:
+        return card
+    head = card[:i + 5].replace('<h2>', '<details><summary style="cursor:pointer;font-size:1.02em;font-weight:600">')
+    head = head.replace('</h2>', ' <span class="note">— click to expand</span></summary>')
+    body = card[i + 5:]
+    k = body.rfind('</div>')
+    if k < 0:
+        return card
+    return head + body[:k] + '</details></div>'
+
+
 def weight_velocity_html():
     try:
         st = json.loads(STATE.read_text())
@@ -272,4 +286,4 @@ def weight_velocity_html():
 
     return ('<div class="sectitle cn">Weight-velocity tracker — is index weight moving toward our names?</div>'
             + '<div class="card" style="border-left:6px solid #8b1f52">' + desc + '</div>'
-            + book_html + core_html + short_html + adds_html + risk_html + exp_html + lim_html)
+            + book_html + core_html + short_html + adds_html + _fold(risk_html) + exp_html + _fold(lim_html))
