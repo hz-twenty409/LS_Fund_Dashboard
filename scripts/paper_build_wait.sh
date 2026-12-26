@@ -4,6 +4,8 @@
 # Zero LLM. Exit 0 only if the dashboard build + publish succeeded.
 set -u
 cd /home/hanzhong/.openclaw/workspace || exit 1
+# share the lock with dashboard_sync.sh so a 10-min sync and the nightly build never overlap
+exec 8>/tmp/dashboard_sync.lock; flock -w 120 8 || true
 WS=/home/hanzhong/.openclaw/workspace
 VAULT=/home/hanzhong/obsidian-orphancrawl/OrphanCrawl_openclaw
 TODAY=$(date +%F)

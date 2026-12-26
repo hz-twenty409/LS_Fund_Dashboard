@@ -47,6 +47,12 @@ fi
 step 4 "cron guard dry-run"
 DRY_RUN=1 bash check_critical_crons.sh >/tmp/pp_reg_cron.out 2>&1 && ok "guard rc 0" || bad "cron guard rc $?"
 
+step 4b "dashboard sync (book-job freshness hook)"
+bash -n scripts/dashboard_sync.sh && ok "sync script syntax" || bad "dashboard_sync.sh syntax"
+[ -f memory/.dashboard_sync_stamp ] && ok "baseline stamp present" || bad "dashboard sync stamp missing"
+bash scripts/dashboard_sync.sh --dry-run >/tmp/pp_reg_sync.out 2>&1 && ok "dry-run rc 0 ($(head -1 /tmp/pp_reg_sync.out))" || bad "dashboard_sync.sh --dry-run rc $?"
+grep -q 'dashboard_sync.sh' /home/hanzhong/.openclaw/workspace/memory/cron_guard_baseline.txt && grep -q '|dashboard-sync|' /home/hanzhong/.openclaw/workspace/memory/cron_guard_baseline.txt && ok "dashboard-sync in cron guard baseline" || bad "dashboard-sync missing from guard baseline"
+
 step 5 "public URL"
 code=$(curl -s -o /tmp/pp_reg_pub.html -w '%{http_code}' "$URL" || true)
 [ "$code" = 200 ] && ok "$code $(wc -c < /tmp/pp_reg_pub.html) bytes" || bad "http $code"

@@ -1,7 +1,15 @@
 {
- "fetched": "2026-12-26 18:30 SGT",
+ "fetched": "2026-12-26 18:39 SGT",
  "kind": "regime",
  "items": [
+  {
+   "category": "Equities",
+   "ticker": "Equities",
+   "title": "The Stock Market Sounds an Alarm as Investors Get Bad News About President Trump\u2019s Economy - The Motley Fool",
+   "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPaUZoWHdMV2JrSWZRYVZJSGpjZ1VrMFFYeG1wWVF6QlpIMzZUYXh6dlBpREp2bm55TXdYLWRFclZabmk0bDdrTFBqVmg4ZDZINXAyOVp1cDZmRzZnTEh4am1ZdG9fZS1SeEtEeVd3MlZOaWhkUGcwdEs1SGVhMDZUWUZVT1pER0hvRXlYRkJha1BFd3A0QW5oazhxeVRZelhzWWc?oc=5",
+   "source": "news.google.com",
+   "published": "2026-12-26 17:48"
+  },
   {
    "category": "Crypto",
    "ticker": "Crypto",
@@ -43,14 +51,6 @@
    "published": "2026-12-25 05:24"
   },
   {
-   "category": "Equities",
-   "ticker": "Equities",
-   "title": "S&P 500 Eyes Back-to-Back Weekly Gains After China Truce Extends - Bloomberg.com",
-   "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNY2JoYUxrNGZQc01mSjZYdHJidlJPbDh6VkZ2UXVLczNVWnNGX2gxZDEtRVV1aGhnaDVpSUo5LVZVTDJsNWZxUUd3U09Eenl5c2JsR0tRcDBpdkt3QjNfSkFiNVBHakRobUo2N21FaWR0eUhpT1QyeG1EVlR5SWk4TlZIa3hrNXBCVjFYLUF2dTc5emtXV0tSbGhTVjVwU0FhUEVKWlljZ3I5Wl9NLWZzdkV3YUJSdw?oc=5",
-   "source": "news.google.com",
-   "published": "2026-12-25 02:35"
-  },
-  {
    "category": "Volatility",
    "ticker": "Volatility",
    "title": "CBOE Volatility S&P 500 Index(.VIX) Stock Price Today | Quotes & News - Moomoo",
@@ -75,12 +75,12 @@
    "published": "2026-12-24 10:56"
   },
   {
-   "category": "Rates",
-   "ticker": "Rates",
-   "title": "Sticky US inflation keeps Fed on track for 2027 rate hikes - Reuters",
-   "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNVDRRWHVwVV9YWWJHc1FpQ0JiMWx2M1hSS2xIbkc5dVdqaDYzeGc4XzRMUVozMTBpZWdGc0E3TWVCdEtzSkpNZ3VDNTJBandZZzNPOC0zanc5MVNkc3VGZFI0aTdELU9TVTNreE5vVUY0MUZzWnNIMjI1SHRFcEwtdEc1a0FZYjVnb05RMnhaS3g3R2c5?oc=5",
+   "category": "Equities",
+   "ticker": "Equities",
+   "title": "S&P 500 Set for Second Weekly Gain on AI Recovery: Markets Wrap - Bloomberg.com",
+   "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQRTJIQ2ptaVhfYXUtMWV4dkpWVU5QTWlCejMwb1k4N1FXWnBpb1FpMXFOUTVIS3B1R1RWRTZBWERmSi0wZ0RpUHpMYnFMYnkyRWZJMktwbUdMWTYyeE82ektfYy04N2dveXJLM1dfbkYwQjN4eFhwcll4akg2NFpnam9wbXdHUU13RU1wYVM3VWh2S05n?oc=5",
    "source": "news.google.com",
-   "published": "2026-12-24 06:00"
+   "published": "2026-12-24 06:23"
   }
  ]
 }
