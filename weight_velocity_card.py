@@ -1,0 +1,204 @@
+#!/usr/bin/env python3
+"""weight_velocity_card.py — renders the Weight-Velocity Tracker card for the
+Concentration tab (top section). Reads memory/weight_velocity/state.json.
+
+Hz 2026-12-26. Pure renderer: no fetching, no LLM. Missing data renders as "—"
+with a stated reason — never estimated.
+"""
+import html
+import json
+import pathlib
+
+WS = pathlib.Path("/home/hanzhong/.openclaw/workspace")
+STATE = WS / "memory/weight_velocity/state.json"
+
+DL = "\u2014"
+
+
+def _n(x, suf="", dg=1):
+    if x is None:
+        return DL
+    return format(x, "." + str(dg) + "f") + suf
+
+
+def _cls(x):
+    if x is None:
+        return ""
+    return "pos" if x > 0 else ("neg" if x < 0 else "")
+
+
+def _tbl(head, rows):
+    return ('<div class="tablewrap"><table><thead><tr>' + "".join(head) + '</tr></thead><tbody>'
+            + rows + '</tbody></table></div>')
+
+
+def weight_velocity_html():
+    try:
+        st = json.loads(STATE.read_text())
+    except Exception:
+        return ""
+    if not st:
+        return ""
+    dd = st.get("data_dates") or {}
+    cov = st.get("coverage") or {}
+    scr = st.get("screen") or {}
+    core = st.get("core") or []
+    short = st.get("shortlist") or []
+    adds = st.get("index_additions") or []
+    qns = st.get("qqq_top_not_spy") or []
+    exp = st.get("exposure") or {}
+    lims = st.get("limitations") or []
+
+    names = [c["ticker"] for c in core if c.get("ticker") != "LLY"]
+    weak = [c for c in core if c.get("verdict") == "weakening" and c.get("last_two_neg")]
+    chals = [s for s in short if s.get("role") == "core challenger"]
+    swap_line = ("No swap is warranted: no core name shows two consecutive quarters of relative weakness "
+                 "with a challenger that passes Steps 1–2." if not (weak and chals) else
+                 "Swap review triggered: " + ", ".join(w["ticker"] for w in weak) + " (two quarters weaker) vs challenger "
+                 + ", ".join(c["ticker"] for c in chals) + " — needs approval.")
+
+    # ---- executive description ----
+    desc = (
+        '<p class="desc"><b>What this is (30 seconds).</b> An index is a winner-growing machine: when a stock rises, '
+        'its index weight grows and every index fund is forced to buy more of it. This tracker measures that flow for '
+        'our universe — which S&amp;P 500 and Nasdaq-100 names gained the most index weight over the last four quarters, '
+        'whether the business confirms the move, and whether any of them should replace a core holding '
+        '(' + html.escape(" / ".join(names)) + ', with <b>LLY</b> as the fifth-pillar candidate). '
+        'It is a discovery signal, not a buy list.</p>'
+        '<p class="desc"><b>What it says today.</b> ' + str(scr.get("passed", 0)) + ' name(s) clear the screen '
+        '(relative index weight up ≥' + str(scr.get("threshold_rel_w", 25)) + '% over four quarters and rising in at least '
+        + str(scr.get("min_quarters_rising", 3)) + ' of the four). '
+        + html.escape(swap_line)
+        + (((' <b>Index-add watch:</b> ' + html.escape(adds[0]["ticker"]) + ' sits at ' + _n(adds[0].get("qqq_w"), "%", 2)
+             + ' of QQQ (rank #' + str(adds[0].get("qqq_rank")) + ') and is not in SPY — track it as an index-add flow, '
+             'not a buy signal.') if adds else '')
+           + ' <b>Risk to remember:</b> this is trend following — index weight is a lagging signal and sharp reversals '
+             'arrive before the four-quarter window registers them.</p>')
+        + '<div class="chips">'
+        + '<div class="chip"><div class="ck">SPY file</div><div class="cv">' + html.escape(str(dd.get("spy_holdings") or DL)) + '</div></div>'
+        + '<div class="chip"><div class="ck">QQQ file</div><div class="cv">' + html.escape(str(dd.get("qqq_holdings") or DL)) + '</div></div>'
+        + '<div class="chip"><div class="ck">Prices</div><div class="cv">' + html.escape(str(dd.get("prices") or DL)) + '</div></div>'
+        + '<div class="chip"><div class="ck">SPY coverage</div><div class="cv">top ' + str(cov.get("spy_top_n", DL)) + ' (' + _n(cov.get("spy_weight_covered"), "%", 0) + ')</div></div>'
+        + '<div class="chip"><div class="ck">Screen pass</div><div class="cv">' + str(scr.get("passed", 0)) + '</div></div>'
+        + '</div>'
+    )
+
+    # ---- core monitor ----
+    core_rows = ""
+    for c in core:
+        core_rows += (
+            '<tr><td><b>' + html.escape(c["ticker"]) + '</b>' + (' <span class="note">candidate</span>' if c["ticker"] == "LLY" else '') + '</td>'
+            '<td class="num">' + _n(c.get("spy_w"), "%", 2) + ('' if c.get("spy_rank") is None else ' <span class="note">#' + str(c["spy_rank"]) + '</span>') + '</td>'
+            '<td class="num">' + _n(c.get("qqq_w"), "%", 2) + ('' if c.get("qqq_rank") is None else ' <span class="note">#' + str(c["qqq_rank"]) + '</span>') + '</td>'
+            + ('<td class="num ' + _cls(c.get("rel_w_4q")) + '">' + _n(c.get("rel_w_4q"), "%", 1) + '</td>'
+               if c.get("rel_w_4q") is not None else
+               '<td class="num ' + _cls(c.get("rel_ret_vs_spy")) + '">' + _n(c.get("rel_ret_vs_spy"), "%", 1) + ' <span class="note">rel. return</span></td>')
+            + '<td class="num">' + ('—' if c.get("quarters_rising") is None else str(c["quarters_rising"]) + '/4') + '</td>'
+            '<td class="note">' + html.escape('; '.join(c.get("confirm_bits") or []) or 'no confirmation data') + '</td>'
+            '<td class="' + ('neg' if c.get("verdict") == "weakening" else '') + '">' + html.escape(str(c.get("verdict", DL))) + '</td>'
+            '<td class="num">' + _n(c.get("vol20"), "%", 0) + '</td></tr>')
+    core_head = ['<th>Core holding</th>', '<th class="num">SPY w</th>', '<th class="num">QQQ w</th>',
+                 '<th class="num">Rel. weight 4q</th>', '<th class="num">Qtrs rising</th>',
+                 '<th>Business confirmation</th>', '<th>Trend</th>', '<th class="num">20d vol</th>']
+    core_html = ('<div class="card"><h2>Core monitor — is the index still accumulating our names?</h2>'
+                 '<p class="desc">SPY/QQQ weight now (rank), the price-driven change in index weight over four quarters, '
+                 'how many of the four quarters were up, and whether the business confirms (TTM revenue growth and '
+                 'operating-margin change from SEC XBRL; analyst revisions are not available). '
+                 'TSM is in neither index and LLY is not in QQQ, so those weight columns are — and the read falls back to '
+                 'relative return vs SPY; TSM files 20-F annually (no quarterly SEC XBRL), so no business confirmation.</p>'
+                 + _tbl(core_head, core_rows)
+                 + '<div class="note">Rule: replace a core name only after two consecutive quarters of relative weakness AND '
+                 'a clearly better challenger that passes Steps 1–2. Default is hold or monitor.'
+                 + ('</div>' if True else '') + '</div>')
+
+    # ---- shortlist ----
+    if short:
+        sl_rows = ""
+        for s in short:
+            sl_rows += (
+                '<tr><td><b>' + html.escape(s["ticker"]) + '</b></td>'
+                '<td class="note">' + html.escape(str(s.get("name", ""))[:34]) + ' <span class="note">[' + html.escape(str(s.get("where", ""))) + ']</span></td>'
+                '<td class="num">' + _n(s.get("spy_w"), "%", 2) + '</td>'
+                '<td class="num">' + _n(s.get("qqq_w"), "%", 2) + '</td>'
+                '<td class="num pos">' + _n(s.get("rel_w_4q"), "%", 1) + '</td>'
+                '<td class="num">' + str(s.get("quarters_rising", DL)) + '/4</td>'
+                '<td class="num">' + str(s.get("confirmations", DL)) + '/2</td>'
+                '<td class="note">' + html.escape('; '.join(s.get("confirm_bits") or []) or '—') + '</td>'
+                '<td>' + html.escape(str(s.get("role", ""))) + ((' <span class="note">' + html.escape(s["flag"]) + '</span>') if s.get("flag") else '') + '</td></tr>')
+        short_html = ('<div class="card"><h2>Emerging weight-velocity candidates — the screen</h2>'
+                      '<p class="desc">Relative index weight up at least 25% over four quarters and rising in at least three '
+                      'of them, ranked by relative change (not percentage points). Maximum ten names. A name that clears '
+                      'the screen but not the business confirmation stays a monitor — the screen is momentum, which is a '
+                      'lagging discovery signal, not proof of quality.</p>'
+                      + _tbl(['<th>Ticker</th>', '<th>Name</th>', '<th class="num">SPY w</th>', '<th class="num">QQQ w</th>',
+                              '<th class="num">Rel. weight 4q</th>', '<th class="num">Qtrs rising</th>',
+                              '<th class="num">Confirm</th>', '<th>Evidence</th>', '<th>Role</th>'], sl_rows)
+                      + '</div>')
+    else:
+        short_html = ('<div class="card"><h2>Emerging weight-velocity candidates — the screen</h2>'
+                      '<p class="desc">No name in the tracked universe cleared the screen this run '
+                      '(relative index weight up ≥25% over four quarters and rising in at least three). '
+                      'That is a valid result: the threshold is deliberately hard.</p></div>')
+
+    # ---- index additions ----
+    add_rows = ""
+    for a in adds:
+        add_rows += ('<tr><td><b>' + html.escape(a.get("ticker", "")) + '</b></td><td class="num">' + _n(a.get("qqq_w"), "%", 2)
+                     + '</td><td class="num">#' + str(a.get("qqq_rank", DL)) + '</td><td>'
+                     + ('in SPY' if a.get("in_spy") else 'not in SPY') + '</td></tr>')
+    qns_rows = ""
+    for q in qns[:10]:
+        qns_rows += ('<tr><td><b>' + html.escape(q.get("ticker", "")) + '</b></td><td class="note">' + html.escape(str(q.get("name", ""))[:36])
+                     + '</td><td class="num">' + _n(q.get("qqq_w"), "%", 2) + '</td><td class="num">#' + str(q.get("qqq_rank", DL)) + '</td></tr>')
+    adds_html = ('<div class="card"><h2>Index additions at significant weight — track them, do not chase them</h2>'
+                 '<p class="desc"><b>Why this matters.</b> Your instinct is right: an index addition at a big weight is a '
+                 'different signal from a price-driven weight gain. Index funds must buy the new member, so the weight '
+                 'arrives without the business having passed our Steps 1–2. It belongs on a watchlist; it does not earn a '
+                 'position. Example today: <b>SPCX</b> sits at <b>' + _n(adds[0].get("qqq_w") if adds else None, "%", 2)
+                 + ' of QQQ (rank #' + str(adds[0].get("qqq_rank") if adds else DL) + ')</b> and is not in SPY. '
+                 'Under the v2 rules a new name starts only as a satellite at 0.5% with written KPI proof.</p>'
+                 + _tbl(['<th>Recent index addition</th>', '<th class="num">QQQ weight</th>', '<th class="num">QQQ rank</th>', '<th>In SPY</th>'], add_rows)
+                 + '<h2 style="margin-top:14px">QQQ top 25 names that are not in SPY</h2>'
+                 + _tbl(['<th>Ticker</th>', '<th>Name</th>', '<th class="num">QQQ weight</th>', '<th class="num">QQQ rank</th>'], qns_rows)
+                 + '</div>')
+
+    # ---- risk ----
+    risk_html = ('<div class="card" style="border-left:6px solid #b45309"><h2>Risk — what the winner-grows machine does to you</h2>'
+                 '<p class="desc"><b>1. Index concentration is not a safety margin.</b> The top weights in SPY and QQQ are '
+                 'already the biggest they have been in decades. "Winner grows" means the index is passively adding to what '
+                 'has worked — so any benchmark-hugging position you hold is a momentum position whether you call it that or not.</p>'
+                 '<p class="desc"><b>2. Trend following reverses sharply.</b> Momentum is a lagging signal: the screen buys '
+                 'names after the move. Sharp reversals (a guidance miss, a regulatory shock, a rate move, a crowded '
+                 'exit) arrive before the 4-quarter window registers them, and weight-velocity then turns negative exactly '
+                 'when the crowded trade is being unwound. The stop is the thesis KPI and the 4-quarter re-check, not the trend.</p>'
+                 '<p class="desc"><b>3. Mechanical flows cut both ways.</b> An index add at significant weight (SPCX in QQQ '
+                 'at ' + _n(adds[0].get("qqq_w") if adds else None, "%", 2) + ') creates forced buying that later becomes forced '
+                 'selling if it is removed or capped — index funds do not ask about valuation.</p>'
+                 '<p class="desc"><b>4. What we do about it.</b> Concentration raises amplitude (tracking error), not alpha: '
+                 'alpha only appears if per-name conviction is measurably better than the basket. Replace a core name only after '
+                 'two consecutive quarters of relative weakness AND a challenger that passes Steps 1–2; new names start at '
+                 '0.5% as satellites, never as core.</p></div>')
+
+    # ---- exposure ----
+    exp_html = ('<div class="card"><h2>Volatility &amp; exposure check (information only)</h2>'
+                '<div class="chips">'
+                + '<div class="chip"><div class="ck">SPY 20d vol</div><div class="cv">' + _n(exp.get("vol20_spy"), "%", 0) + '</div></div>'
+                + '<div class="chip"><div class="ck">QQQ 20d vol</div><div class="cv">' + _n(exp.get("vol20_qqq"), "%", 0) + '</div></div>'
+                + "".join('<div class="chip"><div class="ck">' + html.escape(c["ticker"]) + ' 20d vol</div><div class="cv">'
+                          + _n(c.get("vol20"), "%", 0) + '</div></div>' for c in core)
+                + '</div>'
+                '<div class="note">Exposure ratio (equity market value incl. any leverage ÷ total account value): '
+                + html.escape(str(exp.get("ratio_note") or "not available")) + '. '
+                'Normal max 1.1x, hard ceiling 1.2x with explicit approval; the ceiling is not a target and no volatility '
+                'target is set.</div></div>')
+
+    # ---- method / limits ----
+    lim_html = ('<div class="card"><h2>Method &amp; data limits</h2>'
+                '<p class="desc">' + html.escape(str(st.get("method", ""))) + '</p>'
+                '<ul class="desc">' + "".join('<li>' + html.escape(x) + '</li>' for x in lims) + '</ul>'
+                '<div class="note">Quarter-ends used: ' + html.escape(', '.join(st.get("quarter_ends") or [])) + '. '
+                'Not financial advice.</div></div>')
+
+    return ('<div class="sectitle cn">Weight-velocity tracker — is index weight moving toward our names?</div>'
+            + '<div class="card" style="border-left:6px solid #8b1f52">' + desc + '</div>'
+            + core_html + short_html + adds_html + risk_html + exp_html + lim_html)

@@ -60,15 +60,29 @@
   },
   {
    "date": "2026-12-25",
-   "pnl": -407.73,
-   "equity": 69592.27,
+   "pnl": -397.22,
+   "equity": 69602.78,
    "sleeves": {
-    "S1 BTC carry": 7.61,
-    "S1 ETH carry": 5.56,
+    "S1 BTC carry": 9.61,
+    "S1 ETH carry": 6.59,
     "S2 MSI/NVDA pair": 0.0,
     "S3 quality neutral": 0.0,
     "S4 SMH/QQQ beta": 0.0,
-    "Crypto ETH/BTC pair": -420.9,
+    "Crypto ETH/BTC pair": -413.42,
+    "S5 lowvol+mom equity": 0.0
+   }
+  },
+  {
+   "date": "2026-12-26",
+   "pnl": -355.69,
+   "equity": 69644.31,
+   "sleeves": {
+    "S1 BTC carry": 9.81,
+    "S1 ETH carry": 7.12,
+    "S2 MSI/NVDA pair": 0.0,
+    "S3 quality neutral": 0.0,
+    "S4 SMH/QQQ beta": 0.0,
+    "Crypto ETH/BTC pair": -372.62,
     "S5 lowvol+mom equity": 0.0
    }
   }

@@ -24,6 +24,8 @@ python3 outlook_2027.py merge || exit 1
 python3 tail_study.py || true
 python3 crowding_check.py || true
 python3 conviction_ledger.py alpha || true
+# Weight-velocity tracker (Hz 2026-12-26): SPY/QQQ weights + 5-quarter proxy + SEC confirmation. Non-fatal.
+python3 weight_velocity.py || true
 python3 paper_pnl_dashboard.py || exit 1
 mkdir -p "$VAULT/Reports"
 cp "$WS/paper-pnl.html" "$VAULT/Reports/paper-pnl.html"

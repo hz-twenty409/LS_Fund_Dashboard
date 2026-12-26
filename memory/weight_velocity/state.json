@@ -1,0 +1,424 @@
+{
+ "as_of": "2026-12-26",
+ "data_dates": {
+  "spy_holdings": "23-Dec-2026",
+  "qqq_holdings": "latest",
+  "prices": "2026-12-24"
+ },
+ "quarter_ends": [
+  "2025-09-30",
+  "2025-12-31",
+  "2026-03-31",
+  "2026-06-30",
+  "2026-09-30"
+ ],
+ "method": "Relative weight change = price-driven index weight at the last quarter-end vs four quarters earlier, using current shares held x price over the covered universe. Index additions, reconstitutions and share issuance are not in the proxy; they are reported separately.",
+ "coverage": {
+  "spy_top_n": 150,
+  "spy_weight_covered": 81.8,
+  "qqq": "top 25 only (provider page truncates)"
+ },
+ "index_returns_4q": {
+  "SPY": 15.7,
+  "QQQ": 23.8
+ },
+ "screen": {
+  "threshold_rel_w": 25,
+  "min_quarters_rising": 3,
+  "passed": 13
+ },
+ "shortlist": [
+  {
+   "ticker": "SNDK",
+   "name": "SANDISK CORP",
+   "where": "SPY",
+   "spy_w": 0.156,
+   "spy_rank": 116,
+   "qqq_w": null,
+   "qqq_rank": null,
+   "rel_w_4q": 1082.5,
+   "quarters_rising": 3,
+   "rel_ret": 1240.1,
+   "confirmations": 2,
+   "confirm_bits": [
+    "rev +212% TTM",
+    "op margin +81.9pp"
+   ],
+   "rev_growth": 211.69157703589886,
+   "op_margin_delta_pp": 81.91045072410799,
+   "role": "core challenger",
+   "flag": "check addition/spinoff \u2014 proxy may overstate"
+  },
+  {
+   "ticker": "MRNA",
+   "name": "MODERNA INC",
+   "where": "SPY",
+   "spy_w": 0.149,
+   "spy_rank": 124,
+   "qqq_w": null,
+   "qqq_rank": null,
+   "rel_w_4q": 468.5,
+   "quarters_rising": 4,
+   "rel_ret": 544.3,
+   "confirmations": 2,
+   "confirm_bits": [
+    "rev +22% TTM",
+    "op margin +62.6pp"
+   ],
+   "rev_growth": 21.674458138546537,
+   "op_margin_delta_pp": 62.583448511935984,
+   "role": "core challenger",
+   "flag": "check addition/spinoff \u2014 proxy may overstate"
+  },
+  {
+   "ticker": "MU",
+   "name": "MICRON TECHNOLOGY INC",
+   "where": "SPY",
+   "spy_w": 1.372,
+   "spy_rank": 12,
+   "qqq_w": 3.53,
+   "qqq_rank": 8,
+   "rel_w_4q": 386.2,
+   "quarters_rising": 3,
+   "rel_ret": 451.0,
+   "confirmations": 2,
+   "confirm_bits": [
+    "rev +334% TTM",
+    "op margin +55.2pp"
+   ],
+   "rev_growth": 333.6922796130681,
+   "op_margin_delta_pp": 55.206585226023904,
+   "role": "core challenger",
+   "flag": "check addition/spinoff \u2014 proxy may overstate"
+  },
+  {
+   "ticker": "STX",
+   "name": "SEAGATE TECHNOLOGY HOLDINGS",
+   "where": "SPY",
+   "spy_w": 0.219,
+   "spy_rank": 79,
+   "qqq_w": null,
+   "qqq_rank": null,
+   "rel_w_4q": 199.7,
+   "quarters_rising": 3,
+   "rel_ret": 239.7,
+   "confirmations": 2,
+   "confirm_bits": [
+    "rev +54% TTM",
+    "op margin +18.3pp"
+   ],
+   "rev_growth": 54.05633124699085,
+   "op_margin_delta_pp": 18.298888563415765,
+   "role": "satellite candidate",
+   "flag": ""
+  },
+  {
+   "ticker": "DELL",
+   "name": "DELL TECHNOLOGIES  C",
+   "where": "SPY",
+   "spy_w": 0.167,
+   "spy_rank": 105,
+   "qqq_w": null,
+   "qqq_rank": null,
+   "rel_w_4q": 193.0,
+   "quarters_rising": 3,
+   "rel_ret": 232.1,
+   "confirmations": 2,
+   "confirm_bits": [
+    "rev +70% TTM",
+    "op margin +4.0pp"
+   ],
+   "rev_growth": 70.28417659756927,
+   "op_margin_delta_pp": 4.047364672268662,
+   "role": "satellite candidate",
+   "flag": ""
+  },
+  {
+   "ticker": "WDC",
+   "name": "WESTERN DIGITAL CORP",
+   "where": "SPY",
+   "spy_w": 0.214,
+   "spy_rank": 80,
+   "qqq_w": null,
+   "qqq_rank": null,
+   "rel_w_4q": 189.2,
+   "quarters_rising": 3,
+   "rel_ret": 227.7,
+   "confirmations": 2,
+   "confirm_bits": [
+    "rev +42% TTM",
+    "op margin +18.1pp"
+   ],
+   "rev_growth": 42.36344537815127,
+   "op_margin_delta_pp": 18.058636278240357,
+   "role": "satellite candidate",
+   "flag": ""
+  },
+  {
+   "ticker": "AMD",
+   "name": "ADVANCED MICRO DEVICES",
+   "where": "SPY",
+   "spy_w": 1.258,
+   "spy_rank": 14,
+   "qqq_w": 3.51,
+   "qqq_rank": 9,
+   "rel_w_4q": 188.3,
+   "quarters_rising": 3,
+   "rel_ret": 226.8,
+   "confirmations": 2,
+   "confirm_bits": [
+    "rev +60% TTM",
+    "op margin +11.0pp"
+   ],
+   "rev_growth": 59.887676854951934,
+   "op_margin_delta_pp": 11.046271684150794,
+   "role": "satellite candidate",
+   "flag": ""
+  },
+  {
+   "ticker": "AMAT",
+   "name": "APPLIED MATERIALS INC",
+   "where": "SPY",
+   "spy_w": 0.377,
+   "spy_rank": 44,
+   "qqq_w": 1.04,
+   "qqq_rank": 24,
+   "rel_w_4q": 91.5,
+   "quarters_rising": 3,
+   "rel_ret": 117.0,
+   "confirmations": 2,
+   "confirm_bits": [
+    "rev +13% TTM",
+    "op margin +1.2pp"
+   ],
+   "rev_growth": 13.178042614662333,
+   "op_margin_delta_pp": 1.2242383817287816,
+   "role": "satellite candidate",
+   "flag": ""
+  },
+  {
+   "ticker": "LRCX",
+   "name": "LAM RESEARCH CORP",
+   "where": "SPY",
+   "spy_w": 0.356,
+   "spy_rank": 50,
+   "qqq_w": null,
+   "qqq_rank": null,
+   "rel_w_4q": 87.9,
+   "quarters_rising": 3,
+   "rel_ret": 113.0,
+   "confirmations": 2,
+   "confirm_bits": [
+    "rev +45% TTM",
+    "op margin +5.7pp"
+   ],
+   "rev_growth": 44.977276026225255,
+   "op_margin_delta_pp": 5.6880165516612955,
+   "role": "satellite candidate",
+   "flag": ""
+  },
+  {
+   "ticker": "FTNT",
+   "name": "FORTINET INC",
+   "where": "SPY",
+   "spy_w": 0.193,
+   "spy_rank": 95,
+   "qqq_w": null,
+   "qqq_rank": null,
+   "rel_w_4q": 62.1,
+   "quarters_rising": 3,
+   "rel_ret": 83.7,
+   "confirmations": 2,
+   "confirm_bits": [
+    "rev +26% TTM",
+    "op margin +3.0pp"
+   ],
+   "rev_growth": 25.992702998969254,
+   "op_margin_delta_pp": 2.9601963188468545,
+   "role": "satellite candidate",
+   "flag": ""
+  }
+ ],
+ "core": [
+  {
+   "ticker": "NVDA",
+   "name": "NVIDIA CORP",
+   "in_spy": true,
+   "in_qqq": true,
+   "spy_w": 5.339,
+   "spy_rank": 3,
+   "qqq_w": 5.11,
+   "qqq_rank": 3,
+   "rel_w_4q": -6.4,
+   "rel_ret_vs_spy": 6.0,
+   "quarters_rising": 1,
+   "verdict": "weakening",
+   "confirmations": 2,
+   "confirm_bits": [
+    "rev +125% TTM",
+    "op margin +7.7pp"
+   ],
+   "rev_growth": 124.90396146914904,
+   "op_margin_delta_pp": 7.716803734598059,
+   "vol20": 70.0,
+   "w_now": 10.097,
+   "w_last_q": 9.166,
+   "q_deltas": [
+    -11.4,
+    -1.7,
+    -2.5,
+    10.2
+   ],
+   "last_two_neg": false
+  },
+  {
+   "ticker": "AVGO",
+   "name": "BROADCOM INC",
+   "in_spy": true,
+   "in_qqq": true,
+   "spy_w": 3.001,
+   "spy_rank": 5,
+   "qqq_w": 4.3,
+   "qqq_rank": 5,
+   "rel_w_4q": -18.2,
+   "rel_ret_vs_spy": -7.3,
+   "quarters_rising": 1,
+   "verdict": "weakening",
+   "confirmations": 2,
+   "confirm_bits": [
+    "rev +57% TTM",
+    "op margin +13.4pp"
+   ],
+   "rev_growth": 56.88999441230016,
+   "op_margin_delta_pp": 13.363572629949566,
+   "vol20": 58.4,
+   "w_now": 3.075,
+   "w_last_q": 3.424,
+   "q_deltas": [
+    -6.8,
+    -5.8,
+    3.8,
+    -10.2
+   ],
+   "last_two_neg": false
+  },
+  {
+   "ticker": "META",
+   "name": "META PLATFORMS INC CLASS A",
+   "in_spy": true,
+   "in_qqq": true,
+   "spy_w": 2.544,
+   "spy_rank": 7,
+   "qqq_w": 3.64,
+   "qqq_rank": 6,
+   "rel_w_4q": -24.4,
+   "rel_ret_vs_spy": -14.4,
+   "quarters_rising": 1,
+   "verdict": "weakening",
+   "confirmations": 1,
+   "confirm_bits": [
+    "rev +37% TTM"
+   ],
+   "rev_growth": 37.44468700218302,
+   "op_margin_delta_pp": -9.146208129227674,
+   "vol20": 37.5,
+   "w_now": 2.949,
+   "w_last_q": 2.374,
+   "q_deltas": [
+    -20.3,
+    -8.8,
+    -16.3,
+    24.2
+   ],
+   "last_two_neg": false
+  },
+  {
+   "ticker": "TSM",
+   "name": "TSM",
+   "in_spy": false,
+   "in_qqq": false,
+   "spy_w": null,
+   "spy_rank": null,
+   "qqq_w": null,
+   "qqq_rank": null,
+   "rel_w_4q": null,
+   "rel_ret_vs_spy": 42.3,
+   "quarters_rising": null,
+   "verdict": "monitor",
+   "confirmations": 0,
+   "confirm_bits": [],
+   "rev_growth": null,
+   "op_margin_delta_pp": null,
+   "vol20": 53.0,
+   "w_now": null,
+   "w_last_q": null,
+   "q_deltas": [],
+   "last_two_neg": false
+  },
+  {
+   "ticker": "LLY",
+   "name": "ELI LILLY + CO",
+   "in_spy": true,
+   "in_qqq": false,
+   "spy_w": 1.672,
+   "spy_rank": 11,
+   "qqq_w": null,
+   "qqq_rank": null,
+   "rel_w_4q": 16.4,
+   "rel_ret_vs_spy": 31.9,
+   "quarters_rising": 2,
+   "verdict": "stable",
+   "confirmations": 1,
+   "confirm_bits": [
+    "rev +66% TTM"
+   ],
+   "rev_growth": 66.12351040292855,
+   "op_margin_delta_pp": null,
+   "vol20": 20.2,
+   "w_now": 1.698,
+   "w_last_q": 1.823,
+   "q_deltas": [
+    25.0,
+    -9.9,
+    10.9,
+    -6.9
+   ],
+   "last_two_neg": false
+  }
+ ],
+ "index_additions": [
+  {
+   "ticker": "SPCX",
+   "qqq_w": 3.55,
+   "qqq_rank": 7,
+   "in_spy": false
+  }
+ ],
+ "qqq_top_not_spy": [
+  {
+   "ticker": "SPCX",
+   "name": "Space Exploration Technologies Corp.",
+   "qqq_w": 3.55,
+   "qqq_rank": 7
+  },
+  {
+   "ticker": "ANT",
+   "name": "Anthropic, PBC",
+   "qqq_w": 2.88,
+   "qqq_rank": 12
+  }
+ ],
+ "exposure": {
+  "vol20_spy": 21.2,
+  "vol20_qqq": 29.3,
+  "ratio": null,
+  "ratio_note": "needs account values (equity market value incl. any leverage, cash/SGOV, short-put notional); not tracked in this repo"
+ },
+ "limitations": [
+  "QQQ weights available for the top 25 constituents only (provider page truncates); the QQQ screen therefore covers ~25 names.",
+  "Weight history before today is a price-driven proxy (constant current share counts): a stock added to the index or issued shares shows a step the proxy misses.",
+  "Earnings revisions unavailable (no free analyst-estimate feed); business confirmation uses revenue growth and operating-margin change only.",
+  "Portfolio weights for NVDA/AVGO/META/TSM and the LLY candidate are not in this repo; the card shows index weights and relative momentum, not position sizes.",
+  "TSM is a foreign private issuer (20-F, annual) with no quarterly XBRL in the SEC company-facts feed \u2014 its business confirmation is unavailable and the read is relative return vs SPY only."
+ ]
+}

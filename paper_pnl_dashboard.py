@@ -1644,7 +1644,13 @@ def main():
                               '<p class="desc">Effective N = 1/Σw² over the names held (equal-weighted). Beta vs SPY from daily returns of the backtest series. Cost drag = annual turnover × one-way cost (5 bp equity / 10 bp crypto; factor baskets assume 15× turnover/yr — marked "assumed"); Net CAGR = gross CAGR − drag (first-order, deliberately conservative). Beta t = t-stat of the SPY beta (|t| &gt; 2 = not noise). 6m net Sharpe = trailing 6-month Sharpe after drag; Kill rule &lt; 0.50 flags review (pre-registered). Generated ' + html.escape(str(_aud.get("generated", ""))) + ' by concentration_audit.py. The sleeve backtests are gross of costs and borrow — this card is the haircut.</p>'
                               '<div class="tablewrap"><table><thead><tr><th>Sleeve</th><th class="num">Names</th><th class="num">Eff. N</th><th class="num">Beta vs SPY</th><th class="num">Beta t</th><th class="num">Turnover</th><th class="num">Cost drag</th><th class="num">Gross CAGR</th><th class="num">Net CAGR</th><th class="num">Net Sharpe</th><th class="num">6m net Sharpe</th><th class="num">Kill rule</th><th>Basis</th></tr></thead><tbody>'
                               + _h + '</tbody></table></div></div>')
-        neu_audit_pane = ('<div class="card"><h2>What this tab is — concentration &amp; cost</h2>'
+        # ---- weight-velocity tracker (Hz 2026-12-26, prompt v2) — top of the Concentration tab ----
+        try:
+            from weight_velocity_card import weight_velocity_html
+            _wv_html = weight_velocity_html()
+        except Exception:
+            _wv_html = ""
+        neu_audit_pane = _wv_html + ('<div class="card"><h2>What this tab is — concentration &amp; cost</h2>'
                           '<p class="desc">Whether "narrow the basket" can work depends on three measured things: how many independent names a sleeve really holds (<b>effective N</b> = 1/Σw²), how much market beta it still carries (<b>beta vs SPY</b>, daily returns of the backtest series), and the <b>trading cost haircut</b> — the sleeve backtests are gross of costs and borrow. Cost drag = annual turnover × one-way cost (5 bp equity / 10 bp crypto; factor baskets assume 15× turnover/yr, marked "assumed"); net CAGR = gross CAGR − drag (first-order, deliberately conservative). Built by <code>concentration_audit.py</code> → <code>memory/neutral/concentration.json</code>.</p></div>'
                           + neu_audit_html)
         if not neu_audit_html:
