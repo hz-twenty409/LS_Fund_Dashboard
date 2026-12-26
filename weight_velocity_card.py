@@ -249,7 +249,7 @@ def weight_velocity_html():
                      '<td class="num">' + _n(100.0 * (bk.get("total_mv") or 0) / _tv, "%", 1) + '</td></tr>')
         pdate = next((p2.get("price_date") for p2 in bk["positions"] if p2.get("price_date")), DL)
         book_html = ('<div class="card"><h2>Current book — what the concentration actually is</h2>'
-                     + _tbl(['Holding', '<th class="num">Shares</th>', '<th class="num">Close</th>',
+                     + _tbl(['<th>Holding</th>', '<th class="num">Shares</th>', '<th class="num">Close</th>',
                              '<th class="num">Market value</th>', '<th class="num">% of sleeve</th>'], rows)
                      + '<div class="note">Share counts as given by Hz on ' + html.escape(str(bk.get("shares_as_of") or DL))
                      + ', valued at the ' + html.escape(str(pdate)) + ' close (no look-through to options, cash or margin). '
