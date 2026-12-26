@@ -273,10 +273,18 @@ def weight_velocity_html():
                      '<td class="num" style="text-align:center">$' + '{:,.0f}'.format(bk.get("total_mv") or 0) + '</td>'
                      '<td class="num" style="text-align:center">' + _n(100.0 * (bk.get("total_mv") or 0) / _tv, "%", 1) + '</td></tr>')
         pdate = next((p2.get("price_date") for p2 in bk["positions"] if p2.get("price_date")), DL)
+        _ex0 = st.get("exposure") or {}
+        sgd_line = ""
+        if _ex0.get("sgd_total") and _ex0.get("usdsgd"):
+            sgd_line = ('<div style="margin:14px 0 4px;font-size:0.98em"><b>SGD equivalent</b> '
+                        '<b>SGD ' + '{:,.0f}'.format(_ex0["sgd_total"]) + '</b>'
+                        ' <span class="note">= USD ' + '{:,.0f}'.format(_ex0.get("total_account_value") or 0)
+                        + ' x USD/SGD ' + ('%.4f' % _ex0["usdsgd"]) + ' (' + html.escape(str(_ex0.get("usdsgd_source") or ""))
+                        + ', ' + html.escape(str(_ex0.get("usdsgd_date") or "")) + ')</span></div>')
         book_html = ('<div class="card"><h2>Current book — what the concentration actually is</h2>'
                      + _tbl(['<th>Holding</th>', '<th class="num" style="text-align:center">Shares</th>', '<th class="num" style="text-align:center">Close</th>',
-                             '<th class="num" style="text-align:center">Market value</th>', '<th class="num" style="text-align:center">% of sleeve</th>'], rows)
-                     + '<div class="note">Share counts as given by Hz on ' + html.escape(str(bk.get("shares_as_of") or DL))
+                             '<th class="num" style="text-align:center">Market value (USD)</th>', '<th class="num" style="text-align:center">% of sleeve</th>'], rows)
+                     + sgd_line + '<div class="note">Share counts as given by Hz on ' + html.escape(str(bk.get("shares_as_of") or DL))
                      + ', valued at the ' + html.escape(str(pdate)) + ' close (no look-through to options, cash or margin). '
                      'LLY is the fifth-pillar candidate with 0 shares — the diversifier for an AI-heavy book; a new pillar '
                      'starts as a 0.5% satellite only after its KPIs are confirmed and with approval. SGOV is treated as cash; '
@@ -286,4 +294,4 @@ def weight_velocity_html():
 
     return ('<div class="sectitle cn">Weight-velocity tracker — is index weight moving toward our names?</div>'
             + '<div class="card" style="border-left:6px solid #8b1f52">' + desc + '</div>'
-            + book_html + core_html + short_html + adds_html + _fold(risk_html) + exp_html + _fold(lim_html))
+            + book_html + core_html + short_html + adds_html + risk_html + exp_html + lim_html)

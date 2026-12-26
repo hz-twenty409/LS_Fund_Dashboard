@@ -325,6 +325,30 @@ PORT = DIR / "portfolio.json"
 BOOK_TICKERS = ["NVDA", "AVGO", "META", "TSM", "LLY"]
 
 
+def _fx():
+    """Live USD/SGD from open.er-api.com, cached in memory/weight_velocity/fx.json.
+    Non-fatal: on fetch failure the previous cached rate is used; no cache -> None."""
+    f = DIR / "fx.json"
+    try:
+        old = json.loads(f.read_text())
+    except Exception:
+        old = {}
+    try:
+        req = urllib.request.Request("https://open.er-api.com/v6/latest/USD",
+                                     headers={"User-Agent": "OrphanCrawl dashboard"})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            d = json.loads(r.read().decode())
+        rate = (d.get("rates") or {}).get("SGD")
+        if rate:
+            out = {"usdsgd": float(rate), "fetched": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+                   "as_of": d.get("time_last_update_utc"), "source": "open.er-api.com"}
+            f.write_text(json.dumps(out, indent=2))
+            return out
+    except Exception as e:
+        print("fx fetch failed, using cache:", e)
+    return old or {}
+
+
 def _port():
     try:
         return json.loads(PORT.read_text())
@@ -386,6 +410,15 @@ def _exposure(v_spy, v_qqq, book=None):
                             % (cap, p.get("as_of") or "date not given"))
     if tot and sp is not None:
         ex["assignment_exposure"] = round(sp / tot, 3)
+    try:
+        fx = _fx()
+    except Exception:
+        fx = {}
+    if fx.get("usdsgd") and tot:
+        ex["usdsgd"] = round(float(fx["usdsgd"]), 4)
+        ex["usdsgd_date"] = fx.get("as_of") or fx.get("fetched")
+        ex["usdsgd_source"] = fx.get("source")
+        ex["sgd_total"] = round(tot * float(fx["usdsgd"]), 0)
     return ex
 
 

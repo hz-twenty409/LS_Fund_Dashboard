@@ -54,6 +54,7 @@ const puppeteer = require('puppeteer');
     auditRows: (() => { const cs = [...document.querySelectorAll('#pane-cn .card')]; const c = cs.find(x => /Concentration &(amp;)? cost audit/.test((x.querySelector('h2') || {}).textContent || '')); return c && c.querySelector('tbody') ? c.querySelector('tbody').querySelectorAll('tr').length : 0; })(),
     hasWeightVelocity: /Weight-velocity tracker/.test(document.getElementById('pane-cp').textContent) && /Index-add watch/.test(document.getElementById('pane-cp').textContent) && /SPCX/.test(document.getElementById('pane-cp').textContent),
     wvMovedToCp: (() => { const cp = document.getElementById('pane-cp'); const cn = document.getElementById('pane-cn'); return /Weight-velocity tracker/.test(cp.textContent) && !/Weight-velocity tracker/.test(cn.textContent) && !/Current book/.test(cn.textContent); })(),
+    wvSgdLine: (() => { const t = (document.querySelector('#pane-cp') || document.body).innerText || ''; return /Market value \(USD\)/.test(t) && /SGD equivalent/.test(t) && /USD\/SGD/.test(t); })(),
     wvHeaderCellsOk: (() => { const hdrs = [...document.querySelectorAll('#pane-cp thead tr')]; return hdrs.length > 0 && hdrs.every(tr => [...tr.children].every(c => c.tagName === 'TH')); })(),
     wvTableColsOk: (() => { const ts = [...document.querySelectorAll('#pane-cp table')]; return ts.length > 0 && ts.every(t => { const h = t.querySelectorAll('thead tr'); const b = t.querySelectorAll('tbody tr'); if (!h.length || !b.length) return true; const n = h[0].children.length; return [...b].every(r => r.children.length === n || (r.children[0] && r.children[0].colSpan > 1)); }); })(),
     hasAudit: /Effective N/.test(document.getElementById('pane-cn').textContent),
@@ -102,7 +103,7 @@ const puppeteer = require('puppeteer');
     cnAudit: cnTheme.auditRows === 9 && cnTheme.hasAudit,
     cnConviction: cnTheme.hasConviction && cnTheme.hasKillRule,
     cnTail: cnTheme.hasTail && cnTheme.svgsCn >= 2 && cnTheme.hasAlpha && cnTheme.hasCrowding && cnTheme.hasAttribution,
-    cnWeightVelocity: cnTheme.hasWeightVelocity && cnTheme.wvMovedToCp && cnTheme.wvHeaderCellsOk && cnTheme.wvTableColsOk,
+    cnWeightVelocity: cnTheme.hasWeightVelocity && cnTheme.wvMovedToCp && cnTheme.wvHeaderCellsOk && cnTheme.wvTableColsOk && cnTheme.wvSgdLine,
     cnTableCols: cnTheme.wvTableColsOk,
     cnHeaderCells: cnTheme.wvHeaderCellsOk,
     hasPerStrategyPL: (body.match(/Backtest P&amp;L %/g) || []).length === 14 && (body.match(/Paper P&amp;L %/g) || []).length === 14 && !/\$100,000/.test(body) && /every strategy allocated \$10,000/.test(body)

@@ -543,7 +543,11 @@
   "equity_mv": 226633.75,
   "cash_mv": 160592.0,
   "total_source": "declared in portfolio.json",
-  "equity_mv_used": 226633.75
+  "equity_mv_used": 226633.75,
+  "usdsgd": 1.2989,
+  "usdsgd_date": "Sat, 26 Dec 2026 00:02:31 +0000",
+  "usdsgd_source": "open.er-api.com",
+  "sgd_total": 516985.0
  },
  "limitations": [
   "QQQ weights available for the top 25 constituents only (provider page truncates); the QQQ screen therefore covers ~25 names.",
