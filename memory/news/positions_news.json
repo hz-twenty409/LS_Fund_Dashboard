@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-26 20:08 SGT",
+ "fetched": "2026-12-26 20:24 SGT",
  "kind": "regime",
  "items": [
   {
@@ -33,14 +33,6 @@
    "link": "https://news.google.com/rss/articles/CBMihAJBVV95cUxNYUtzQmVkZ2JURTlpMHo1NVM3aUo1UFFfelNweUVkbVNaWkdwTGpaT3pMMTdRYjF3dEo3UDBuNmtDS09kSUhEOG1mOFJOaGxjR0VqMlVxUUJoTjEtRDZtZWlIYUVtMGFHX0ZuZzg1a0lmNXU0VkNnYjQyOGFVQ2VpcVFHWnFkekdla2ZUZE1HZlNZU21nZW5UVktmdEdGNFdLWUN3RXJwNE1HTmRXR3N5NVJsbGRrZXFzTTB6dEdUajdkTmhyNkhYZC1FdFpoejBKYldfVWlvbUVybk52bGJlT2hUWjVSVjZEMXYtU1Vac1RLRXBBRUxJMlc3NXFDQVBiNW1vOA?oc=5",
    "source": "news.google.com",
    "published": "2026-12-25 06:21"
-  },
-  {
-   "category": "Inflation",
-   "ticker": "Inflation",
-   "title": "Japan is open on 25 December 2026, Tokyo CPI data is due - investingLive",
-   "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOa1lxZmliLUNvRVFYbmhURWFiaHRGQWpUVjRGMlhYMHBFUnllN3h5MFZMbW14ajdWUEhWc3MxdTdjdXk1VkdURGRWd29Ccl91UXR0VHhJek5SbEY3YklUcU5udGtkNFlDRjhITVZvSExxOEF4dUZLT01zVlNZQlFvOGJBMFJHczllWG1FZHg2WTNsLTVqNEdMeFJYM1c?oc=5",
-   "source": "news.google.com",
-   "published": "2026-12-25 05:24"
   },
   {
    "category": "Equities",
@@ -81,6 +73,14 @@
    "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQRTJIQ2ptaVhfYXUtMWV4dkpWVU5QTWlCejMwb1k4N1FXWnBpb1FpMXFOUTVIS3B1R1RWRTZBWERmSi0wZ0RpUHpMYnFMYnkyRWZJMktwbUdMWTYyeE82ektfYy04N2dveXJLM1dfbkYwQjN4eFhwcll4akg2NFpnam9wbXdHUU13RU1wYVM3VWh2S05n?oc=5",
    "source": "news.google.com",
    "published": "2026-12-24 06:23"
+  },
+  {
+   "category": "Rates",
+   "ticker": "Rates",
+   "title": "Sticky US inflation keeps Fed on track for 2027 rate hikes - Reuters",
+   "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNVDRRWHVwVV9YWWJHc1FpQ0JiMWx2M1hSS2xIbkc5dVdqaDYzeGc4XzRMUVozMTBpZWdGc0E3TWVCdEtzSkpNZ3VDNTJBandZZzNPOC0zanc5MVNkc3VGZFI0aTdELU9TVTNreE5vVUY0MUZzWnNIMjI1SHRFcEwtdEc1a0FZYjVnb05RMnhaS3g3R2c5?oc=5",
+   "source": "news.google.com",
+   "published": "2026-12-24 06:00"
   }
  ]
 }
