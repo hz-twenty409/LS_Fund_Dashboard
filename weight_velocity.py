@@ -396,7 +396,7 @@ def main():
     qends = quarter_ends(today)
     spy_top = spy["rows"][:SPY_TOP_N]
     uni = [x["ticker"] for x in spy_top] + [x["ticker"] for x in qqq["rows"]]
-    uni += CORE + [CANDIDATE, "SPCX", "SPY", "QQQ", "SGOV"]
+    uni += CORE + [CANDIDATE, "SPCX", "SPY", "QQQ", "SGOV", "SOXX"]
     uni = sorted(set(uni))
     px = load_prices(uni)
 
@@ -478,6 +478,17 @@ def main():
                 rising = sum(1 for i in range(1, 5) if ws[i] > ws[i - 1])
         return {"ret_4q": ret, "rel_ret_vs_" + bench: relret,
                 "rel_w_4q": s, "quarters_rising": rising}
+
+    def rret(t, b, n):
+        """Relative return vs a benchmark over n trading days (1M=21, 1Q=63, 4Q=252)."""
+        r, rb = px.get(t) or [], px.get(b) or []
+        if len(r) < n + 1 or len(rb) < n + 1:
+            return None
+        a, c = r[-1 - n][1], r[-1][1]
+        ab, cb = rb[-1 - n][1], rb[-1][1]
+        if not (a and c and ab and cb):
+            return None
+        return ((c / a) / (cb / ab) - 1) * 100
 
     spy_by = {x["ticker"]: x for x in spy["rows"]}
     qqq_by = {x["ticker"]: x for x in qqq["rows"]}
@@ -598,6 +609,13 @@ def main():
             "rev_growth": f.get("rev_growth") if f.get("ok") else None,
             "op_margin_delta_pp": f.get("op_margin_delta_pp") if f.get("ok") else None,
             "vol20": round(vol20(t), 1) if vol20(t) else None,
+            "bench": ("SOXX" if t == "TSM" else ("SPY" if t in spy_by else "QQQ")),
+            "rel_ret_1m": round(rret(t, "SOXX" if t == "TSM" else ("SPY" if t in spy_by else "QQQ"), 21) or 0, 1)
+                          if rret(t, "SOXX" if t == "TSM" else ("SPY" if t in spy_by else "QQQ"), 21) is not None else None,
+            "rel_ret_1q": round(rret(t, "SOXX" if t == "TSM" else ("SPY" if t in spy_by else "QQQ"), 63) or 0, 1)
+                          if rret(t, "SOXX" if t == "TSM" else ("SPY" if t in spy_by else "QQQ"), 63) is not None else None,
+            "rel_ret_4q": round(rret(t, "SOXX" if t == "TSM" else ("SPY" if t in spy_by else "QQQ"), 252) or 0, 1)
+                          if rret(t, "SOXX" if t == "TSM" else ("SPY" if t in spy_by else "QQQ"), 252) is not None else None,
             "w_now": round(w_now, 3) if w_now else None,
             "w_last_q": round(w_prev, 3) if w_prev else None,
             "q_deltas": [round(x, 1) if x is not None else None for x in (q_deltas(t) or [])],

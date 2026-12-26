@@ -98,19 +98,29 @@ def weight_velocity_html():
             + ('<td class="num ' + _cls(c.get("rel_w_4q")) + '">' + _n(c.get("rel_w_4q"), "%", 1) + '</td>'
                if c.get("rel_w_4q") is not None else
                '<td class="num ' + _cls(c.get("rel_ret_vs_spy")) + '">' + _n(c.get("rel_ret_vs_spy"), "%", 1) + ' <span class="note">rel. return</span></td>')
+            + '<td class="num ' + _cls(c.get("rel_ret_1m")) + '">' + _n(c.get("rel_ret_1m"), "%", 1) + '</td>'
+            '<td class="num ' + _cls(c.get("rel_ret_1q")) + '">' + _n(c.get("rel_ret_1q"), "%", 1) + '</td>'
             + '<td class="num">' + ('—' if c.get("quarters_rising") is None else str(c["quarters_rising"]) + '/4') + '</td>'
             '<td class="note">' + html.escape('; '.join(c.get("confirm_bits") or []) or 'no confirmation data') + '</td>'
             '<td class="' + ('neg' if c.get("verdict") == "weakening" else '') + '">' + html.escape(str(c.get("verdict", DL))) + '</td>'
             '<td class="num">' + _n(c.get("vol20"), "%", 0) + '</td></tr>')
     core_head = ['<th>Core holding</th>', '<th class="num">Book %</th>', '<th class="num">SPY w</th>', '<th class="num">QQQ w</th>',
-                 '<th class="num">Rel. weight 4q</th>', '<th class="num">Qtrs rising</th>',
+                 '<th class="num">Rel. weight 4q</th>',
+                 '<th class="num">Rel 1M</th>', '<th class="num">Rel 1Q</th>', '<th class="num">Qtrs rising</th>',
                  '<th>Business confirmation</th>', '<th>Trend</th>', '<th class="num">20d vol</th>']
     core_html = ('<div class="card"><h2>Core monitor — is the index still accumulating our names?</h2>'
                  '<p class="desc">SPY/QQQ weight now (rank), the price-driven change in index weight over four quarters, '
                  'how many of the four quarters were up, and whether the business confirms (TTM revenue growth and '
                  'operating-margin change from SEC XBRL; analyst revisions are not available). '
-                 'TSM is in neither index and LLY is not in QQQ, so those weight columns are — and the read falls back to '
-                 'relative return vs SPY; TSM files 20-F annually (no quarterly SEC XBRL), so no business confirmation.</p>'
+                 'TSM is in neither index (Taiwan issuer) and LLY is not in QQQ, so those weight columns are —. '
+                 '<b>TSM is handled as an AI-compute exposure, not an index member:</b> there is no forced index flow to '
+                 'follow, so it is measured against the semiconductor complex (SOXX) over 1M / 1Q / 4Q and sized by '
+                 'conviction and its own KPIs, like a satellite — never by index weight. TSM files 20-F annually '
+                 '(no quarterly SEC XBRL), so no business confirmation.</p>'
+                 '<p class="desc"><b>Which horizon matters.</b> The 4-quarter column drives the swap rule (slow enough to '
+                 'survive quarterly rebalances). The 1Q column is the swing check — a quarter is the shortest window where '
+                 'index-fund rebalancing and earnings guidance actually move weight. The 1M column is the early-warning read '
+                 'on a sharp reversal; weekly weight changes are noise and are not shown.</p>'
                  + _tbl(core_head, core_rows)
                  + '<div class="note">Rule: replace a core name only after two consecutive quarters of relative weakness AND '
                  'a clearly better challenger that passes Steps 1–2. Default is hold or monitor.'
