@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-26 18:39 SGT",
+ "fetched": "2026-12-26 18:46 SGT",
  "kind": "regime",
  "items": [
   {
@@ -59,14 +59,6 @@
    "published": "2026-12-25 02:15"
   },
   {
-   "category": "Commodities",
-   "ticker": "Commodities",
-   "title": "Oil Prices Subdued After Sharp Losses - Nasdaq",
-   "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9ucVd1SU9CNlN3VHVPbC1RZUk2ZmlHYldzSWpwbTlyT3EyUHdCVEszanR6WkhIYVVSanRxNm03a0xTM1BFUXYtSXhkSDMwSFlvVzJPaVptd2lhMVZ1QUQta3dxeXFQUzRJZ1Q5eG9Kc0pGZGJaMG8xYg?oc=5",
-   "source": "news.google.com",
-   "published": "2026-12-24 17:39"
-  },
-  {
    "category": "Rates",
    "ticker": "Rates",
    "title": "Trump calls the Fed the \u2018Biggest Problem\u2019 - The Hill",
@@ -81,6 +73,14 @@
    "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQRTJIQ2ptaVhfYXUtMWV4dkpWVU5QTWlCejMwb1k4N1FXWnBpb1FpMXFOUTVIS3B1R1RWRTZBWERmSi0wZ0RpUHpMYnFMYnkyRWZJMktwbUdMWTYyeE82ektfYy04N2dveXJLM1dfbkYwQjN4eFhwcll4akg2NFpnam9wbXdHUU13RU1wYVM3VWh2S05n?oc=5",
    "source": "news.google.com",
    "published": "2026-12-24 06:23"
+  },
+  {
+   "category": "Rates",
+   "ticker": "Rates",
+   "title": "Sticky US inflation keeps Fed on track for 2027 rate hikes - Reuters",
+   "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNVDRRWHVwVV9YWWJHc1FpQ0JiMWx2M1hSS2xIbkc5dVdqaDYzeGc4XzRMUVozMTBpZWdGc0E3TWVCdEtzSkpNZ3VDNTJBandZZzNPOC0zanc5MVNkc3VGZFI0aTdELU9TVTNreE5vVUY0MUZzWnNIMjI1SHRFcEwtdEc1a0FZYjVnb05RMnhaS3g3R2c5?oc=5",
+   "source": "news.google.com",
+   "published": "2026-12-24 06:00"
   }
  ]
 }
