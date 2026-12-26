@@ -8,7 +8,8 @@ mkdir -p "$D/memory/crypto" "$D/memory/outlook_2027"
 cd "$W" || exit 1
 for f in paper_pnl_dashboard.py dashboard_markets.py spy_options.py markets_data.py positions_news.py \
          neutral_strategies.py desk_ls_paper.py desk_anchors.py theme_paper.py \
-         bl_sector_paper.py bl_sector_rotation.py funding_carry.py outlook_2027.py; do
+         bl_sector_paper.py bl_sector_rotation.py funding_carry.py outlook_2027.py \
+         weight_velocity.py weight_velocity_card.py; do
   [ -f "$f" ] && cp "$f" "$D/$f"
 done
 cp scripts/serve_dashboard.sh scripts/paper_pnl_regression.sh scripts/verify_paper_pnl.cjs scripts/paper_pnl_cron.js scripts/paper_data_cron.js scripts/outlook_eq_cron.js scripts/outlook_cr_cron.js scripts/paper_build_cron.js scripts/outlook_eq_worker.sh scripts/outlook_cr_worker.sh scripts/paper_build_wait.sh "$D/scripts/" 2>/dev/null
@@ -20,6 +21,8 @@ cp memory/theme_paper/ledger.jsonl "$D/memory/theme_paper/" 2>/dev/null
 cp memory/desk_anchors/backtest.json memory/desk_anchors/config.json memory/desk_anchors/prices.json "$D/memory/desk_anchors/" 2>/dev/null
 cp memory/news/positions_news.json "$D/memory/news/" 2>/dev/null
 cp memory/crypto/funding_carry.json "$D/memory/crypto/" 2>/dev/null
+mkdir -p "$D/memory/weight_velocity"
+cp memory/weight_velocity/state.json "$D/memory/weight_velocity/" 2>/dev/null
 cp memory/outlook_2027/*.json "$D/memory/outlook_2027/" 2>/dev/null
 cp "Memory/CryptoTrade/portfolio_state.json" "$D/Memory/CryptoTrade/" 2>/dev/null
 cp strategies/meteora-dlmm/pnl_state.json "$D/strategies/meteora-dlmm/" 2>/dev/null
