@@ -81,6 +81,7 @@ def weight_velocity_html():
         + '<div class="chip"><div class="ck">Prices</div><div class="cv">' + html.escape(str(dd.get("prices") or DL)) + '</div></div>'
         + '<div class="chip"><div class="ck">SPY coverage</div><div class="cv">top ' + str(cov.get("spy_top_n", DL)) + ' (' + _n(cov.get("spy_weight_covered"), "%", 0) + ')</div></div>'
         + '<div class="chip"><div class="ck">Screen pass</div><div class="cv">' + str(scr.get("passed", 0)) + '</div></div>'
+        + '<div class="chip"><div class="ck">Auto-refresh</div><div class="cv">06:40 Tue–Sat + 23:40 nightly SGT</div></div>'
         + '</div>'
     )
 
