@@ -536,6 +536,8 @@
    "mv": 160592.0
   },
   "total_mv": 387225.75,
+  "other_cash_mv": 10801.25,
+  "other_cash_source": "declared total - equity - SGOV",
   "filled": [
    "NVDA",
    "AVGO",

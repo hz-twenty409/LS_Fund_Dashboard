@@ -379,8 +379,21 @@ def _book(px):
                 "mv": round(sh["SGOV"] * c[1], 2) if c[1] else None}
     for r in out:
         r["w_sleeve"] = round(100.0 * r["mv"] / sleeve, 1) if sleeve else None
+    total_mv = round(sleeve + ((cash or {}).get("mv") or 0), 2)
+    # Other liquid cash: the residual of the declared total after equity and SGOV
+    # (Hz 2026-12-26: "Add other cash row (or liquid cash)"). An explicit
+    # other_cash value in portfolio.json wins over the derived residual.
+    _oc = p.get("other_cash")
+    _oc_src = None
+    if _oc is not None:
+        _oc_src = "set in portfolio.json"
+    elif p.get("total_account_value"):
+        _oc = round(max(0.0, float(p["total_account_value"]) - total_mv), 2)
+        _oc_src = "declared total - equity - SGOV"
     return {"positions": out, "sleeve_mv": round(sleeve, 2), "shares_as_of": p.get("as_of"),
-            "cash": cash, "total_mv": round(sleeve + ((cash or {}).get("mv") or 0), 2),
+            "cash": cash, "total_mv": total_mv,
+            "other_cash_mv": (round(float(_oc), 2) if _oc is not None else None),
+            "other_cash_source": _oc_src,
             "filled": [r["ticker"] for r in out if r["mv"] > 0]}
 
 

@@ -279,6 +279,15 @@ def weight_velocity_html():
                      '<td class="num" style="text-align:center">$' + '{:,.2f}'.format(_cash["price"]) + '</td>'
                      '<td class="num" style="text-align:center">$' + '{:,.0f}'.format(_cash["mv"]) + '</td>'
                      '<td class="num" style="text-align:center">—</td></tr>')
+        _oc = bk.get("other_cash_mv")
+        if _oc is not None and _oc != 0:
+            _tv0 = ((st.get("exposure") or {}).get("total_account_value")) or None
+            rows += ('<tr><td><b>Other cash</b> <span class="note">liquid, not in SGOV</span></td>'
+                     '<td class="num" style="text-align:center">—</td>'
+                     '<td class="num" style="text-align:center">—</td>'
+                     '<td class="num" style="text-align:center">$' + '{:,.0f}'.format(_oc) + '</td>'
+                     '<td class="num" style="text-align:center">'
+                     + (_n(100.0 * _oc / _tv0, "%", 1) if _tv0 else "—") + '</td></tr>')
         _exp = st.get("exposure") or {}
         if _exp.get("total_account_value"):
             _tv = _exp["total_account_value"]
@@ -304,6 +313,8 @@ def weight_velocity_html():
                      + ', valued at the ' + html.escape(str(pdate)) + ' close (no look-through to options, cash or margin). '
                      'LLY is the fifth-pillar candidate with 0 shares — the diversifier for an AI-heavy book; a new pillar '
                      'starts as a 0.5% satellite only after its KPIs are confirmed and with approval. SGOV is treated as cash; '
+                     'Other cash is the residual of the declared total after equity and SGOV (cash not parked in SGOV; '
+                     'it may include option premium or margin, which are not tracked separately). '
                      'short-put notional is not tracked here. Total account value is the USD figure declared in portfolio.json '
                      '(converted from the SGD statement figure), so the invested share and the exposure ratio are approximate.'
                      '</div></div>')
