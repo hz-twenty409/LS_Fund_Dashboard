@@ -412,7 +412,8 @@
   "vol20_spy": 21.2,
   "vol20_qqq": 29.3,
   "ratio": null,
-  "ratio_note": "needs account values (equity market value incl. any leverage, cash/SGOV, short-put notional); not tracked in this repo"
+  "assignment_exposure": null,
+  "ratio_note": "not set \u2014 fill memory/weight_velocity/portfolio.json (total account value, equity market value, short-put notional)"
  },
  "limitations": [
   "QQQ weights available for the top 25 constituents only (provider page truncates); the QQQ screen therefore covers ~25 names.",

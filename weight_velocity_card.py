@@ -180,8 +180,12 @@ def weight_velocity_html():
                  '0.5% as satellites, never as core.</p></div>')
 
     # ---- exposure ----
+    _ratio = exp.get("ratio")
+    _assign = exp.get("assignment_exposure")
     exp_html = ('<div class="card"><h2>Volatility &amp; exposure check (information only)</h2>'
                 '<div class="chips">'
+                + ('<div class="chip"><div class="ck">Exposure</div><div class="cv ' + ('neg' if (_ratio or 0) > 1.1 else '') + '">' + _n(_ratio, "x", 2) + '</div></div>' if _ratio is not None else '')
+                + ('<div class="chip"><div class="ck">Short-put assignment exposure</div><div class="cv">' + _n((_assign or 0) * 100, "%", 0) + '</div></div>' if _assign is not None else '')
                 + '<div class="chip"><div class="ck">SPY 20d vol</div><div class="cv">' + _n(exp.get("vol20_spy"), "%", 0) + '</div></div>'
                 + '<div class="chip"><div class="ck">QQQ 20d vol</div><div class="cv">' + _n(exp.get("vol20_qqq"), "%", 0) + '</div></div>'
                 + "".join('<div class="chip"><div class="ck">' + html.escape(c["ticker"]) + ' 20d vol</div><div class="cv">'

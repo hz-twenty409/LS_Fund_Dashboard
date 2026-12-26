@@ -278,6 +278,34 @@ def quarter_ends(today=None):
     return ends[-5:]
 
 
+PORT = DIR / "portfolio.json"
+
+
+def _exposure(v_spy, v_qqq):
+    """Exposure = equity market value (incl. any leverage notional) / total account value.
+    Account figures come from memory/weight_velocity/portfolio.json (Hz fills it; null = not set)."""
+    ex = {"vol20_spy": round(v_spy, 1) if v_spy else None,
+          "vol20_qqq": round(v_qqq, 1) if v_qqq else None,
+          "ratio": None, "assignment_exposure": None,
+          "ratio_note": "not set — fill memory/weight_velocity/portfolio.json (total account value, equity market value, short-put notional)"}
+    try:
+        p = json.loads(PORT.read_text())
+    except Exception:
+        return ex
+    tot = p.get("total_account_value")
+    eq = p.get("equity_market_value")
+    sp = p.get("short_put_notional")
+    if tot and eq:
+        r = eq / tot
+        cap = "above 1.1x normal max" if r > 1.1 else ("above 1.2x hard ceiling" if r > 1.2 else "within 1.1x")
+        ex["ratio"] = round(r, 2)
+        ex["ratio_note"] = ("%s as of %s (normal max 1.1x, hard ceiling 1.2x with approval; ceiling is not a target)"
+                            % (cap, p.get("as_of") or "date not given"))
+    if tot and sp is not None:
+        ex["assignment_exposure"] = round(sp / tot, 3)
+    return ex
+
+
 def main():
     today = dt.date.today()
     spy = spy_holdings()
@@ -503,10 +531,7 @@ def main():
                              "in_spy": "SPCX" in spy_by}],
         "qqq_top_not_spy": [{"ticker": x["ticker"], "name": x["name"], "qqq_w": x["weight"],
                              "qqq_rank": x["rank"]} for x in qqq["rows"] if x["ticker"] not in spy_by],
-        "exposure": {"vol20_spy": round(vol20("SPY"), 1) if vol20("SPY") else None,
-                     "vol20_qqq": round(vol20("QQQ"), 1) if vol20("QQQ") else None,
-                     "ratio": None,
-                     "ratio_note": "needs account values (equity market value incl. any leverage, cash/SGOV, short-put notional); not tracked in this repo"},
+        "exposure": _exposure(vol20("SPY"), vol20("QQQ")),
         "limitations": [
             "QQQ weights available for the top 25 constituents only (provider page truncates); the QQQ screen therefore covers ~25 names.",
             "Weight history before today is a price-driven proxy (constant current share counts): a stock added to the index or issued shares shows a step the proxy misses.",
