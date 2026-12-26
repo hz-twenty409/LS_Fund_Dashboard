@@ -43,6 +43,8 @@ const puppeteer = require('puppeteer');
   const body = await pg.evaluate(() => document.body.innerHTML);
   await pg.click('.tab[data-tab="op"]'); await new Promise(r => setTimeout(r, 200));
   const opTheme = await pg.evaluate(() => ({ cls: document.body.className, accent: getComputedStyle(document.body).getPropertyValue('--accent').trim().toLowerCase() }));
+  await pg.click('.tab[data-tab="cp"]'); await new Promise(r => setTimeout(r, 200));
+  const cpTheme = await pg.evaluate(() => ({ cls: document.body.className, accent: getComputedStyle(document.body).getPropertyValue('--accent').trim().toLowerCase(), band: getComputedStyle(document.querySelector('header.band') || document.body).getPropertyValue('--band') }));
   await pg.click('.tab[data-tab="cn"]'); await new Promise(r => setTimeout(r, 200));
   const cnTheme = await pg.evaluate(() => ({
     cls: document.body.className,
@@ -95,6 +97,7 @@ const puppeteer = require('puppeteer');
     opContent: /SPY Option Chain/.test(body) && /Max-pain pin/.test(body) && /Where the bets are placed/.test(body) && /Expiry ladder/.test(body) && /Strike ladder around spot/.test(body),
     opTheme: /\bth-op\b/.test(opTheme.cls) && opTheme.accent === '#7c3aed',
     cnTheme: /\bth-cn\b/.test(cnTheme.cls) && cnTheme.accent === '#8b1f52' && /#000000/.test(cnTheme.band) && /#8b1f52/.test(cnTheme.band),
+    cpTheme: /\bth-cp\b/.test(cpTheme.cls) && cpTheme.accent === '#7cc4ff' && /#000000/.test(cpTheme.band) && /#7cc4ff/.test(cpTheme.band),
     cnTabAfterMk: cnTheme.tabOrder === 'eq,cr,cp,mk,cn,op,rp,fr',
     cnAudit: cnTheme.auditRows === 9 && cnTheme.hasAudit,
     cnConviction: cnTheme.hasConviction && cnTheme.hasKillRule,
