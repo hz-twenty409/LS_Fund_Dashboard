@@ -203,6 +203,29 @@ def weight_velocity_html():
                 '<div class="note">Quarter-ends used: ' + html.escape(', '.join(st.get("quarter_ends") or [])) + '. '
                 'Not financial advice.</div></div>')
 
+    # ---- current book (shares from portfolio.json x latest close) ----
+    bk = st.get("book") or {}
+    book_html = ""
+    if bk.get("positions"):
+        rows = ""
+        for p2 in bk["positions"]:
+            rows += ('<tr><td><b>' + html.escape(p2["ticker"]) + '</b></td>'
+                     '<td class="num">' + ('{:,}'.format(int(p2["shares"])) if p2.get("shares") is not None else '—') + '</td>'
+                     '<td class="num">' + ('$' + '{:,.2f}'.format(p2["price"]) if p2.get("price") else '—') + '</td>'
+                     '<td class="num">' + ('$' + '{:,.0f}'.format(p2["mv"]) if p2.get("mv") else '$0') + '</td>'
+                     '<td class="num">' + _n(p2.get("w_sleeve"), "%", 1) + '</td></tr>')
+        rows += ('<tr><td><b>Total sleeve</b></td><td class="num"></td><td class="num"></td>'
+                 '<td class="num"><b>$' + '{:,.0f}'.format(bk.get("sleeve_mv") or 0) + '</b></td><td class="num">100.0%</td></tr>')
+        pdate = next((p2.get("price_date") for p2 in bk["positions"] if p2.get("price_date")), DL)
+        book_html = ('<div class="card"><h2>Current book — what the concentration actually is</h2>'
+                     + _tbl(['Holding', '<th class="num">Shares</th>', '<th class="num">Close</th>',
+                             '<th class="num">Market value</th>', '<th class="num">% of sleeve</th>'], rows)
+                     + '<div class="note">Share counts as given by Hz on ' + html.escape(str(bk.get("shares_as_of") or DL))
+                     + ', valued at the ' + html.escape(str(pdate)) + ' close (no look-through to options, cash or margin). '
+                     'LLY is the fifth-pillar candidate with 0 shares — a new pillar starts as a 0.5% satellite only after '
+                     'its KPIs are confirmed and with approval. Sleeve size vs total account value is not known here, so the '
+                     'exposure ratio stays blank until portfolio.json carries the account figures.</div></div>')
+
     return ('<div class="sectitle cn">Weight-velocity tracker — is index weight moving toward our names?</div>'
             + '<div class="card" style="border-left:6px solid #8b1f52">' + desc + '</div>'
-            + core_html + short_html + adds_html + risk_html + exp_html + lim_html)
+            + book_html + core_html + short_html + adds_html + risk_html + exp_html + lim_html)

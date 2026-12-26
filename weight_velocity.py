@@ -281,24 +281,54 @@ def quarter_ends(today=None):
 PORT = DIR / "portfolio.json"
 
 
-def _exposure(v_spy, v_qqq):
+BOOK_TICKERS = ["NVDA", "AVGO", "META", "TSM", "LLY"]
+
+
+def _port():
+    try:
+        return json.loads(PORT.read_text())
+    except Exception:
+        return {}
+
+
+def _book(px):
+    """Share counts from portfolio.json x latest close = sleeve market value. No account values needed."""
+    p = _port()
+    sh = p.get("shares") or {}
+    if not sh:
+        return None
+    out, sleeve = [], 0.0
+    for t in BOOK_TICKERS:
+        n = sh.get(t)
+        if n is None:
+            continue
+        px_last = (px.get(t) or [[None, None]])[-1]
+        mv = (n * px_last[1]) if (n and px_last[1]) else 0.0
+        sleeve += mv
+        out.append({"ticker": t, "shares": n, "price": px_last[1], "price_date": px_last[0],
+                    "mv": round(mv, 2)})
+    for r in out:
+        r["w_sleeve"] = round(100.0 * r["mv"] / sleeve, 1) if sleeve else None
+    return {"positions": out, "sleeve_mv": round(sleeve, 2), "shares_as_of": p.get("as_of"),
+            "filled": [r["ticker"] for r in out if r["mv"] > 0]}
+
+
+def _exposure(v_spy, v_qqq, book=None):
     """Exposure = equity market value (incl. any leverage notional) / total account value.
     Account figures come from memory/weight_velocity/portfolio.json (Hz fills it; null = not set)."""
     ex = {"vol20_spy": round(v_spy, 1) if v_spy else None,
           "vol20_qqq": round(v_qqq, 1) if v_qqq else None,
           "ratio": None, "assignment_exposure": None,
-          "ratio_note": "not set — fill memory/weight_velocity/portfolio.json (total account value, equity market value, short-put notional)"}
-    try:
-        p = json.loads(PORT.read_text())
-    except Exception:
-        return ex
+          "ratio_note": "not set — fill memory/weight_velocity/portfolio.json (total account value, cash/SGOV, short-put notional)"}
+    p = _port()
     tot = p.get("total_account_value")
-    eq = p.get("equity_market_value")
+    eq = p.get("equity_market_value") or ((book or {}).get("sleeve_mv"))
     sp = p.get("short_put_notional")
     if tot and eq:
         r = eq / tot
-        cap = "above 1.1x normal max" if r > 1.1 else ("above 1.2x hard ceiling" if r > 1.2 else "within 1.1x")
+        cap = "above 1.2x hard ceiling" if r > 1.2 else ("above 1.1x normal max" if r > 1.1 else "within 1.1x")
         ex["ratio"] = round(r, 2)
+        ex["equity_mv_used"] = round(eq, 2)
         ex["ratio_note"] = ("%s as of %s (normal max 1.1x, hard ceiling 1.2x with approval; ceiling is not a target)"
                             % (cap, p.get("as_of") or "date not given"))
     if tot and sp is not None:
@@ -531,12 +561,13 @@ def main():
                              "in_spy": "SPCX" in spy_by}],
         "qqq_top_not_spy": [{"ticker": x["ticker"], "name": x["name"], "qqq_w": x["weight"],
                              "qqq_rank": x["rank"]} for x in qqq["rows"] if x["ticker"] not in spy_by],
-        "exposure": _exposure(vol20("SPY"), vol20("QQQ")),
+        "book": _book(px),
+        "exposure": _exposure(vol20("SPY"), vol20("QQQ"), _book(px)),
         "limitations": [
             "QQQ weights available for the top 25 constituents only (provider page truncates); the QQQ screen therefore covers ~25 names.",
             "Weight history before today is a price-driven proxy (constant current share counts): a stock added to the index or issued shares shows a step the proxy misses.",
             "Earnings revisions unavailable (no free analyst-estimate feed); business confirmation uses revenue growth and operating-margin change only.",
-            "Portfolio weights for NVDA/AVGO/META/TSM and the LLY candidate are not in this repo; the card shows index weights and relative momentum, not position sizes.",
+            "Book = share counts from memory/weight_velocity/portfolio.json x latest close; options, cash and margin are not included, so the sleeve value is the equity leg only. Total account value is not stored here, so the exposure ratio (1.1x / 1.2x check) stays blank until the account figures are filled in.",
             "TSM is a foreign private issuer (20-F, annual) with no quarterly XBRL in the SEC company-facts feed — its business confirmation is unavailable and the read is relative return vs SPY only.",
         ],
     }

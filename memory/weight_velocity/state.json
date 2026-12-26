@@ -408,18 +408,70 @@
    "qqq_rank": 12
   }
  ],
+ "book": {
+  "positions": [
+   {
+    "ticker": "NVDA",
+    "shares": 390,
+    "price": 141.83,
+    "price_date": "2026-12-24",
+    "mv": 55313.7,
+    "w_sleeve": 24.4
+   },
+   {
+    "ticker": "AVGO",
+    "shares": 170,
+    "price": 398.38,
+    "price_date": "2026-12-24",
+    "mv": 67724.6,
+    "w_sleeve": 29.9
+   },
+   {
+    "ticker": "META",
+    "shares": 65,
+    "price": 736.89,
+    "price_date": "2026-12-24",
+    "mv": 47897.85,
+    "w_sleeve": 21.1
+   },
+   {
+    "ticker": "TSM",
+    "shares": 160,
+    "price": 348.11,
+    "price_date": "2026-12-24",
+    "mv": 55697.6,
+    "w_sleeve": 24.6
+   },
+   {
+    "ticker": "LLY",
+    "shares": 0,
+    "price": 1349.81,
+    "price_date": "2026-12-24",
+    "mv": 0.0,
+    "w_sleeve": 0.0
+   }
+  ],
+  "sleeve_mv": 226633.75,
+  "shares_as_of": "2026-12-26",
+  "filled": [
+   "NVDA",
+   "AVGO",
+   "META",
+   "TSM"
+  ]
+ },
  "exposure": {
   "vol20_spy": 21.2,
   "vol20_qqq": 29.3,
   "ratio": null,
   "assignment_exposure": null,
-  "ratio_note": "not set \u2014 fill memory/weight_velocity/portfolio.json (total account value, equity market value, short-put notional)"
+  "ratio_note": "not set \u2014 fill memory/weight_velocity/portfolio.json (total account value, cash/SGOV, short-put notional)"
  },
  "limitations": [
   "QQQ weights available for the top 25 constituents only (provider page truncates); the QQQ screen therefore covers ~25 names.",
   "Weight history before today is a price-driven proxy (constant current share counts): a stock added to the index or issued shares shows a step the proxy misses.",
   "Earnings revisions unavailable (no free analyst-estimate feed); business confirmation uses revenue growth and operating-margin change only.",
-  "Portfolio weights for NVDA/AVGO/META/TSM and the LLY candidate are not in this repo; the card shows index weights and relative momentum, not position sizes.",
+  "Book = share counts from memory/weight_velocity/portfolio.json x latest close; options, cash and margin are not included, so the sleeve value is the equity leg only. Total account value is not stored here, so the exposure ratio (1.1x / 1.2x check) stays blank until the account figures are filled in.",
   "TSM is a foreign private issuer (20-F, annual) with no quarterly XBRL in the SEC company-facts feed \u2014 its business confirmation is unavailable and the read is relative return vs SPY only."
  ]
 }
